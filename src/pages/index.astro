@@ -35,17 +35,15 @@ const marquee = Array(10).fill('allergic to boring');
         <p class="px micro"><span class="live-dot"></span> now booking 2027 projects. bffs only.</p>
       </div>
       <div class="hero-photo">
-        <div class="photo-frame">
-          <div class="frame-bar px"><span></span><span></span><span></span>hannah.jpg</div>
-          <img src={`${IMG}/blair-home-01.webp`} alt="Hannah, founder of Branded by Blair" width="560" height="640" />
+        <div class="strip">
+          <div class="strip-photo"><img src={`${IMG}/blair-home-01.webp`} alt="Hannah, founder of Branded by Blair" width="560" height="700" /></div>
+          <div class="strip-side">
+            <span class="strip-title">hiii, i'm hannah!</span>
+            <span class="strip-heart" aria-hidden="true">♡</span>
+            <span class="strip-cap">your design bestie on speed dial</span>
+          </div>
         </div>
-        <div class="bub b1">hiii, i'm hannah! 👋</div>
-        <div class="bub b2">your brand, but make it loud</div>
-        <div class="bub b3 px">now booking 2027 💅</div>
-        <div class="pfp">
-          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ringp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Departure Mono" font-size="15" fill="#111"><textPath href="#ringp" textLength="548" lengthAdjust="spacing">allergic to boring ♡ allergic to boring ♡ </textPath></text></svg>
-          <img src="/img/pfp-pink.webp" alt="illustrated sticker of Hannah in pink heart headphones" />
-        </div>
+        <img class="pfp" src="/img/pfp-pink.webp" alt="" />
       </div>
     </div>
   </section>
@@ -208,10 +206,9 @@ const marquee = Array(10).fill('allergic to boring');
 
 <style>
 /* hero */
-.hero{padding:70px 0 110px;border-bottom:2.5px solid var(--ink);overflow:hidden;background:var(--cyan)}
-.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.hero-copy{background:#fff;border:2.5px solid var(--ink);border-radius:32px;padding:44px 44px 36px;box-shadow:10px 12px 0 var(--ink)}
-.hero h1{font-size:clamp(50px,6.6vw,98px)}
+.hero{padding:72px 0 100px;overflow:hidden;background:#fff}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(52px,6.8vw,104px)}
 .typed-wrap{white-space:nowrap}
 .typed{color:var(--wc,#ff48ba);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);transition:color .2s}
 .caret{display:inline-block;width:.07em;height:.78em;background:var(--ink);margin-left:.06em;vertical-align:-.04em;animation:caret 1s steps(1) infinite}
@@ -223,23 +220,19 @@ const marquee = Array(10).fill('allergic to boring');
 .micro{margin-top:24px;font-size:14px;display:flex;align-items:center;gap:10px}
 .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--ink);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.4}}
-.hero-photo{position:relative;justify-self:center;width:min(470px,100%)}
-.photo-frame{background:#fff;border:2.5px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:12px 12px 0 var(--ink);transform:rotate(2.5deg)}
-.frame-bar{display:flex;align-items:center;gap:7px;background:var(--pink-soft);border-bottom:2.5px solid var(--ink);padding:10px 14px;font-size:13px}
-.frame-bar span{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
-.frame-bar span:nth-child(1){background:var(--pink)}.frame-bar span:nth-child(2){background:var(--green)}.frame-bar span:nth-child(3){background:var(--cyan);margin-right:8px}
-.photo-frame img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;background:var(--pink-soft)}
+.hero-photo{position:relative;justify-self:center;width:min(430px,100%)}
+.strip{display:grid;grid-template-columns:1fr 58px;gap:14px;background:#fff;border:2.5px solid var(--ink);padding:16px 12px 16px 16px;transform:rotate(2.5deg);box-shadow:12px 12px 0 var(--cyan),12px 12px 0 2.5px var(--ink)}
+.strip-photo{border:2px solid var(--ink);overflow:hidden;background:var(--pink-soft)}
+.strip-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.strip-side{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0}
+.strip-title{font:700 34px/1 var(--f-head);letter-spacing:-.04em}
+.strip-heart{font-size:30px;color:var(--pink);writing-mode:horizontal-tb;line-height:1}
+.strip-cap{font:400 13px/1.2 var(--f-pixel)}
+.pfp{position:absolute;left:-64px;bottom:-34px;width:132px;height:132px;border-radius:50%;border:2.5px solid var(--ink);box-shadow:4px 5px 0 var(--ink);background:#fff;z-index:5;animation:bob 5s ease-in-out infinite}
 .photo-card{background:var(--pink);border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);max-width:500px}
 .photo-card.blue{background:var(--cyan);transform:rotate(-2deg)}
 .photo-card img{width:100%;height:auto}
-.bub{position:absolute;z-index:4;background:#fff;border:2.5px solid var(--ink);border-radius:22px 22px 22px 6px;padding:12px 16px;font-weight:600;font-size:16px;box-shadow:0 5px 0 var(--ink);white-space:nowrap;animation:bob 4s ease-in-out infinite}
-.b1{left:-56px;top:14%;background:var(--pink);color:#fff}
-.b2{right:-30px;top:44%;border-radius:22px 22px 6px 22px;animation-delay:-1.3s}
-.b3{left:-30px;bottom:9%;background:var(--green);font-size:14px;animation-delay:-2.6s}
-.pfp{position:absolute;right:-74px;top:-56px;width:190px;height:190px;z-index:5}
-.pfp img{position:absolute;inset:24px;width:142px;height:142px;border-radius:50%;border:2.5px solid var(--ink);box-shadow:4px 5px 0 var(--ink);background:#fff;animation:bob 5s ease-in-out infinite}
-.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
 
 /* status + marquee */
 .status-bar{background:var(--ink);color:#fff;display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding:18px max(4vw,calc((100vw - 1240px)/2));font-weight:600;font-size:16px}
@@ -353,10 +346,12 @@ const marquee = Array(10).fill('allergic to boring');
   .verse-in{flex-direction:column;align-items:start}
   .gc-in{padding:32px 24px}
   .status-bar{flex-direction:column;font-size:14px}
-  .hero-copy,.about-copy,.trip-copy{padding:28px 22px}
-  .pfp{right:-14px;top:-64px;width:150px;height:150px}.pfp img{inset:18px;width:114px;height:114px}
-  .bub{font-size:13px}.b1{left:-8px}.b2{right:-8px}.b3{left:0}
+  .about-copy,.trip-copy{padding:28px 22px}
+  .pfp{left:-10px;width:96px;height:96px}
+  .strip-title{font-size:26px}
   .typed-wrap{white-space:normal}
+  .hero h1{font-size:44px}
+  .hero{padding:44px 0 80px}
 }
 </style>
 
