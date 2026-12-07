@@ -1,0 +1,35 @@
+---
+const links = [
+  ['services', '/services'],
+  ['portfolio', '/portfolio'],
+  ['mentorship', '/mentorship'],
+  ['digital goods', '/shop'],
+  ['about', '/about'],
+];
+---
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="/" class="logo" aria-label="Branded by Blair home">BLAIR</a>
+    <nav aria-label="main">
+      {links.map(([l, h]) => <a href={h}>{l}</a>)}
+    </nav>
+    <a href="/book" class="btn btn-pink hdr-cta">book a call</a>
+    <button class="menu" aria-label="open menu" aria-expanded="false">menu</button>
+  </div>
+</header>
+<style>
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+.hdr-in{display:flex;align-items:center;gap:32px;height:76px}
+.logo{font:700 34px/1 var(--f-head);letter-spacing:-.05em;text-decoration:none}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{font-size:16px;font-weight:500;text-decoration:none;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:var(--pink);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover::after{transform:scaleX(1)}
+.hdr-cta{padding:12px 20px 13px;font-size:15px;box-shadow:0 4px 0 var(--ink)}
+.menu{display:none;margin-left:auto;font:400 14px var(--f-pixel);background:none;border:2px solid var(--ink);border-radius:999px;padding:8px 14px}
+@media (max-width:900px){nav,.hdr-cta{display:none}.menu{display:block}.hdr.open nav{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:#fff;padding:24px 4vw;border-bottom:2px solid var(--ink)}}
+</style>
+<script>
+const h=document.querySelector('.hdr'),b=document.querySelector('.menu');
+b?.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});
+</script>

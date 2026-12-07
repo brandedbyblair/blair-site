@@ -1,0 +1,82 @@
+---
+// paste the public Apple Music playlist embed URL here once it's made
+const playlistEmbed = '';
+const studio = [['design services','/services'],['creative direction','/services/creative-direction'],['the clique','/the-clique'],['mentorship','/mentorship'],['digital goods','/shop']];
+const help = [['faqs','/faqs'],['policies','/policies'],['contact','/contact'],['client portal','#client-portal-link-needed']];
+---
+<footer class="ft">
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo">blair</a>
+      <div class="note">
+        <p class="hand">♫ what i'm designing to rn</p>
+        {playlistEmbed
+          ? <iframe allow="autoplay *; encrypted-media *;" height="175" style="width:100%;border-radius:12px;border:0" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src={playlistEmbed} title="design session playlist"></iframe>
+          : <p class="px ph">playlist coming soon</p>}
+      </div>
+      <p class="px lbl yellow">when i'm at my desk</p>
+      <div class="desk" data-desk>
+        <span class="dot"></span><span class="px desk-txt">at my desk rn</span>
+      </div>
+      <p class="hours">mon to fri, 11am to 6pm.<br/>laptop closed on weekends, us + bahamian holidays.</p>
+      <a class="mail" href="mailto:info@brandedbyblair.com">info@brandedbyblair.com</a>
+      <div class="socials">
+        <a href="https://instagram.com/brandedbyblair" aria-label="instagram" class="s1">ig</a>
+        <a href="https://tiktok.com/@brandedbyblair" aria-label="tiktok" class="s2">tt</a>
+        <a href="https://pinterest.com/brandedbyblair" aria-label="pinterest" class="s3">pin</a>
+      </div>
+    </div>
+    <div>
+      <p class="px lbl cyan">studio</p>
+      {studio.map(([l,h]) => <a class="fl" href={h}>{l}</a>)}
+    </div>
+    <div>
+      <p class="px lbl pink">help hub</p>
+      {help.map(([l,h]) => <a class="fl" href={h}>{l}</a>)}
+    </div>
+  </div>
+  <div class="wrap ft-bottom px">
+    <span>© {new Date().getFullYear()} brandedbyblair</span>
+    <span><a href="/terms">terms & conditions</a> <a href="/privacy">privacy policy</a></span>
+  </div>
+</footer>
+<style>
+.ft{background:var(--ink);color:#fff;padding:90px 0 36px;margin-top:0}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:60px;border-bottom:1px solid #333}
+.ft-logo{font:700 72px/1 var(--f-head);letter-spacing:-.05em;text-decoration:none}
+.note{background:var(--mint);color:var(--ink);padding:16px 20px 18px;margin:24px 0 36px;transform:rotate(-2deg);max-width:420px;box-shadow:6px 6px 0 rgba(255,255,255,.12)}
+.note .hand{font-size:25px;line-height:1.15;margin-bottom:10px}
+.note .ph{font-size:13px;opacity:.7}
+.lbl{font-size:14px;letter-spacing:.06em;margin-bottom:16px}
+.yellow{color:var(--yellow)}.cyan{color:var(--mint)}.pink{color:var(--pink)}
+.desk{display:inline-flex;align-items:center;gap:10px;background:#1d1d1d;border:1px solid #333;border-radius:999px;padding:9px 16px;margin-bottom:14px}
+.desk .desk-txt{font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;background:#666;flex-shrink:0}
+.desk.on .dot{background:var(--green);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(150,255,66,.6)}50%{opacity:.35;box-shadow:0 0 0 7px rgba(150,255,66,0)}}
+.hours{color:#ddd;font-size:17px}
+.mail{display:inline-block;margin:18px 0 22px;font-weight:600;font-size:19px}
+.socials{display:flex;gap:12px}
+.socials a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 13px var(--f-pixel);color:var(--ink);text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.socials a:hover{transform:rotate(-12deg) scale(1.1)}
+.s1{background:var(--pink)}.s2{background:var(--mint)}.s3{background:var(--green)}
+.fl{display:block;font-size:22px;text-decoration:none;margin-bottom:10px;width:max-content}
+.fl:hover{color:var(--green)}
+.ft-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:28px;font-size:13px;color:#aaa}
+.ft-bottom a{margin-left:20px}
+@media (max-width:820px){.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}.ft-bottom{flex-direction:column}.ft-bottom a{margin:0 16px 0 0}}
+</style>
+<script>
+// live desk status on central time, with 2027 us + bahamian holidays (edit the list each year)
+const HOLIDAYS=['2026-12-24','2026-12-25','2026-12-28','2027-01-01','2027-01-11','2027-01-18','2027-02-15','2027-03-26','2027-03-29','2027-05-17','2027-05-31','2027-06-04','2027-06-18','2027-07-05','2027-07-12','2027-08-02','2027-09-06','2027-10-11','2027-11-11','2027-11-25','2027-12-24','2027-12-27','2027-12-28','2027-12-31'];
+function deskStatus(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const day=`${p.year}-${p.month}-${p.day}`,h=parseInt(p.hour,10)%24;
+  if(HOLIDAYS.includes(day))return[false,'laptop closed for the holiday'];
+  if(p.weekday==='Sat'||p.weekday==='Sun')return[false,'laptop closed for the weekend, back monday'];
+  if(h>=11&&h<18)return[true,'at my desk rn'];
+  return[false,'laptop closed, back at 11am'];
+}
+function paint(){const [on,txt]=deskStatus();document.querySelectorAll('[data-desk]').forEach(el=>{el.classList.toggle('on',on);el.querySelector('.desk-txt').textContent=txt;});}
+paint();setInterval(paint,60000);
+</script>

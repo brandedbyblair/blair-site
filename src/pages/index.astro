@@ -1,0 +1,463 @@
+---
+import Base from '../layouts/Base.astro';
+const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
+const logos = ['monaleo','kash-hair-collective','mariah-the-scientist','allure','kluxeallure','playhouse-hair','sew-vain-beauty','shevault','megan-thee-stallion','velisse-hair','vanity-strands','her-haus-of-hair'];
+const vibs = [
+  ['Mariah the Scientist','official tour merch','mariah-08','var(--pink)'],
+  ['SheVault','website + packaging','shevault-01','var(--green)'],
+  ['MinksXAsia','full rebrand','minksxasia-01','var(--cyan)'],
+  ['Velissé Hair','rebrand','velisse-01','var(--pink)'],
+  ['BeLashedByAlii','full rebrand','belashedbyalii-01','var(--pink-soft)'],
+  ['KLuxeAllure','packaging + content','kluxeallure-01','var(--mint)'],
+];
+const facts = [
+  ['Jesus first, everything else second','✝'],
+  ["i'm probably playing fortnite after i close my laptop",'🎮'],
+  ['pasta is my love language','🍝'],
+  ["i'm a long distance cat mom",'🐈'],
+  ['2000s barbie girl at heart (bratz still eats tho)','💅'],
+  ['me + anything pink = meant to be','🎀'],
+  ['pretty little liars is my comfort show','📺'],
+];
+const marquee = Array(10).fill('allergic to boring');
+---
+<Base>
+  <!-- hero -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>for pretty brands<br/>with loud<br/><span class="typed-wrap"><span class="typed" data-words='[["personalities.","#ff48ba"],["packaging.","#96ff42"],["launches.","#ffe562"],["ambitions.","#ffffff"]]'>ambitions.</span><span class="caret" aria-hidden="true"></span></span></h1>
+        <p class="lead">the go-to creative studio for beauty brands that refuse to blend in. branding, websites and launch content for lash, hair and beauty brands, made by your design bestie on speed dial.</p>
+        <div class="ctas">
+          <a href="/services" class="btn btn-pink">browse services</a>
+          <a href="/book" class="btn btn-green">book a call <span class="wiggle">☎</span></a>
+        </div>
+        <p class="px micro"><span class="live-dot"></span> now booking 2027 projects. bffs only.</p>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <div class="frame-bar px"><span></span><span></span><span></span>hannah.jpg</div>
+          <img src={`${IMG}/blair-home-01.webp`} alt="Hannah, founder of Branded by Blair" width="560" height="640" />
+        </div>
+        <div class="bub b1">hiii, i'm hannah! 👋</div>
+        <div class="bub b2">your brand, but make it loud</div>
+        <div class="bub b3 px">now booking 2027 💅</div>
+        <div class="pfp">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ringp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Departure Mono" font-size="15" fill="#111"><textPath href="#ringp" textLength="548" lengthAdjust="spacing">allergic to boring ♡ allergic to boring ♡ </textPath></text></svg>
+          <img src="/img/pfp-pink.webp" alt="illustrated sticker of Hannah in pink heart headphones" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- status bar + marquee -->
+  <section class="status">
+    <div class="status-bar">
+      <span><i class="d" style="background:var(--green)"></i>studio status: now booking 2027</span>
+      <span><i class="d" style="background:var(--pink)"></i>q1 wraps in <b class="px" style="color:var(--pink)" data-countdown="2027-04-01T05:00:00Z">--</b></span>
+      <span><i class="d" style="background:var(--cyan)"></i>girls' trip seats left this quarter: <b class="px" style="color:var(--cyan)">2</b></span>
+    </div>
+    <div class="mq-band"><div class="track">{[...marquee,...marquee].map(t => <span>{t}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.1 1.6-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#111"/></svg></span>)}</div></div>
+  </section>
+
+  <!-- which girl -->
+  <section class="girls">
+    <div class="wrap">
+      <div class="girls-head">
+        <h2>which girl<br/><span class="px tilt">are you?</span></h2>
+        <p>every brand is at a different stage. find yours and i'll show you where to start.</p>
+      </div>
+      <div class="cards3">
+        <a href="/services/packages" class="gcard" style="--bg:var(--pink)">
+          <span class="px num">01</span><h3>just getting started</h3>
+          <p>new brand, big plans, zero visuals? a package gets you the whole look at once: logo, brand board and the pieces you'll actually use.</p>
+          <span class="go">see the packages →</span>
+        </a>
+        <a href="/services" class="gcard" style="--bg:var(--cyan)">
+          <span class="px num">02</span><h3>ready for an upgrade</h3>
+          <p>the brand works, but the look hasn't caught up to where you are. websites, logo suites and à la carte pieces to close the gap.</p>
+          <span class="go">see all services →</span>
+        </a>
+        <a href="/girls-trip" class="gcard" style="--bg:var(--green)">
+          <span class="px num">03</span><h3>ready to relaunch</h3>
+          <p>a whole new look, a creative direction plan and the option to spend 48 hours with me bringing it to life. my flagship, application only.</p>
+          <span class="go">apply for the girls' trip →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- logos -->
+  <section class="logos">
+    <p class="px logos-lbl">brands i've designed for</p>
+    <div class="logo-row"><div class="logo-track">{[...logos,...logos].map(l => <img src={`${IMG}/blair-logo-${l}.png`} alt="" loading="lazy" />)}</div></div>
+  </section>
+
+  <!-- VIBs: pinned horizontal scroll -->
+  <section class="vibs" id="vibs">
+    <div class="vibs-pin">
+      <div class="wrap vibs-head">
+        <h2>my <span class="px tilt pinkt">VIBs</span></h2>
+        <p>very important brands. the ones who got the full experience.</p>
+        <a href="/portfolio" class="btn btn-cyan">browse the portfolio</a>
+      </div>
+      <div class="vibs-track">
+        {vibs.map(([name, what, img, col], i) => (
+          <article class="vcard" style={`--tilt:${i % 2 ? 2.5 : -2.5}deg`}>
+            <img src={`${IMG}/blair-${img}.webp`} alt={`${name} project`} loading="lazy" />
+            <span class="sticker vtag" style={`background:${col}`}>{what}</span>
+            <h3>{name}</h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="about pat-check-pink">
+    <div class="wrap about-in">
+      <div class="about-photo">
+        <div class="photo-card blue"><img src={`${IMG}/blair-home-02.webp`} alt="Hannah holding a pink tablet and smiling" loading="lazy" /></div>
+        <span class="sticker rot" data-rot="-12" style="background:var(--pink);color:#fff;left:-18px;top:8%">Jesus-loving island gal</span>
+        <span class="sticker rot" data-rot="10" style="background:var(--mint);right:-26px;top:46%">twenty-something creative</span>
+        <span class="sticker rot" data-rot="-8" style="background:var(--green);left:10%;bottom:-18px">10+ years in the design chair</span>
+      </div>
+      <div class="about-copy">
+        <h2>the brains behind<br/>the <span class="px tilt pinkt">brands</span></h2>
+        <p class="lead">just a born, bred, ga dead bahamian gal, sumn' light. for 10+ years i've been making brands look expensive, from lash and hair brands to official tour merch. i treat every brand like it's my bestie's, because the little details are the whole point.</p>
+        <ul class="facts">
+          {facts.map(([f, e]) => <li class="fact px"><span class="fact-ic" aria-hidden="true">{e}</span>{f}</li>)}
+        </ul>
+        <a href="/about" class="btn btn-pink">meet your bff <span class="wiggle">♡</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- verse -->
+  <section class="verse">
+    <div class="wrap verse-in">
+      <span class="sticker static" style="background:var(--cyan)">verse of the day</span>
+      <p id="vText">And now, dear brothers and sisters, one final thing. Fix your thoughts on what is true, and honorable, and right, and pure, and lovely, and admirable. Think about things that are excellent and worthy of praise.</p>
+      <span class="sticker static" style="background:var(--pink);color:#fff" id="vRef">philippians 4:8 nlt</span>
+    </div>
+  </section>
+
+  <!-- girls' trip -->
+  <section class="trip pat-polka-mint">
+    <div class="wrap trip-in">
+      <div class="trip-copy">
+        <h2>the girls' trip</h2>
+        <p class="sub">a roundtrip from blah to <mark>bold.</mark></p>
+        <p>a full rebrand and a creative direction plan, with the option to spend 48 hours together bringing it all to life. day one is the big reveal. day two, we shoot. you leave with a brand that finally looks like the girl running it.</p>
+        <span class="px seats">only 2 seats a quarter.</span>
+        <div class="ctas"><a href="/girls-trip/apply" class="btn btn-pink">apply for a seat</a><a href="/girls-trip" class="btn btn-cyan">see the itinerary <span class="wiggle">✈</span></a></div>
+      </div>
+      <div class="pass" id="pass">
+        <div class="pass-top"><b>BLAIR</b><span class="px">roundtrip · 2027</span></div>
+        <div class="pass-route"><div><small class="px">from</small><strong>blah</strong></div><span class="plane">✈</span><div><small class="px">to</small><strong>bold</strong></div></div>
+        <div class="pass-meta px"><div><small>passenger</small>your brand</div><div><small>seats</small>2 a quarter</div><div><small>boarding</small>apply only</div></div>
+        <div class="stamp px">approved</div>
+        <span class="sticker static" style="background:var(--green);left:-24px;top:-18px">full rebrand</span>
+        <span class="sticker static" style="background:var(--cyan);right:-20px;top:24%">creative direction plan</span>
+        <span class="sticker static" style="background:var(--ink);color:#fff;right:12%;bottom:-20px">first class: 48 hours together</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- clique teaser + also in the studio -->
+  <section class="also">
+    <div class="wrap also-grid">
+      <a href="/the-clique" class="acard clique">
+        <span class="px tag">from $400/mo</span>
+        <h3>the clique</h3>
+        <p class="sub2">your feed, handled every month.</p>
+        <p>flyers, emails, reel covers and banners every month, without booking a new project every time. 4 tiers to pick from.</p>
+        <span class="go">see the tiers →</span>
+      </a>
+      <a href="/mentorship" class="acard" style="--bg:var(--pink-soft)">
+        <h3>the mentorship</h3>
+        <p>for designers ready to build a booked-out design business. i'll show you exactly how i built mine.</p>
+        <span class="go">see the mentorship →</span>
+      </a>
+      <a href="/shop" class="acard" style="--bg:var(--mint)">
+        <h3>digital goods</h3>
+        <p>playbooks, font guides, tutorials and a planner for designers learning the craft.</p>
+        <span class="go">shop digital goods →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- group chat -->
+  <section class="gc" id="group-chat">
+    <div class="wrap gc-in">
+      <img src={`${IMG}/blair-home-03.webp`} alt="Illustration of Hannah with headphones" loading="lazy" class="gc-art" />
+      <div class="gc-copy">
+        <h2>join the group <span class="px tilt">chat</span></h2>
+        <p>studio updates, first dibs when new spots open and a free launch-ready checklist, straight to your inbox.</p>
+        <form class="gc-form" data-signup data-list="Y7Nzey" data-source="homepage group chat">
+          <label>first name<input name="first_name" autocomplete="given-name" /></label>
+          <label>email<input name="email" type="email" required autocomplete="email" /></label>
+          <button class="btn btn-ink" type="submit">i'm in</button>
+          <p class="kl-msg px" aria-live="polite"></p>
+          <p class="px fine">no spam, ever. unsubscribe anytime.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+/* hero */
+.hero{padding:70px 0 110px;border-bottom:2.5px solid var(--ink);overflow:hidden;background:var(--cyan)}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero-copy{background:#fff;border:2.5px solid var(--ink);border-radius:32px;padding:44px 44px 36px;box-shadow:10px 12px 0 var(--ink)}
+.hero h1{font-size:clamp(50px,6.6vw,98px)}
+.typed-wrap{white-space:nowrap}
+.typed{color:var(--wc,#ff48ba);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);transition:color .2s}
+.caret{display:inline-block;width:.07em;height:.78em;background:var(--ink);margin-left:.06em;vertical-align:-.04em;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.tilt{display:inline-block;transform:rotate(-3deg);font-size:.7em}
+.pinkt{color:var(--pink)}
+.lead{font-size:19px;max-width:560px;margin:26px 0 30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.micro{margin-top:24px;font-size:14px;display:flex;align-items:center;gap:10px}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--ink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero-photo{position:relative;justify-self:center;width:min(470px,100%)}
+.photo-frame{background:#fff;border:2.5px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:12px 12px 0 var(--ink);transform:rotate(2.5deg)}
+.frame-bar{display:flex;align-items:center;gap:7px;background:var(--pink-soft);border-bottom:2.5px solid var(--ink);padding:10px 14px;font-size:13px}
+.frame-bar span{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.frame-bar span:nth-child(1){background:var(--pink)}.frame-bar span:nth-child(2){background:var(--green)}.frame-bar span:nth-child(3){background:var(--cyan);margin-right:8px}
+.photo-frame img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;background:var(--pink-soft)}
+.photo-card{background:var(--pink);border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);max-width:500px}
+.photo-card.blue{background:var(--cyan);transform:rotate(-2deg)}
+.photo-card img{width:100%;height:auto}
+.bub{position:absolute;z-index:4;background:#fff;border:2.5px solid var(--ink);border-radius:22px 22px 22px 6px;padding:12px 16px;font-weight:600;font-size:16px;box-shadow:0 5px 0 var(--ink);white-space:nowrap;animation:bob 4s ease-in-out infinite}
+.b1{left:-56px;top:14%;background:var(--pink);color:#fff}
+.b2{right:-30px;top:44%;border-radius:22px 22px 6px 22px;animation-delay:-1.3s}
+.b3{left:-30px;bottom:9%;background:var(--green);font-size:14px;animation-delay:-2.6s}
+.pfp{position:absolute;right:-74px;top:-56px;width:190px;height:190px;z-index:5}
+.pfp img{position:absolute;inset:24px;width:142px;height:142px;border-radius:50%;border:2.5px solid var(--ink);box-shadow:4px 5px 0 var(--ink);background:#fff;animation:bob 5s ease-in-out infinite}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+
+/* status + marquee */
+.status-bar{background:var(--ink);color:#fff;display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding:18px max(4vw,calc((100vw - 1240px)/2));font-weight:600;font-size:16px}
+.status-bar span{display:flex;align-items:center;gap:10px}
+.status-bar b{font-weight:400;font-size:1.2em}
+.d{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mq-band{background:var(--mint);border-bottom:2.5px solid var(--ink);overflow:hidden;padding:13px 0}
+.track{display:inline-flex;align-items:center;will-change:transform}
+.mq-band span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;font:800 17px/1 var(--f-body);white-space:nowrap}
+
+/* which girl */
+.girls{padding:110px 0 130px}
+.girls-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.girls-head h2{font-size:clamp(48px,6vw,88px)}
+.girls-head p{max-width:340px;font-size:18px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gcard{background:var(--bg);border:2px solid var(--ink);border-radius:var(--radius);padding:30px 28px 28px;text-decoration:none;display:flex;flex-direction:column;gap:14px;min-height:340px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;box-shadow:0 8px 0 var(--ink)}
+.gcard:nth-child(2){transform:translateY(28px)}
+.gcard:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:8px 16px 0 var(--ink)}
+.gcard:nth-child(2):hover{transform:translateY(18px) rotate(1.5deg)}
+.gcard h3{font-size:34px}
+.num{font-size:14px}
+.go{margin-top:auto;font-weight:600;font-size:15px}
+
+/* logos */
+.logos{padding:40px 0 70px;text-align:center;border-block:2px solid var(--ink);background:#fff}
+.logos-lbl{font-size:14px;margin-bottom:26px}
+.logo-row{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.logo-track{display:inline-flex;gap:64px;align-items:center;animation:slide 40s linear infinite}
+.logo-track img{height:54px;width:auto;filter:grayscale(1) contrast(1.2);opacity:.85;transition:filter .3s,opacity .3s}
+.logo-track img:hover{filter:none;opacity:1}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* vibs */
+.vibs{background:var(--ink);color:#fff;overflow:hidden}
+.vibs-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px 0}
+.vibs-head{display:flex;align-items:end;gap:32px;margin-bottom:46px}
+.vibs-head h2{font-size:clamp(56px,7vw,104px)}
+.vibs-head p{max-width:300px;color:#ddd}
+.vibs-head .btn{margin-left:auto}
+.vibs-track{display:flex;gap:30px;padding:0 4vw;width:max-content}
+.vcard{position:relative;width:min(380px,78vw);transform:rotate(var(--tilt))}
+.vcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:2px solid #fff}
+.vcard h3{font-size:30px;margin-top:18px}
+.vtag{color:var(--ink);top:18px;left:-12px}
+
+/* about */
+.about{padding:120px 0 140px;border-block:2.5px solid var(--ink)}
+.about-copy{background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:40px;box-shadow:10px 10px 0 var(--ink)}
+.about-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
+.about-photo{position:relative}
+.about-copy h2{font-size:clamp(48px,5.6vw,84px)}
+.facts{list-style:none;padding:0;margin:0 0 34px;border-top:2px solid var(--ink)}
+.fact{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:2px solid var(--ink);font-size:16px}
+.fact-ic{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:16px}
+
+/* verse */
+.verse{background:var(--ink);color:#fff}
+.verse-in{display:flex;align-items:center;gap:32px;padding:46px 0}
+.verse-in p{font:600 22px/1.4 var(--f-body);flex:1}
+.sticker.static{position:relative;color:var(--ink)}
+
+/* trip */
+.trip{padding:130px 0;border-block:2.5px solid var(--ink)}
+.trip-copy{background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:40px;box-shadow:10px 10px 0 var(--ink)}
+.trip-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.trip h2{font-size:clamp(52px,6.4vw,96px)}
+.sub{font:600 26px var(--f-body);margin:12px 0 20px}
+.sub mark{background:var(--pink);color:#fff;padding:0 .2em;border-radius:6px}
+.seats{display:inline-block;background:var(--green);border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;margin:22px 0 26px}
+.pass{position:relative;background:#fff;border:2px solid var(--ink);border-radius:26px;box-shadow:12px 12px 0 var(--ink);overflow:visible}
+.pass-top{background:var(--pink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-radius:24px 24px 0 0;border-bottom:2px dashed var(--ink);font-size:14px}
+.pass-top b{font:700 28px var(--f-head);letter-spacing:-.04em}
+.pass-route{display:flex;justify-content:space-between;align-items:center;padding:30px 26px}
+.pass-route small{display:block;font-size:12px}
+.pass-route strong{font:700 54px/1 var(--f-head);letter-spacing:-.04em}
+.plane{font-size:34px}
+.pass-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 26px 28px;font-size:14px}
+.pass-meta small{display:block;font-size:11px;opacity:.6}
+.stamp{position:absolute;right:30px;bottom:70px;font-size:22px;color:var(--pink-deep);border:3px solid var(--pink-deep);border-radius:10px;padding:6px 14px;transform:rotate(-14deg) scale(1);opacity:.9}
+
+/* also */
+.also{padding:120px 0}
+.also-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+.acard{background:var(--bg,#fff);border:2px solid var(--ink);border-radius:var(--radius);padding:32px 30px;text-decoration:none;display:flex;flex-direction:column;gap:12px;min-height:300px;box-shadow:0 8px 0 var(--ink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.acard:hover{transform:translateY(-6px) rotate(1deg);box-shadow:8px 14px 0 var(--ink)}
+.acard h3{font-size:40px}
+.clique{background:var(--ink);color:#fff}
+.clique .tag{align-self:flex-start;background:var(--green);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}
+.sub2{font-weight:600;font-size:20px;color:var(--pink)}
+
+/* group chat */
+.gc{padding:0 0 120px}
+.gc-in{background:var(--cyan);border:2px solid var(--ink);border-radius:32px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;padding:48px 56px;box-shadow:10px 10px 0 var(--ink)}
+.gc-copy h2{font-size:clamp(46px,5vw,76px);margin-bottom:16px}
+.gc-form{display:grid;gap:14px;margin-top:26px;max-width:460px}
+.gc-form label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.gc-form input{font:16px var(--f-body);padding:14px 18px;border:2px solid var(--ink);border-radius:14px;background:#fff}
+.gc-form .btn{justify-content:center}
+.fine{font-size:12px}
+
+@media (max-width:900px){
+  .hero-in,.about-in,.trip-in,.gc-in{grid-template-columns:1fr}
+  .cards3,.also-grid{grid-template-columns:1fr}
+  .gcard:nth-child(2){transform:none}
+  .girls-head,.vibs-head{flex-direction:column;align-items:start}
+  .vibs-head .btn{margin-left:0}
+  .vibs-pin{min-height:auto}
+  .vibs-track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding-bottom:20px}
+  .vcard{scroll-snap-align:center;flex-shrink:0}
+  .verse-in{flex-direction:column;align-items:start}
+  .gc-in{padding:32px 24px}
+  .status-bar{flex-direction:column;font-size:14px}
+  .hero-copy,.about-copy,.trip-copy{padding:28px 22px}
+  .pfp{right:-14px;top:-64px;width:150px;height:150px}.pfp img{inset:18px;width:114px;height:114px}
+  .bub{font-size:13px}.b1{left:-8px}.b2{right:-8px}.b3{left:0}
+  .typed-wrap{white-space:normal}
+}
+</style>
+
+<script>
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// countdown to end of q1
+document.querySelectorAll('[data-countdown]').forEach((el) => {
+  const end = new Date(el.dataset.countdown).getTime();
+  const tick = () => { let s = Math.max(0, (end - Date.now()) / 1000); const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); el.textContent = `${d}d ${h}h ${m}m ${Math.floor(s % 60)}s`; };
+  tick(); setInterval(tick, 1000);
+});
+
+if (!calm) {
+  // marquee: always moving, speeds up with scroll, flips direction when scrolling up
+  const track = document.querySelector('.mq-band .track');
+  let boost = 0, dir = 1, pos = 0;
+  ScrollTrigger.create({ onUpdate: (self) => { dir = self.direction; boost = Math.min(Math.abs(self.getVelocity()) / 140, 12); } });
+  gsap.ticker.add(() => {
+    const half = track.scrollWidth / 2;
+    pos -= (0.7 + boost) * dir;
+    if (pos <= -half) pos += half; if (pos > 0) pos -= half;
+    track.style.transform = `translateX(${pos}px)`;
+    boost *= 0.92;
+  });
+
+  // stickers rotate as you scroll past
+  document.querySelectorAll('.sticker.rot').forEach((s) => {
+    const r = Number(s.dataset.rot || 10);
+    gsap.fromTo(s, { rotate: -r }, { rotate: r, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // pixel headline words tilt into place
+  gsap.utils.toArray('.tilt').forEach((w) => {
+    gsap.from(w, { rotate: 14, y: 20, opacity: 0, duration: .8, ease: 'back.out(2)', scrollTrigger: { trigger: w, start: 'top 85%' } });
+  });
+
+  // VIBs: pin and slide sideways (desktop)
+  ScrollTrigger.matchMedia({
+    '(min-width: 901px)': () => {
+      const track = document.querySelector('.vibs-track');
+      const dist = () => track.scrollWidth - innerWidth + 80;
+      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.vibs', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 1, invalidateOnRefresh: true } });
+      gsap.from('.vtag', { scale: 0, rotate: -40, duration: .5, stagger: .12, ease: 'back.out(3)', scrollTrigger: { trigger: '.vibs', start: 'top 60%' } });
+    },
+  });
+
+  // fun facts slap on like stickers
+  gsap.from('.fact', { x: -30, rotate: () => gsap.utils.random(-6, 6), opacity: 0, duration: .5, stagger: .09, ease: 'back.out(2.4)', scrollTrigger: { trigger: '.facts', start: 'top 80%' } });
+
+  // boarding pass slides up, then gets stamped
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '#pass', start: 'top 75%' } });
+  tl.from('#pass', { y: 80, rotate: 4, opacity: 0, duration: .8, ease: 'power3.out' })
+    .from('.stamp', { scale: 3, opacity: 0, duration: .35, ease: 'power4.in' }, '+=.1');
+}
+
+// typing headline: each word gets its own color
+const typed = document.querySelector('.typed');
+if (typed) {
+  const W = JSON.parse(typed.dataset.words);
+  const set = (i) => typed.style.setProperty('--wc', W[i][1]);
+  set(W.length - 1);
+  if (!calm) {
+    let wi = W.length - 1, ci = W[wi][0].length, del = true;
+    const step = () => {
+      let d = 85;
+      if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % W.length; set(wi); ci = 0; d = 260; } }
+      else { ci++; if (ci >= W[wi][0].length) { del = true; d = 1900; } }
+      typed.textContent = W[wi][0].slice(0, Math.max(ci, 0)) || '\u200b';
+      setTimeout(step, d);
+    };
+    setTimeout(step, 2200);
+  }
+}
+
+// verse of the day (rotates daily, nlt)
+const V = [["Romans 8:28","And we know that God causes everything to work together for the good of those who love God and are called according to his purpose for them."],["Romans 12:2","Don’t copy the behavior and customs of this world, but let God transform you into a new person by changing the way you think. Then you will learn to know God’s will for you, which is good and pleasing and perfect."],["2 Timothy 1:7","For God has not given us a spirit of fear and timidity, but of power, love, and self-discipline."],["Matthew 11:28-30","Then Jesus said, “Come to me, all of you who are weary and carry heavy burdens, and I will give you rest. Take my yoke upon you. Let me teach you, because I am humble and gentle at heart, and you will find rest for your souls. For my yoke is easy to bear, and the burden I give you is light.”"],["Philippians 4:8","And now, dear brothers and sisters, one final thing. Fix your thoughts on what is true, and honorable, and right, and pure, and lovely, and admirable. Think about things that are excellent and worthy of praise."],["2 Corinthians 10:5","We destroy every proud obstacle that keeps people from knowing God. We capture their rebellious thoughts and teach them to obey Christ."],["Hebrews 13:8","Jesus Christ is the same yesterday, today, and forever."],["Acts 20:35","And I have been a constant example of how you can help those in need by working hard. You should remember the words of the Lord Jesus: ‘It is more blessed to give than to receive.’"],["1 Peter 4:13","Instead, be very glad—for these trials make you partners with Christ in his suffering, so that you will have the wonderful joy of seeing his glory when it is revealed to all the world."],["John 16:33","I have told you all this so that you may have peace in me. Here on earth you will have many trials and sorrows. But take heart, because I have overcome the world."],["1 Peter 4:19","So if you are suffering in a manner that pleases God, keep on doing what is right, and trust your lives to the God who created you, for he will never fail you."],["Psalm 128:1-2","How joyful are those who fear the Lord, all who follow his ways! You will enjoy the fruit of your labor. How joyful and prosperous you will be!"]];
+{
+  const n = new Date(); const day = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000);
+  const pk = (d) => { const x = Math.sin(d * 12.9898 + 78.233) * 43758.5453; return Math.floor((x - Math.floor(x)) * V.length); };
+  let i = pk(day); if (i === pk(day - 1)) i = (i + 1) % V.length;
+  document.getElementById('vText').textContent = V[i][1];
+  document.getElementById('vRef').textContent = V[i][0].toLowerCase() + ' nlt';
+}
+
+// group chat signup (same klaviyo list as the current site)
+document.querySelectorAll('[data-signup]').forEach((f) => f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const em = f.querySelector('[name=email]'), fn = f.querySelector('[name=first_name]'), m = f.querySelector('.kl-msg'), b = f.querySelector('button');
+  const v = (em.value || '').trim(); m.textContent = '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.textContent = 'that email looks a lil off. try again?'; em.focus(); return; }
+  const attrs = { email: v }; if (fn && fn.value.trim()) attrs.first_name = fn.value.trim();
+  const o = b.textContent; b.disabled = true; b.textContent = 'one sec...';
+  try {
+    const r = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=RTQgyV', { method: 'POST', headers: { 'Content-Type': 'application/vnd.api+json', revision: '2024-10-15' },
+      body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: f.dataset.source, profile: { data: { type: 'profile', attributes: attrs } } }, relationships: { list: { data: { type: 'list', id: f.dataset.list } } } } }) });
+    if (!r.ok) throw 0;
+    f.innerHTML = '<p class="px" style="font-size:18px">you\'re in! check your inbox ✿</p>';
+  } catch { b.disabled = false; b.textContent = o; m.textContent = 'something glitched. try again or email info@brandedbyblair.com'; }
+}));
+</script>

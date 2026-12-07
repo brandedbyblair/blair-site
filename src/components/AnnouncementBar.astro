@@ -1,0 +1,32 @@
+---
+const today = new Date();
+const saleOn = today < new Date('2027-01-08T06:00:00Z');
+const messages = [
+  saleOn && { text: '20% off everything through jan 7, no code needed (mentorship not included)', link: '/services', cta: 'shop now' },
+  { text: 'join the group chat for first dibs on new spots + a free launch-ready checklist', link: '#group-chat', cta: "i'm in" },
+  { text: "payment plans are available on every service, so your dream brand doesn't have to wait", link: '/services', cta: 'see services' },
+  { text: 'the mentorship waitlist is open. round 4 starts jan 31', link: '/mentorship', cta: 'join the waitlist' },
+].filter(Boolean);
+---
+<div class="ann" role="region" aria-label="studio announcements">
+  {messages.map((m, i) => (
+    <p class:list={['ann-msg', { on: i === 0 }]}>
+      <span>{m.text}</span> <a href={m.link}>{m.cta} →</a>
+    </p>
+  ))}
+</div>
+<style>
+.ann{background:var(--ink);color:#fff;height:40px;position:relative;overflow:hidden;font:400 13px/40px var(--f-pixel);text-align:center}
+.ann-msg{position:absolute;inset:0;padding:0 16px;opacity:0;transform:translateY(100%);transition:opacity .4s,transform .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ann-msg.on{opacity:1;transform:none}
+.ann-msg.out{opacity:0;transform:translateY(-100%)}
+.ann a{color:var(--green);text-decoration:none;margin-left:.5em}
+.ann a:hover{text-decoration:underline}
+@media (max-width:640px){.ann{font-size:11px}}
+</style>
+<script>
+const msgs=[...document.querySelectorAll('.ann-msg')];let i=0;
+if(msgs.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>{const cur=msgs[i];cur.classList.remove('on');cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),400);i=(i+1)%msgs.length;msgs[i].classList.add('on');},4500);
+}
+</script>

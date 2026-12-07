@@ -1,0 +1,84 @@
+@font-face{font-family:"General Sans";src:url(/fonts/GeneralSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"General Sans";src:url(/fonts/GeneralSans-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"General Sans";src:url(/fonts/GeneralSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"General Sans";src:url(/fonts/GeneralSans-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Departure Mono";src:url(/fonts/DepartureMono-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gochi Hand";src:url(/fonts/GochiHand-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Inter Fallback";src:url(/fonts/Inter-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  /* brand colors: placeholders from the current site, swap for Tay's palette */
+  --ink:#111111;
+  --paper:#ffffff;
+  --pink:#ff48ba;
+  --pink-soft:#ffc9e8;
+  --pink-deep:#d1007a;
+  --green:#96ff42;
+  --cyan:#00cdde;
+  --mint:#80fef0;
+  --yellow:#ffe562;
+
+  --f-head:"Helvetica Neue",Helvetica,"Inter Fallback",Arial,sans-serif;
+  --f-body:"General Sans",system-ui,sans-serif;
+  --f-pixel:"Departure Mono",ui-monospace,monospace;
+  --f-hand:"Gochi Hand",cursive;
+
+  --radius:22px;
+  --shadow:0 2px 0 var(--ink),0 18px 40px -18px rgba(17,17,17,.45);
+  --wrap:min(1240px,92vw);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;letter-spacing:-.035em;line-height:.95;margin:0}
+p{margin:0}
+.wrap{width:var(--wrap);margin:0 auto}
+.px{font-family:var(--f-pixel);font-weight:400;letter-spacing:0}
+.hand{font-family:var(--f-hand)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* solid chunky buttons: each style gets its own hover */
+.btn{--bc:var(--pink);--tc:var(--ink);display:inline-flex;align-items:center;gap:.55em;font:600 17px/1 var(--f-body);padding:18px 30px 19px;border-radius:999px;text-decoration:none;color:var(--tc);background:var(--bc);border:2.5px solid var(--ink);box-shadow:4px 5px 0 var(--ink);cursor:pointer;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background .2s}
+.btn:active{transform:translate(4px,5px)!important;box-shadow:0 0 0 var(--ink)}
+.btn-pink{--bc:var(--pink);--tc:#fff}
+.btn-pink:hover{transform:translate(-2px,-3px) rotate(-3deg);box-shadow:7px 8px 0 var(--ink)}
+.btn-green{--bc:var(--green)}
+.btn-green:hover{transform:translate(-2px,-3px) rotate(2.5deg);box-shadow:7px 8px 0 var(--ink)}
+.btn-green:hover .wiggle,.btn-cyan:hover .wiggle,.btn-pink:hover .wiggle{animation:wiggle .5s ease-in-out}
+.btn-cyan{--bc:var(--cyan)}
+.btn-cyan:hover{transform:translate(-2px,-3px) scale(1.04);box-shadow:7px 8px 0 var(--ink)}
+.btn-ink{--bc:var(--ink);--tc:#fff;box-shadow:4px 5px 0 var(--pink)}
+.btn-ink:hover{--bc:var(--pink);transform:translate(-2px,-3px) rotate(2deg);box-shadow:7px 8px 0 var(--ink)}
+.btn .wiggle{display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+
+/* patterns */
+.pat-polka{background-color:var(--cyan);background-image:radial-gradient(#fff 21%,transparent 22%),radial-gradient(#fff 21%,transparent 22%);background-size:64px 64px;background-position:0 0,32px 32px}
+.pat-polka-mint{background-color:var(--mint);background-image:radial-gradient(#fff 22%,transparent 23%),radial-gradient(#fff 22%,transparent 23%);background-size:56px 56px;background-position:0 0,28px 28px}
+.pat-check-pink{background-color:#fff;background-image:conic-gradient(var(--pink) 25%,#fff 0 50%,var(--pink) 0 75%,#fff 0);background-size:72px 72px}
+.pat-check-cyan{background-color:#fff;background-image:conic-gradient(var(--mint) 25%,#fff 0 50%,var(--mint) 0 75%,#fff 0);background-size:72px 72px}
+.pat-stripe{background:repeating-linear-gradient(-45deg,var(--pink) 0 14px,#fff 14px 28px)}
+.pat-check{background-image:conic-gradient(var(--ink) 25%,var(--green) 0 50%,var(--ink) 0 75%,var(--green) 0);background-size:28px 28px}
+
+/* smiley cursor (heart-eyes on links and buttons) */
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='14' fill='%23ffe562' stroke='%23111' stroke-width='2.5'/%3E%3Ccircle cx='12' cy='14' r='2' fill='%23111'/%3E%3Ccircle cx='22' cy='14' r='2' fill='%23111'/%3E%3Cpath d='M10.5 19.5c3.5 4.5 9.5 4.5 13 0' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") 17 17,auto}
+a,button,.btn,[role=button],summary,label{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='14' fill='%23ff48ba' stroke='%23111' stroke-width='2.5'/%3E%3Cpath d='M12 16.5l-3-3a1.9 1.9 0 0 1 3-2.3 1.9 1.9 0 0 1 3 2.3z' fill='%23fff' stroke='%23111' stroke-width='1.2'/%3E%3Cpath d='M22 16.5l-3-3a1.9 1.9 0 0 1 3-2.3 1.9 1.9 0 0 1 3 2.3z' fill='%23fff' stroke='%23111' stroke-width='1.2'/%3E%3Cpath d='M10.5 20c3.5 4.5 9.5 4.5 13 0' fill='%23111' stroke='%23111' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 19 19,pointer}
+
+/* stickers (placeholders until Tay's elements land) */
+.sticker{position:absolute;display:inline-block;font:400 15px/1.1 var(--f-pixel);padding:9px 14px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);white-space:nowrap;z-index:3;will-change:transform}
+.badge{position:absolute;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;z-index:3;animation:spin 14s linear infinite}
+.badge svg{width:100%;height:100%;overflow:visible}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* signature edge: pinking-shears zigzag */
+.zig{--zc:var(--paper);position:relative}
+.zig::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;background:linear-gradient(135deg,var(--zc) 50%,transparent 50%) 0 0/24px 16px,linear-gradient(225deg,var(--zc) 50%,transparent 50%) 0 0/24px 16px;transform:scaleY(-1)}
+
+section{position:relative}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
