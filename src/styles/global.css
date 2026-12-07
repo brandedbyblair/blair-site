@@ -36,7 +36,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--f-head);font-weight:700;letter-spacing:-.035em;line-height:.95;margin:0}
 p{margin:0}
 .wrap{width:var(--wrap);margin:0 auto}
-.px{font-family:var(--f-pixel);font-weight:400;letter-spacing:0}
+.px{font-family:var(--f-pixel)!important;font-weight:400!important;letter-spacing:0}
 .hand{font-family:var(--f-hand)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 

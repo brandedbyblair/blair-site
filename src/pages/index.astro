@@ -87,7 +87,7 @@ const marquee = Array(10).fill('allergic to boring');
 
   <!-- logos -->
   <section class="logos">
-    <p class="logos-lbl">brands i've designed for</p>
+    <p class="logos-lbl px">brands i've designed for</p>
     <div class="logo-row"><div class="logo-track">{[...logos,...logos].map(l => <img src={`${IMG}/blair-logo-${l}.png`} alt="" loading="lazy" />)}</div></div>
   </section>
 
@@ -132,9 +132,9 @@ const marquee = Array(10).fill('allergic to boring');
   <!-- verse -->
   <section class="verse">
     <div class="wrap verse-in">
-      <span class="sticker static" style="background:var(--cyan)">verse of the day</span>
+      <span class="sticker static px" style="background:var(--cyan)">verse of the day</span>
       <p id="vText">And now, dear brothers and sisters, one final thing. Fix your thoughts on what is true, and honorable, and right, and pure, and lovely, and admirable. Think about things that are excellent and worthy of praise.</p>
-      <span class="sticker static" style="background:var(--pink);color:#fff" id="vRef">philippians 4:8 nlt</span>
+      <span class="sticker static px" style="background:var(--pink);color:#fff" id="vRef">philippians 4:8 nlt</span>
     </div>
   </section>
 
@@ -261,7 +261,7 @@ const marquee = Array(10).fill('allergic to boring');
 
 /* logos */
 .logos{padding:40px 0 70px;text-align:center;border-block:2px solid var(--ink);background:#fff}
-.logos-lbl{font-size:15px;font-weight:600;margin-bottom:26px}
+.logos-lbl{font-size:16px;margin-bottom:26px}
 .logo-row{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .logo-track{display:inline-flex;gap:64px;align-items:center;animation:slide 40s linear infinite}
 .logo-track img{height:54px;width:auto;filter:grayscale(1) contrast(1.2);opacity:.85;transition:filter .3s,opacity .3s}
