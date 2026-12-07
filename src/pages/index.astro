@@ -270,13 +270,13 @@ const marquee = Array(10).fill('allergic to boring');
 
 /* vibs */
 .vibs{background:var(--ink);color:#fff;overflow:hidden}
-.vibs-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 40px}
+.vibs-pin{height:100vh;display:flex;flex-direction:column;padding:120px 0 100px}
 .vibs-head{display:flex;align-items:end;gap:32px;margin-bottom:18px}
 .vibs-head h2{font-size:clamp(56px,7vw,104px)}
 .vibs-head p{max-width:300px;color:#ddd}
 .vibs-head .btn{margin-left:auto}
-.vibs-table{position:relative;height:min(70vh,660px);margin:0 4vw}
-.vcard{position:absolute;left:50%;top:50%;width:min(205px,16vw);margin:calc(min(205px,16vw) * -0.7) 0 0 calc(min(205px,16vw) * -0.5)}
+.vibs-table{position:relative;flex:1;min-height:0;margin:24px 4vw 0}
+.vcard{--cw:min(200px,14.5vw,22vh);position:absolute;left:50%;top:50%;width:var(--cw);margin:calc(var(--cw) * -0.72) 0 0 calc(var(--cw) * -0.5)}
 .vcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:2.5px solid #fff;box-shadow:6px 8px 0 rgba(255,255,255,.25)}
 .vcard h3{display:inline-block;font-size:19px;margin-top:10px;background:var(--ink);padding:4px 8px 6px;border-radius:8px}
 .vtag{color:var(--ink);top:14px;left:-12px}
@@ -350,7 +350,7 @@ const marquee = Array(10).fill('allergic to boring');
   .gcard:nth-child(2){transform:none}
   .girls-head,.vibs-head{flex-direction:column;align-items:start}
   .vibs-head .btn{margin-left:0}
-  .vibs-pin{min-height:auto}
+  .vibs-pin{height:auto;padding:90px 0 110px}
   .vibs-table{height:auto;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 4vw 20px}
   .vcard{position:relative;left:auto;top:auto;margin:0;width:72vw;flex-shrink:0;scroll-snap-align:center}
   .pass{grid-template-columns:1fr 84px}.pass::before,.pass::after{right:72px}.pass-route strong{font-size:40px}
@@ -408,10 +408,12 @@ if (!calm) {
     '(min-width: 901px)': () => {
       const cards = gsap.utils.toArray('.vcard');
       const table = document.querySelector('.vibs-table');
-      const spots = [[-0.38,-0.26,-8],[-0.02,-0.3,4],[0.36,-0.24,7],[-0.24,0.3,5],[0.12,0.27,-5],[0.42,0.31,-9]];
+      const spots = [[-0.38,-0.24,-8],[-0.02,-0.27,4],[0.36,-0.22,7],[-0.24,0.25,5],[0.12,0.23,-5],[0.4,0.26,-9]];
       gsap.set(cards, { x: 0, y: 0, rotate: (i) => (i - 2.5) * 3, zIndex: (i) => 10 - i });
       const tl = gsap.timeline({ scrollTrigger: { trigger: '.vibs', start: 'top top', end: '+=1400', pin: true, scrub: 1, invalidateOnRefresh: true } });
-      tl.to(cards, { x: (i) => spots[i][0] * table.clientWidth, y: (i) => spots[i][1] * table.clientHeight, rotate: (i) => spots[i][2], duration: 1, stagger: .18, ease: 'power2.out' })
+      const room = () => Math.max(0, (table.clientHeight - cards[0].offsetHeight) / 2);
+      const single = () => table.clientHeight < cards[0].offsetHeight * 1.85;
+      tl.to(cards, { x: (i) => single() ? (-0.4 + i * 0.16) * table.clientWidth : spots[i][0] * table.clientWidth, y: (i) => single() ? (i % 2 ? 1 : -1) * table.clientHeight * 0.07 : Math.sign(spots[i][1]) * room(), rotate: (i) => spots[i][2], duration: 1, stagger: .18, ease: 'power2.out' })
         .from('.vtag', { scale: 0, rotate: -40, duration: .25, stagger: .08, ease: 'back.out(3)' }, '-=.4');
     },
   });
