@@ -6,7 +6,7 @@ const vibs = [
   ['Mariah the Scientist','official tour merch','mariah-08','var(--pink)'],
   ['SheVault','website + packaging','shevault-01','var(--green)'],
   ['MinksXAsia','full rebrand','minksxasia-01','var(--cyan)'],
-  ['Velissé Hair','rebrand','velisse-01','var(--pink)'],
+  ['Velissé Hair','full rebrand','velisse-01','var(--pink)'],
   ['BeLashedByAlii','full rebrand','belashedbyalii-01','var(--pink-soft)'],
   ['KLuxeAllure','packaging + content','kluxeallure-01','var(--mint)'],
 ];
@@ -32,7 +32,7 @@ const marquee = Array(10).fill('allergic to boring');
           <a href="/services" class="btn btn-pink">browse services</a>
           <a href="/book" class="btn btn-green">book a call</a>
         </div>
-        <p class="px micro"><span class="live-dot"></span> now booking 2027 projects.</p>
+        <p class="micro"><span class="live-dot"></span> now booking 2027 projects</p>
       </div>
       <div class="hero-photo">
         <div class="strip">
@@ -62,22 +62,22 @@ const marquee = Array(10).fill('allergic to boring');
   <section class="girls">
     <div class="wrap">
       <div class="girls-head">
-        <h2>which girl<br/><span class="px tilt">are you?</span></h2>
+        <h2>which girl<br/><span class="pop" style="--pc:var(--green)">are you?</span></h2>
         <p>every brand is at a different stage. find yours and i'll show you where to start.</p>
       </div>
       <div class="cards3">
         <a href="/services/packages" class="gcard" style="--bg:var(--pink)">
-          <span class="px num">01</span><h3>just getting started</h3>
+          <span class="num">01</span><h3>just getting started</h3>
           <p>new brand, big plans, zero visuals? a package gets you the whole look at once: logo, brand board and the pieces you'll actually use.</p>
           <span class="go">see the packages →</span>
         </a>
         <a href="/services" class="gcard" style="--bg:var(--cyan)">
-          <span class="px num">02</span><h3>ready for an upgrade</h3>
+          <span class="num">02</span><h3>ready for an upgrade</h3>
           <p>the brand works, but the look hasn't caught up to where you are. websites, logo suites and à la carte pieces to close the gap.</p>
           <span class="go">see all services →</span>
         </a>
         <a href="/girls-trip" class="gcard" style="--bg:var(--green)">
-          <span class="px num">03</span><h3>ready to relaunch</h3>
+          <span class="num">03</span><h3>ready to relaunch</h3>
           <p>a whole new look, a creative direction plan and the option to spend 48 hours with me bringing it to life. my flagship, application only.</p>
           <span class="go">apply for the girls' trip →</span>
         </a>
@@ -87,7 +87,7 @@ const marquee = Array(10).fill('allergic to boring');
 
   <!-- logos -->
   <section class="logos">
-    <p class="px logos-lbl">brands i've designed for</p>
+    <p class="logos-lbl">brands i've designed for</p>
     <div class="logo-row"><div class="logo-track">{[...logos,...logos].map(l => <img src={`${IMG}/blair-logo-${l}.png`} alt="" loading="lazy" />)}</div></div>
   </section>
 
@@ -95,11 +95,11 @@ const marquee = Array(10).fill('allergic to boring');
   <section class="vibs" id="vibs">
     <div class="vibs-pin">
       <div class="wrap vibs-head">
-        <h2>my <span class="px tilt pinkt">VIBs</span></h2>
+        <h2>my <span class="pop" style="--pc:var(--pink)">VIBs</span></h2>
         <p>very important brands. the ones who got the full experience.</p>
         <a href="/portfolio" class="btn btn-cyan">browse the portfolio</a>
       </div>
-      <div class="vibs-track">
+      <div class="vibs-table">
         {vibs.map(([name, what, img, col], i) => (
           <article class="vcard" style={`--tilt:${i % 2 ? 2.5 : -2.5}deg`}>
             <img src={`${IMG}/blair-${img}.webp`} alt={`${name} project`} loading="lazy" />
@@ -112,21 +112,19 @@ const marquee = Array(10).fill('allergic to boring');
   </section>
 
   <!-- about -->
-  <section class="about pat-check-pink">
+  <section class="about">
     <div class="wrap about-in">
       <div class="about-photo">
+        <div class="check-tile pat-check-pink" aria-hidden="true"></div>
         <div class="photo-card blue"><img src={`${IMG}/blair-home-02.webp`} alt="Hannah holding a pink tablet and smiling" loading="lazy" /></div>
-        <span class="sticker rot" data-rot="-12" style="background:var(--pink);color:#fff;left:-18px;top:8%">Jesus-loving island gal</span>
-        <span class="sticker rot" data-rot="10" style="background:var(--mint);right:-26px;top:46%">twenty-something creative</span>
-        <span class="sticker rot" data-rot="-8" style="background:var(--green);left:10%;bottom:-18px">10+ years in the design chair</span>
-      </div>
+                              </div>
       <div class="about-copy">
-        <h2>the brains behind<br/>the <span class="px tilt pinkt">brands</span></h2>
-        <p class="lead">just a born, bred, ga dead bahamian gal, sumn' light. for 10+ years i've been making brands look expensive, from lash and hair brands to official tour merch. i treat every brand like it's my bestie's, because the little details are the whole point.</p>
+        <h2>the brains behind<br/>the <span class="pop" style="--pc:var(--cyan)">brands</span></h2>
+        <p class="lead">just a born, bred, ga dead bahamian gal who loves her laptop a little too much. for 10+ years i've been making brands look the part, down to some of your faves (and you didn't even know it). i treat every brand like it's my bestie's, because the little details are the whole point.</p>
         <ul class="facts">
-          {facts.map(([f, e]) => <li class="fact px"><span class="fact-ic" aria-hidden="true">{e}</span>{f}</li>)}
+          {facts.map(([f, e]) => <li class="fact"><span class="fact-ic" aria-hidden="true">{e}</span>{f}</li>)}
         </ul>
-        <a href="/about" class="btn btn-pink">meet your bff <span class="wiggle">♡</span></a>
+        <a href="/about" class="btn btn-cyan">meet your bff <span class="wiggle">♡</span></a>
       </div>
     </div>
   </section>
@@ -145,19 +143,22 @@ const marquee = Array(10).fill('allergic to boring');
     <div class="wrap trip-in">
       <div class="trip-copy">
         <h2>the girls' trip</h2>
-        <p class="sub">a roundtrip from blah to <mark>bold.</mark></p>
+        <p class="sub">your brand's <mark>first-class</mark> upgrade.</p>
         <p>a full rebrand and a creative direction plan, with the option to spend 48 hours together bringing it all to life. day one is the big reveal. day two, we shoot. you leave with a brand that finally looks like the girl running it.</p>
-        <span class="px seats">only 2 seats a quarter.</span>
         <div class="ctas"><a href="/girls-trip/apply" class="btn btn-pink">apply for a seat</a><a href="/girls-trip" class="btn btn-cyan">see the itinerary <span class="wiggle">✈</span></a></div>
       </div>
       <div class="pass" id="pass">
-        <div class="pass-top"><b>BLAIR</b><span class="px">roundtrip · 2027</span></div>
-        <div class="pass-route"><div><small class="px">from</small><strong>blah</strong></div><span class="plane">✈</span><div><small class="px">to</small><strong>bold</strong></div></div>
-        <div class="pass-meta px"><div><small>passenger</small>your brand</div><div><small>seats</small>2 a quarter</div><div><small>boarding</small>apply only</div></div>
-        <div class="stamp px">approved</div>
-        <span class="sticker static" style="background:var(--green);left:-24px;top:-18px">full rebrand</span>
-        <span class="sticker static" style="background:var(--cyan);right:-20px;top:24%">creative direction plan</span>
-        <span class="sticker static" style="background:var(--ink);color:#fff;right:12%;bottom:-20px">first class: 48 hours together</span>
+        <div class="pass-main">
+          <div class="pass-top"><b>BLAIR</b><span class="px">boarding pass · 2027</span></div>
+          <div class="pass-route"><div><small>from</small><strong>blah</strong></div><span class="plane" aria-hidden="true">✈</span><div><small>to</small><strong>bold</strong></div></div>
+          <div class="pass-meta"><div><small>passenger</small><span class="px">your brand</span></div><div><small>seats</small><span class="px">2 / quarter</span></div><div><small>class</small><span class="px">first</span></div></div>
+          <div class="stamp">approved</div>
+        </div>
+        <div class="pass-stub">
+          <span class="stub-lbl">admit one</span>
+          <span class="barcode" aria-hidden="true"></span>
+          <span class="px stub-no">BBB-2027</span>
+        </div>
       </div>
     </div>
   </section>
@@ -190,14 +191,14 @@ const marquee = Array(10).fill('allergic to boring');
     <div class="wrap gc-in">
       <img src={`${IMG}/blair-home-03.webp`} alt="Illustration of Hannah with headphones" loading="lazy" class="gc-art" />
       <div class="gc-copy">
-        <h2>join the group <span class="px tilt">chat</span></h2>
+        <h2>join the group <span class="pop" style="--pc:var(--green)">chat</span></h2>
         <p>studio updates, first dibs when new spots open and a free launch-ready checklist, straight to your inbox.</p>
         <form class="gc-form" data-signup data-list="Y7Nzey" data-source="homepage group chat">
           <label>first name<input name="first_name" autocomplete="given-name" /></label>
           <label>email<input name="email" type="email" required autocomplete="email" /></label>
           <button class="btn btn-ink" type="submit">i'm in</button>
           <p class="kl-msg px" aria-live="polite"></p>
-          <p class="px fine">no spam, ever. unsubscribe anytime.</p>
+          <p class="fine">no spam, ever. unsubscribe anytime.</p>
         </form>
       </div>
     </div>
@@ -216,8 +217,9 @@ const marquee = Array(10).fill('allergic to boring');
 .tilt{display:inline-block;transform:rotate(-3deg);font-size:.7em}
 .pinkt{color:var(--pink)}
 .lead{font-size:19px;max-width:560px;margin:26px 0 30px}
+.pop{display:inline-block;color:var(--pc,var(--pink));-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg)}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.micro{margin-top:24px;font-size:14px;display:flex;align-items:center;gap:10px}
+.micro{margin-top:24px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
 .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--ink);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.4}}
 .hero-photo{position:relative;justify-self:center;width:min(430px,100%)}
@@ -254,12 +256,12 @@ const marquee = Array(10).fill('allergic to boring');
 .gcard:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:8px 16px 0 var(--ink)}
 .gcard:nth-child(2):hover{transform:translateY(18px) rotate(1.5deg)}
 .gcard h3{font-size:34px}
-.num{font-size:14px}
+.num{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;font-weight:700;font-size:15px}
 .go{margin-top:auto;font-weight:600;font-size:15px}
 
 /* logos */
 .logos{padding:40px 0 70px;text-align:center;border-block:2px solid var(--ink);background:#fff}
-.logos-lbl{font-size:14px;margin-bottom:26px}
+.logos-lbl{font-size:15px;font-weight:600;margin-bottom:26px}
 .logo-row{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .logo-track{display:inline-flex;gap:64px;align-items:center;animation:slide 40s linear infinite}
 .logo-track img{height:54px;width:auto;filter:grayscale(1) contrast(1.2);opacity:.85;transition:filter .3s,opacity .3s}
@@ -268,25 +270,26 @@ const marquee = Array(10).fill('allergic to boring');
 
 /* vibs */
 .vibs{background:var(--ink);color:#fff;overflow:hidden}
-.vibs-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px 0}
-.vibs-head{display:flex;align-items:end;gap:32px;margin-bottom:46px}
+.vibs-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 40px}
+.vibs-head{display:flex;align-items:end;gap:32px;margin-bottom:18px}
 .vibs-head h2{font-size:clamp(56px,7vw,104px)}
 .vibs-head p{max-width:300px;color:#ddd}
 .vibs-head .btn{margin-left:auto}
-.vibs-track{display:flex;gap:30px;padding:0 4vw;width:max-content}
-.vcard{position:relative;width:min(380px,78vw);transform:rotate(var(--tilt))}
-.vcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:2px solid #fff}
-.vcard h3{font-size:30px;margin-top:18px}
-.vtag{color:var(--ink);top:18px;left:-12px}
+.vibs-table{position:relative;height:min(70vh,660px);margin:0 4vw}
+.vcard{position:absolute;left:50%;top:50%;width:min(205px,16vw);margin:calc(min(205px,16vw) * -0.7) 0 0 calc(min(205px,16vw) * -0.5)}
+.vcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:2.5px solid #fff;box-shadow:6px 8px 0 rgba(255,255,255,.25)}
+.vcard h3{display:inline-block;font-size:19px;margin-top:10px;background:var(--ink);padding:4px 8px 6px;border-radius:8px}
+.vtag{color:var(--ink);top:14px;left:-12px}
 
 /* about */
-.about{padding:120px 0 140px;border-block:2.5px solid var(--ink)}
-.about-copy{background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:40px;box-shadow:10px 10px 0 var(--ink)}
+.about{padding:120px 0 130px;background:var(--pink-soft);border-block:2.5px solid var(--ink)}
+.check-tile{position:absolute;width:58%;aspect-ratio:1;right:-38px;top:-38px;border:2.5px solid var(--ink);border-radius:24px;z-index:0}
+.about-photo .photo-card{position:relative;z-index:1}
 .about-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
 .about-photo{position:relative}
 .about-copy h2{font-size:clamp(48px,5.6vw,84px)}
 .facts{list-style:none;padding:0;margin:0 0 34px;border-top:2px solid var(--ink)}
-.fact{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:2px solid var(--ink);font-size:16px}
+.fact{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--ink);font-size:17px;font-weight:500}
 .fact-ic{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:16px}
 
 /* verse */
@@ -301,18 +304,25 @@ const marquee = Array(10).fill('allergic to boring');
 .trip-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .trip h2{font-size:clamp(52px,6.4vw,96px)}
 .sub{font:600 26px var(--f-body);margin:12px 0 20px}
+.trip-copy .ctas{margin-top:28px}
 .sub mark{background:var(--pink);color:#fff;padding:0 .2em;border-radius:6px}
-.seats{display:inline-block;background:var(--green);border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;margin:22px 0 26px}
-.pass{position:relative;background:#fff;border:2px solid var(--ink);border-radius:26px;box-shadow:12px 12px 0 var(--ink);overflow:visible}
-.pass-top{background:var(--pink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-radius:24px 24px 0 0;border-bottom:2px dashed var(--ink);font-size:14px}
+.seats-old{display:inline-block;background:var(--green);border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;margin:22px 0 26px}
+.pass{position:relative;display:grid;grid-template-columns:1fr 120px;background:#fff;border:2.5px solid var(--ink);border-radius:26px;box-shadow:12px 12px 0 var(--ink)}
+.pass-main{position:relative;border-right:3px dashed var(--ink)}
+.pass-stub{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 10px;background:var(--green);border-radius:0 23px 23px 0}
+.pass::before,.pass::after{content:"";position:absolute;right:108px;width:26px;height:26px;border-radius:50%;background:var(--mint);border:2.5px solid var(--ink);z-index:2}
+.pass::before{top:-14px}.pass::after{bottom:-14px}
+.stub-lbl{writing-mode:vertical-rl;font:700 18px var(--f-head);letter-spacing:-.02em}
+.barcode{width:62px;height:120px;background:repeating-linear-gradient(0deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 14px,transparent 14px 16px)}
+.stub-no{font-size:11px;writing-mode:vertical-rl}
+.pass-top{background:var(--pink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-radius:23px 0 0 0;border-bottom:2.5px solid var(--ink);font-size:13px}
 .pass-top b{font:700 28px var(--f-head);letter-spacing:-.04em}
-.pass-route{display:flex;justify-content:space-between;align-items:center;padding:30px 26px}
-.pass-route small{display:block;font-size:12px}
-.pass-route strong{font:700 54px/1 var(--f-head);letter-spacing:-.04em}
+.pass-route{display:flex;justify-content:space-between;align-items:center;padding:28px 26px}
+.pass-route small,.pass-meta small{display:block;font-size:12px;font-weight:600;opacity:.6}
+.pass-route strong{font:700 56px/1 var(--f-head);letter-spacing:-.04em}
 .plane{font-size:34px}
-.pass-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 26px 28px;font-size:14px}
-.pass-meta small{display:block;font-size:11px;opacity:.6}
-.stamp{position:absolute;right:30px;bottom:70px;font-size:22px;color:var(--pink-deep);border:3px solid var(--pink-deep);border-radius:10px;padding:6px 14px;transform:rotate(-14deg) scale(1);opacity:.9}
+.pass-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 26px 74px;font-size:15px}
+.stamp{position:absolute;right:30px;bottom:18px;font:800 22px var(--f-body);color:var(--pink-deep);border:3px solid var(--pink-deep);border-radius:10px;padding:4px 14px;transform:rotate(-14deg);opacity:.9}
 
 /* also */
 .also{padding:120px 0}
@@ -326,13 +336,13 @@ const marquee = Array(10).fill('allergic to boring');
 
 /* group chat */
 .gc{padding:0 0 120px}
-.gc-in{background:var(--cyan);border:2px solid var(--ink);border-radius:32px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;padding:48px 56px;box-shadow:10px 10px 0 var(--ink)}
+.gc-in{background:var(--pink-soft);border:2px solid var(--ink);border-radius:32px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;padding:48px 56px;box-shadow:10px 10px 0 var(--ink)}
 .gc-copy h2{font-size:clamp(46px,5vw,76px);margin-bottom:16px}
 .gc-form{display:grid;gap:14px;margin-top:26px;max-width:460px}
 .gc-form label{font-size:14px;font-weight:600;display:grid;gap:6px}
 .gc-form input{font:16px var(--f-body);padding:14px 18px;border:2px solid var(--ink);border-radius:14px;background:#fff}
 .gc-form .btn{justify-content:center}
-.fine{font-size:12px}
+.fine{font-size:13px}
 
 @media (max-width:900px){
   .hero-in,.about-in,.trip-in,.gc-in{grid-template-columns:1fr}
@@ -341,8 +351,9 @@ const marquee = Array(10).fill('allergic to boring');
   .girls-head,.vibs-head{flex-direction:column;align-items:start}
   .vibs-head .btn{margin-left:0}
   .vibs-pin{min-height:auto}
-  .vibs-track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding-bottom:20px}
-  .vcard{scroll-snap-align:center;flex-shrink:0}
+  .vibs-table{height:auto;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 4vw 20px}
+  .vcard{position:relative;left:auto;top:auto;margin:0;width:72vw;flex-shrink:0;scroll-snap-align:center}
+  .pass{grid-template-columns:1fr 84px}.pass::before,.pass::after{right:72px}.pass-route strong{font-size:40px}
   .verse-in{flex-direction:column;align-items:start}
   .gc-in{padding:32px 24px}
   .status-bar{flex-direction:column;font-size:14px}
@@ -388,17 +399,20 @@ if (!calm) {
   });
 
   // pixel headline words tilt into place
-  gsap.utils.toArray('.tilt').forEach((w) => {
+  gsap.utils.toArray('.pop').forEach((w) => {
     gsap.from(w, { rotate: 14, y: 20, opacity: 0, duration: .8, ease: 'back.out(2)', scrollTrigger: { trigger: w, start: 'top 85%' } });
   });
 
-  // VIBs: pin and slide sideways (desktop)
+  // VIBs: cards start as one stacked deck, then get dealt out across the table as you scroll (desktop)
   ScrollTrigger.matchMedia({
     '(min-width: 901px)': () => {
-      const track = document.querySelector('.vibs-track');
-      const dist = () => track.scrollWidth - innerWidth + 80;
-      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.vibs', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 1, invalidateOnRefresh: true } });
-      gsap.from('.vtag', { scale: 0, rotate: -40, duration: .5, stagger: .12, ease: 'back.out(3)', scrollTrigger: { trigger: '.vibs', start: 'top 60%' } });
+      const cards = gsap.utils.toArray('.vcard');
+      const table = document.querySelector('.vibs-table');
+      const spots = [[-0.38,-0.26,-8],[-0.02,-0.3,4],[0.36,-0.24,7],[-0.24,0.3,5],[0.12,0.27,-5],[0.42,0.31,-9]];
+      gsap.set(cards, { x: 0, y: 0, rotate: (i) => (i - 2.5) * 3, zIndex: (i) => 10 - i });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '.vibs', start: 'top top', end: '+=1400', pin: true, scrub: 1, invalidateOnRefresh: true } });
+      tl.to(cards, { x: (i) => spots[i][0] * table.clientWidth, y: (i) => spots[i][1] * table.clientHeight, rotate: (i) => spots[i][2], duration: 1, stagger: .18, ease: 'power2.out' })
+        .from('.vtag', { scale: 0, rotate: -40, duration: .25, stagger: .08, ease: 'back.out(3)' }, '-=.4');
     },
   });
 
