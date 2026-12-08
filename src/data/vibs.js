@@ -1,0 +1,96 @@
+// VIB case studies (copy from the live site, rebrand 2027)
+// section types: gallery (image grid), deck (side-scroll), site (browser + phone previews)
+const i = (slug, n) => `blair-${slug}-${String(n).padStart(2, '0')}.webp`;
+
+export const vibs = [
+  {
+    slug: 'mariah-the-scientist', name: 'Mariah the Scientist', short: 'Mariah', color: 'var(--green)',
+    kicker: 'official tour merch', title: 'hearts sold separately tour merch',
+    intro: "i've been a fan of Mariah since 2020, so designing for the hearts sold separately tour was a dream. my goal was to push past traditional tour merch and make pieces that felt experimental, fashion-forward and true to this era.",
+    tags: ['merch concepts', 'tees + a hoodie', 'multiple colorways'],
+    hero: i('mariah', 1), heroCap: 'meeting Mariah, round two', cover: i('mariah', 2),
+    card: 'merch concepts for the hearts sold separately tour, including the "attention" tee that made it to her official store.', cardTags: ['13 merch concepts'],
+    stats: [['13', 'total designs'], ['2', 'styles: tees + a hoodie'], ['3', 'fan favorites'], ['1', 'tee in her official store']],
+    sections: [
+      { type: 'deck', title: 'the concepts', text: 'a mix of photo-based graphics and typography-driven pieces, with some designs offered in different tee colors. swipe through the deck.', imgs: [2, 3, 4, 5, 6, 7].map((n) => i('mariah', n)) },
+      { type: 'feature', title: 'the final pick', label: 'live in her official store', text: 'the "attention" tee: a pink and green duotone graphic with her signature, printed on a mineral wash tee. it\'s available now in her official store.', imgs: [i('mariah', 8)], link: 'https://mariahthescientist.shop/products/attention-mineral-wash-tee-mineral-black', linkLabel: 'see it in her store' },
+      { type: 'gallery', title: 'more from the collection', imgs: [i('mariah', 9), i('mariah', 10)] },
+    ],
+    marquee: ['hearts sold separately', 'official tour merch', '13 concepts', 'the "attention" tee'],
+  },
+  {
+    slug: 'shevault', name: 'SheVault', short: 'SheVault', color: 'var(--cyan)',
+    kicker: 'website + packaging', title: "lash supplies for techs who don't do mid",
+    intro: 'SheVault has been with me since 2024. she already had her logo, so we put everything into the rest: packaging, labels and her newest website, built around the idea of a vault you have to crack.',
+    tags: ['website', 'packaging', 'labels'],
+    hero: i('shevault', 1), heroCap: 'the website is the star', cover: i('shevault', 1),
+    card: 'packaging, labels and her newest website, built to feel like a members-only vault.', cardTags: ['website', 'packaging', 'labels'],
+    stats: [['2024', 'client since'], ['3', 'services: website, packaging, labels'], ['1', 'vault-dial product finder on her site']],
+    sections: [
+      { type: 'site', title: 'the website', text: 'her newest site: black, white, chrome and red, built to feel like stepping inside the vault. scroll the preview to see the homepage.', url: 'shevault.co', link: 'https://shevault.co', desktop: i('shevault', 2), phones: [i('shevault', 3), i('shevault', 4)] },
+      { type: 'gallery', title: 'the packaging', text: 'lash trays, boxes and jars that match the vault look, from the "class is in session" tray to the chrome-and-red jar.', imgs: [5, 6, 7, 8].map((n) => i('shevault', n)) },
+    ],
+    marquee: ['the vault is open', 'packaging', 'labels', 'website'],
+  },
+  {
+    slug: 'minksxasia', name: 'MinksXAsia', short: 'Asia', color: 'var(--pink-soft)',
+    kicker: 'full rebrand', title: 'a luxury lash experience, from the shoot plan to the shelf',
+    intro: 'Asia has been a client since 2024. we started with creative direction for her shoot, then built the logo suite, packaging, labels and a new website so every piece of the brand matches.',
+    tags: ['rebrand', 'creative direction', 'logo suite', 'website', 'packaging', 'labels'],
+    hero: i('minksxasia', 1), heroCap: 'the whole experience', cover: i('minksxasia', 1),
+    card: 'a full rebrand from the shoot plan to the shelf, plus a new site and packaging to match.', cardTags: ['rebrand', 'creative direction', 'logo suite', 'website', 'packaging', 'labels'],
+    stats: [['2024', 'client since'], ['6', 'services in one rebrand'], ['1', 'full rebrand, from shoot to shelf']],
+    sections: [
+      { type: 'gallery', title: 'the brand', text: 'a soft pink and chrome look with a script logo, a monogram submark and a brand board to keep every future design on track.', imgs: [i('minksxasia', 2)] },
+      { type: 'gallery', title: 'the shoot', text: 'i planned the concept, poses and styling so every shot feels soft, glam and on brand.', imgs: [3, 4, 5].map((n) => i('minksxasia', n)) },
+      { type: 'gallery', title: 'the details', text: 'bottles, a loyalty card and content, mixed in with more from the shoot.', imgs: [6, 7, 8, 9, 10, 11].map((n) => i('minksxasia', n)) },
+      { type: 'site', title: 'the website', text: 'her new shopify store, built to feel like a luxury lash experience on desktop and mobile. scroll the preview to see the whole homepage.', url: 'minksxasia', link: 'https://minksxasia-llc.myshopify.com', desktop: i('minksxasia', 12), phones: [i('minksxasia', 13), i('minksxasia', 14)] },
+    ],
+    marquee: ['luxury delivered', 'keep it on', 'make it last', 'lock it in'],
+  },
+  {
+    slug: 'velisse', name: 'Velissé Hair', short: 'Velissé', color: 'var(--yellow)',
+    kicker: 'rebrand', title: 'from Imperial Virgin Hair to Velissé',
+    intro: "i've worked with her since she was Imperial Virgin Hair. the rebrand gave her a new name to stand behind, with a logo suite, creative direction for the launch shoot, packaging, a new website and social content.",
+    tags: ['creative direction', 'logo suite', 'website', 'packaging', 'content'],
+    hero: i('velisse', 1), heroCap: 'new name, new look', cover: i('velisse', 1),
+    card: 'from Imperial Virgin Hair to Velissé: a new name, a new look and the shoot to launch it.', cardTags: ['rebrand', 'creative direction', 'logo suite', 'website', 'packaging', 'content'],
+    stats: [['6', 'services in one rebrand'], ['1', 'new name'], ['4', 'models in the launch shoot']],
+    sections: [
+      { type: 'gallery', title: 'the logo suite', text: 'gold and dusty rose, with a monogram that works on everything from boxes to social posts.', imgs: [i('velisse', 2), i('velisse', 3)] },
+      { type: 'gallery', title: 'the launch shoot', text: 'i planned the concept, styling and poses for her launch: four models, matching rose tones and plenty of hair.', imgs: [4, 5, 6].map((n) => i('velisse', n)) },
+      { type: 'site', title: 'the website', text: 'her new shopify site for wigs, bundles and services. scroll the preview to see the whole homepage.', url: 'velissehairco.com', link: 'https://velissehairco.com', desktop: i('velisse', 7) },
+    ],
+    marquee: ['the standard is luxury', 'new name', 'new look', 'velissé'],
+  },
+  {
+    slug: 'belashedbyalii', name: 'BeLashedByAlii', short: 'Alii', color: 'var(--pink)',
+    kicker: 'full rebrand', title: 'a lash brand that wanted edge with her pink',
+    intro: 'Alii has been a client since 2025. her rebrand covers creative direction, the logo suite, website, packaging and labels, with a gothic, Y2K edge in hot pink, black and chrome.',
+    tags: ['rebrand', 'creative direction', 'logo suite', 'website', 'packaging', 'labels'],
+    hero: i('belashedbyalii', 1), heroCap: 'pink with an edge', cover: i('belashedbyalii', 1),
+    card: 'a full rebrand for a lash brand that wanted edge with her pink.', cardTags: ['rebrand', 'creative direction', 'logo suite', 'website', 'packaging', 'labels'],
+    stats: [['2025', 'client since'], ['6', 'services in one rebrand'], ['3', 'logos in her suite']],
+    sections: [
+      { type: 'gallery', title: 'the logo suite', text: 'a blackletter main logo, an alternate with wings and a monogram submark, plus a chrome heart graphic for packaging and content.', imgs: [2, 3, 4].map((n) => i('belashedbyalii', n)) },
+      { type: 'gallery', title: 'the shoot', text: 'i planned the concept, styling and poses: black leather, pink hair and plenty of attitude.', imgs: [i('belashedbyalii', 5), i('belashedbyalii', 6)] },
+      { type: 'site', title: 'the website', text: 'her new shopify store in hot pink, black and chrome, from the shop-by-collection charms to the "press your debut album" signup. scroll the preview to see the whole homepage.', url: 'belashedbyalii', desktop: i('belashedbyalii', 7) },
+    ],
+    marquee: ['pretty grl approved', 'pink with an edge', 'chrome hearts', 'Y2K'],
+  },
+  {
+    slug: 'kluxeallure', name: 'KLuxeAllure', short: 'Kailyn', color: 'var(--mint)',
+    kicker: '5+ years together', title: 'packaging, content and a website for a lash supply brand',
+    intro: 'Kailyn and i have worked together for 5+ years. her brand has done $1M+ in sales, and her storefront features products i designed. everything here was made to sell.',
+    tags: ['packaging', 'social content', 'website'],
+    hero: i('kluxeallure', 1), heroCap: '5+ years and counting', cover: i('kluxeallure', 1),
+    card: '5+ years together, $1M+ in sales, and now her own storefront carrying products i designed.', cardTags: ['5+ years', 'packaging', 'content', 'website'],
+    stats: [['5+', 'years together'], ['$1M+', 'in sales'], ['3', 'services: packaging, content, website']],
+    sections: [
+      { type: 'gallery', title: 'the packaging', text: 'boxes, bags, bottles and inserts in her signature pink, made to look good on a shelf and in an unboxing video.', imgs: [2, 3, 4, 5, 6, 7].map((n) => i('kluxeallure', n)) },
+      { type: 'gallery', title: 'the content', text: 'social flyers for her sales, giveaways and VIP list.', imgs: [8, 9, 10].map((n) => i('kluxeallure', n)) },
+      { type: 'site', title: 'the website', text: 'her shopify store for lash supplies, mentorship and more. scroll the preview to see the whole homepage.', url: 'kluxeallure.com', link: 'https://kluxeallure.com', desktop: i('kluxeallure', 11) },
+    ],
+    marquee: ['luxe products for luxe artists', '$1M+ in sales', '5+ years', 'content'],
+  },
+];

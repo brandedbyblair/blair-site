@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { vibs } from '../data/vibs.js';
+import '../styles/vibs.css';
+import '../styles/services.css';
+const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
+---
+<Base title="portfolio | Branded by Blair" description="my VIBs: very important brands who got the full experience. branding, websites, packaging and creative direction for beauty brands.">
+  <section class="pf-hero">
+    <div class="wrap">
+      <h1>my <span class="pop" style="--pc:var(--pink)">VIBs</span></h1>
+      <p>very important brands, aka the girls who got the full experience. tap a brand to see the work.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap pf-grid">
+      {vibs.map((v) => (
+        <a href={`/${v.slug}`} class="vcard2" style={`--c:${v.color}`}>
+          <div class="img"><span class="kick">{v.kicker}</span><img src={`${IMG}/${v.cover}`} alt={`${v.name} work`} loading="lazy" /></div>
+          <div class="row"><h2>{v.name}</h2><span class="go" aria-hidden="true">→</span></div>
+          <p>{v.card}</p>
+          <div class="chips2">{v.cardTags.map((t) => <span>{t}</span>)}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="want to be a VIB?" pop="VIB" text="the full experience starts with one booking. let's make your brand the next one on this page." buttons={[['browse services', '/services', 'btn-pink'], ['book a call', '/book-a-call', 'btn-green']]} />
+</Base>

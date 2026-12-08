@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { vibs } from '../data/vibs.js';
+import '../styles/vibs.css';
+const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
+export function getStaticPaths() {
+  return vibs.map((v, k) => ({ params: { vib: v.slug }, props: { v, next: vibs[(k + 1) % vibs.length] } }));
+}
+const { v, next } = Astro.props;
+const src = (f) => `${IMG}/${f}`;
+const words = v.title.split(' ');
+---
+<Base title={`${v.name} | Branded by Blair`} description={`${v.name}: ${v.title}. ${v.card}`}>
+  <div style={`--c:${v.color}`}>
+    <section class="cs-hero">
+      <div class="wrap">
+        <a href="/portfolio" class="crumb" style="display:inline-flex;align-items:center;gap:8px;font:400 14px var(--f-pixel);text-decoration:none;margin-bottom:26px;padding:7px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink)">← my VIBs</a>
+        <div class="cs-hero-in">
+          <div>
+            <span class="cs-kick">{v.kicker}</span>
+            <h1>{v.name}</h1>
+            <p class="cs-title">{v.title}</p>
+            <p class="cs-intro">{v.intro}</p>
+            <div class="chips2">{v.tags.map((t) => <span>{t}</span>)}</div>
+          </div>
+          <div class="cs-media">
+            <div class="frame"><img src={src(v.hero)} alt={`${v.name} hero`} /></div>
+            <span class="cap">{v.heroCap}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats" style={`--n:${v.stats.length}`}>
+      {v.stats.map(([n, l]) => <div class="stat"><b>{n}</b><span>{l}</span></div>)}
+    </div>
+
+    {v.sections.map((s) => {
+      const parts = s.title.split(' ');
+      const last = parts.pop();
+      const head = (
+        <div class="cs-sec-h">
+          <h2>{parts.join(' ')} <span class="pop" style={`--pc:${v.color}`}>{last}</span></h2>
+          {s.text && <p>{s.text}</p>}
+        </div>
+      );
+      if (s.type === 'deck') return (
+        <section class="cs-sec"><div class="wrap">{head}</div><div class="deck">{s.imgs.map((f) => <img src={src(f)} alt="" loading="lazy" />)}</div></section>
+      );
+      if (s.type === 'feature') return (
+        <section class="cs-sec"><div class="wrap"><div class="feat">
+          <img src={src(s.imgs[0])} alt="" loading="lazy" />
+          <div><span class="px" style="font-size:13px">{s.label}</span><h2>{s.title}</h2><p>{s.text}</p>{s.link && <a href={s.link} class="btn btn-ink" target="_blank" rel="noopener">{s.linkLabel} →</a>}</div>
+        </div></div></section>
+      );
+      if (s.type === 'site') return (
+        <section class="cs-sec"><div class="wrap">{head}
+          <div class="site">
+            <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>{s.url}</span></div><div class="bview" tabindex="0" aria-label={`${v.name} homepage preview, scrollable`}><img src={src(s.desktop)} alt={`${v.name} homepage`} loading="lazy" /></div></div>
+            {s.phones && <div class="phones">{s.phones.map((f) => <div class="phone"><img src={src(f)} alt={`${v.name} mobile`} loading="lazy" /></div>)}</div>}
+          </div>
+          {s.link && <div class="site-cta"><a href={s.link} class="btn btn-pink" target="_blank" rel="noopener">visit the site →</a></div>}
+        </div></section>
+      );
+      return (
+        <section class="cs-sec"><div class="wrap">{head}
+          <div class:list={['gal', { one: s.imgs.length === 1 }]} style={`--cols:${s.imgs.length === 4 ? 4 : Math.min(s.imgs.length, 3)}`}>{s.imgs.map((f) => <img src={src(f)} alt="" loading="lazy" />)}</div>
+        </div></section>
+      );
+    })}
+
+    <div class="cs-mq" aria-hidden="true"><div class="tr">{[...v.marquee, ...v.marquee, ...v.marquee, ...v.marquee].map((t) => <span>{t}</span>)}</div></div>
+
+    <section class="nextv">
+      <div class="wrap">
+        <a href={`/${next.slug}`} style={`--c:${next.color}`}>
+          <div><small>next VIB</small><h2>{next.name}</h2><span class="btn btn-ink">next case study →</span></div>
+          <img src={src(next.cover)} alt="" loading="lazy" />
+        </a>
+        <a href="/portfolio" class="all" style="all:unset;display:inline-block;margin-top:26px;font-weight:600;cursor:pointer;text-decoration:underline">← all my VIBs</a>
+      </div>
+    </section>
+  </div>
+</Base>
