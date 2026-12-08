@@ -22,7 +22,7 @@ const svc = [
         <div class="dd-panel" id="svc-panel">
           <ul>
             {svc.map(([t, h, c, p], i) => (
-              <li><a href={h} class="dd-item" style={`--c:${c}`}><span class="dot" aria-hidden="true"></span>{t}</a></li>
+              <li><a href={h} class="dd-item" style={`--c:${c};--hv:${c === 'var(--ink)' ? 'var(--pink-soft)' : c}`}><span class="dot" aria-hidden="true"></span>{t}</a></li>
             ))}
           </ul>
           <a href="/services" class="dd-all">see everything <span aria-hidden="true">→</span></a>
@@ -53,8 +53,7 @@ nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .dd.open .dd-panel{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .dd-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .dd-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:16px;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
-.dd-item:hover,.dd-item:focus-visible{background:var(--c);transform:translateX(3px)}
-.dd-item[style*="--ink"]:hover,.dd-item[style*="--ink"]:focus-visible{color:#fff}
+.dd-item:hover,.dd-item:focus-visible{background:var(--hv,var(--c));color:var(--ink);transform:translateX(3px)}
 .dd-item .dot{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid var(--ink);flex-shrink:0}
 .dd-all{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:10px 12px;border-top:2px dashed var(--ink);font:400 13px var(--f-pixel);color:var(--ink);text-decoration:none}
 .dd-all:hover{color:var(--pink-deep)}
