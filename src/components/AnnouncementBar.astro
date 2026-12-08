@@ -11,7 +11,7 @@ const messages = [
 <div class="ann" role="region" aria-label="studio announcements">
   {messages.map((m, i) => (
     <p class:list={['ann-msg', { on: i === 0 }]}>
-      <span class="full">{m.text}</span><span class="short">{m.short || m.text}</span> <a href={m.link}><span class="full">{m.cta}</span><span class="short">{m.shortCta || m.cta}</span> →</a>
+      <span class="full">{m.text}</span><span class="short">{m.short || m.text}</span> <a href={m.link} aria-label={m.cta}><span class="full">{m.cta}</span><span class="short">{m.shortCta || m.cta}</span> →</a>
     </p>
   ))}
 </div>
