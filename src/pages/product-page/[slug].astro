@@ -22,7 +22,6 @@ const isPkg = s.cat === 'packages';
       <a href={back.href} class="crumb">← {back.label}</a>
       <div class="pp-in">
         <div class="pp-media">
-          <img src={stickers[s.cat]} alt="" class="hero-stk stk-pp" />
           <div class="pp-frame">{cover(s.slug) && <img src={cover(s.slug, 900)} alt={`${s.name} cover`} width="900" height="1125" />}</div>
         </div>
 

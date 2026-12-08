@@ -3,7 +3,6 @@ const { title = 'not sure which one?', pop = 'one', text = "take the bff quiz an
 const head = title.replace(new RegExp(pop + '\\??$'), '');
 ---
 <section class="cta-band">
-  <img src="/brand/cloud.svg" alt="" class="hero-stk" style="width:170px;right:5vw;top:-30px;--rot:8deg" loading="lazy" />
   <div class="wrap cta-in">
     <div>
       <h2>{head}<span class="pop" style="--pc:var(--cyan)">{pop}{title.endsWith('?') ? '?' : ''}</span></h2>

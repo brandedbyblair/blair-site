@@ -13,7 +13,6 @@ const head = c.title.endsWith(c.pop) ? c.title.slice(0, -c.pop.length) : '';
 ---
 <Base title={`${c.title} | Branded by Blair`} description={c.lead}>
   <section class="sv-hero">
-    <img src={sticker} alt="" class="hero-stk" style="width:150px;right:7vw;top:70px;--rot:10deg" />
     <div class="wrap">
       <a href="/services" class="crumb">← all services</a>
       <h1>{head}<span class="pop" style={`--pc:${c.color}`}>{c.pop}</span></h1>
