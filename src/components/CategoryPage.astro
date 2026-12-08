@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from './ProductCard.astro';
+import GoodToKnow from './GoodToKnow.astro';
+import CtaBand from './CtaBand.astro';
+import { categories, byCat } from '../data/services.js';
+import '../styles/services.css';
+const { cat, sticker = '/brand/smiley.svg' } = Astro.props;
+const c = categories[cat];
+const items = byCat(cat);
+const groups = [...new Set(items.map((s) => s.group).filter(Boolean))];
+const head = c.title.endsWith(c.pop) ? c.title.slice(0, -c.pop.length) : '';
+---
+<Base title={`${c.title} | Branded by Blair`} description={c.lead}>
+  <section class="sv-hero">
+    <img src={sticker} alt="" class="hero-stk" style="width:150px;right:7vw;top:70px;--rot:10deg" />
+    <div class="wrap">
+      <a href="/services" class="crumb">← all services</a>
+      <h1>{head}<span class="pop" style={`--pc:${c.color}`}>{c.pop}</span></h1>
+      <p class="sv-lead">{c.lead}</p>
+    </div>
+  </section>
+  <section class="grid-wrap">
+    <div class="wrap">
+      {groups.length
+        ? groups.map((g) => {
+            const list = items.filter((s) => s.group === g);
+            return (
+              <>
+                <div class="group-h"><h2>{g}</h2><span class="count px">{list.length}</span></div>
+                <div class="pgrid">{list.map((s) => <ProductCard s={s} />)}</div>
+              </>
+            );
+          })
+        : <div class="pgrid">{items.map((s) => <ProductCard s={s} />)}</div>}
+    </div>
+  </section>
+  <GoodToKnow />
+  <CtaBand />
+</Base>
+<script>
+  import { hydratePrices } from '../lib/wix.js';
+  hydratePrices();
+</script>

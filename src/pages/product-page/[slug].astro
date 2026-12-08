@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { services, categories, money } from '../../data/services.js';
+import { cover } from '../../data/media.js';
+import '../../styles/services.css';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const cat = categories[s.cat];
+const c = cat?.color || 'var(--mint)';
+const back = cat ? { href: cat.path, label: cat.title } : { href: '/services', label: 'all services' };
+const related = services.filter((x) => x.cat === s.cat && x.slug !== s.slug).slice(0, 3);
+const stickers = { packages: '/brand/smiley.svg', websites: '/brand/keys.svg', 'logo-design': '/brand/submark.svg', branding: '/brand/allergic.svg', calls: '/brand/smiley.svg' };
+const isPkg = s.cat === 'packages';
+---
+<Base title={`${s.name} | Branded by Blair`} description={s.blurb}>
+  <section class="pp" style={`--c:${c}`}>
+    <div class="wrap">
+      <a href={back.href} class="crumb">← {back.label}</a>
+      <div class="pp-in">
+        <div class="pp-media">
+          <img src={stickers[s.cat]} alt="" class="hero-stk stk-pp" />
+          <div class="pp-frame">{cover(s.slug) && <img src={cover(s.slug, 900)} alt={`${s.name} cover`} width="900" height="1125" />}</div>
+        </div>
+
+        <div class="pp-copy">
+          {s.tag && <span class="tagline">{s.tag}</span>}
+          <h1>{s.name}</h1>
+          <div class="pp-price"><span class="amt" data-amt>{money(s.from)}</span></div>
+          <p class="pp-blurb">{s.blurb}</p>
+
+          <form class="opts" data-opts data-slug={s.slug} data-id={s.id} onsubmit="return false">
+            <p class="opt-load">loading options…</p>
+          </form>
+
+          <div class="buy-row">
+            <button class="btn btn-pink" data-buy disabled>book now <span aria-hidden="true">→</span></button>
+            <a href="/product-page/discovery-call" class="btn btn-cyan">questions? book a call</a>
+          </div>
+          <p class="buy-err" data-err>checkout didn't open. try again, or email info@brandedbyblair.com and i'll send you a link.</p>
+          <p class="pay-note">pay in full at checkout, or <b>split it with klarna or afterpay</b>. {s.cat !== 'calls' && 'your intake form comes right after you book.'}</p>
+          {s.turnaround && (
+            <div class="chipline">
+              <span>turnaround: {s.turnaround}</span>
+              {s.cat !== 'calls' && s.cat !== 'websites' && !isPkg && <span>rush available</span>}
+              {s.cat !== 'calls' && <span>design only</span>}
+            </div>
+          )}
+
+          <div class="pp-lists">
+            {s.lists.map(([h, items], i) => (
+              <div class:list={['plist', { wide: i === 0 && items.length > 6 }]}>
+                <h2>{h}</h2>
+                <ul>{items.map((t) => <li>{t}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          {s.note && <p class="pp-note">{s.note}</p>}
+          {s.upsell && <p class="pp-note" style="background:var(--mint)">ready to go all the way? need a website too, or want your launch handled start to finish? <a href="/the-girls-trip"><b>apply for the girls' trip →</b></a></p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="related">
+      <div class="wrap">
+        <h2>you might also <span class="pop" style={`--pc:${c}`}>like</span></h2>
+        <div class="pgrid">{related.map((r) => <ProductCard s={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <div class="mbar" data-mbar style={`--c:${c}`}>
+    <span class="amt" data-amt>{money(s.from)}</span>
+    <button class="btn btn-pink" data-buy disabled>book now</button>
+  </div>
+</Base>
+
+<script>
+  import { getProduct, buyNow, money, hydratePrices } from '../../lib/wix.js';
+  hydratePrices(document.querySelector('.related') || undefined);
+
+  const form = document.querySelector('[data-opts]');
+  const amts = document.querySelectorAll('[data-amt]');
+  const buys = document.querySelectorAll('[data-buy]');
+  const err = document.querySelector('[data-err]');
+  let product;
+
+  const pretty = (t) => t.replace(/\?$/, '').toLowerCase();
+  const selected = () => Object.fromEntries([...form.querySelectorAll('input:checked')].map((i) => [i.name, i.value]));
+  const match = () => {
+    if (!product.variants.length || !product.options.length) return null;
+    const sel = selected();
+    return product.variants.find((v) => product.options.every((o) => v.choices[o.name] === sel[o.name])) || null;
+  };
+  const update = () => {
+    const v = match();
+    const price = v ? v.price : product.price;
+    amts.forEach((a) => (a.textContent = money(price)));
+  };
+
+  getProduct(form.dataset.slug).then((p) => {
+    if (!p) throw new Error('missing');
+    product = p;
+    form.innerHTML = p.options.map((o, oi) => `
+      <fieldset class="opt"><legend>${pretty(o.name)}</legend><div class="chips">
+        ${o.choices.map((c, ci) => `<label class="chip"><input type="radio" name="${o.name.replace(/"/g, '&quot;')}" value="${c.replace(/"/g, '&quot;')}" ${ci === 0 ? 'checked' : ''}><span>${c.toLowerCase()}</span></label>`).join('')}
+      </div></fieldset>`).join('');
+    form.addEventListener('change', update);
+    update();
+    buys.forEach((b) => (b.disabled = false));
+  }).catch(() => {
+    form.innerHTML = '';
+    buys.forEach((b) => (b.disabled = false));
+  });
+
+  buys.forEach((b) => b.addEventListener('click', async () => {
+    err.style.display = 'none';
+    buys.forEach((x) => { x.disabled = true; x.dataset.label = x.innerHTML; x.textContent = 'opening checkout…'; });
+    try {
+      const v = product ? match() : null;
+      await buyNow(form.dataset.id, v?.id);
+    } catch (e) {
+      err.style.display = 'block';
+      buys.forEach((x) => { x.disabled = false; x.innerHTML = x.dataset.label; });
+    }
+  }));
+
+  // mobile buy bar shows once the main button scrolls away
+  const bar = document.querySelector('[data-mbar]');
+  const main = document.querySelector('.buy-row');
+  if (bar && main && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(main);
+  }
+</script>

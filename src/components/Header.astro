@@ -3,7 +3,7 @@ const links = [
   ['services', '/services'],
   ['portfolio', '/portfolio'],
   ['mentorship', '/mentorship'],
-  ['digital goods', '/shop'],
+  ['digital goods', '/digital-goods'],
   ['about', '/about'],
 ];
 ---
@@ -13,7 +13,7 @@ const links = [
     <nav aria-label="main">
       {links.map(([l, h]) => <a href={h}>{l}</a>)}
     </nav>
-    <a href="/book" class="btn btn-pink hdr-cta">book a call</a>
+    <a href="/book-a-call" class="btn btn-pink hdr-cta">book a call</a>
     <button class="menu" aria-label="open menu" aria-expanded="false">menu</button>
   </div>
 </header>

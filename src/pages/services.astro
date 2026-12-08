@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import GoodToKnow from '../components/GoodToKnow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { categories, byCat, fromPrice, money } from '../data/services.js';
+import { cover } from '../data/media.js';
+import '../styles/services.css';
+
+const shop = Object.entries(categories).map(([key, c]) => ({
+  href: c.path, title: c.title, blurb: c.blurb, color: c.color,
+  price: `from ${money(fromPrice(key))}`, ids: byCat(key).map((s) => s.id),
+  fan: byCat(key).slice(0, 3).map((s) => cover(s.slug, 240)),
+}));
+const rows = [
+  ...shop,
+  { href: '/creative-direction', title: 'creative direction', blurb: '4 packages to plan your shoot: moodboards, pose plans, styling and a full shoot outline.', color: 'var(--mint)', price: 'from $200' },
+  { href: '/the-clique', title: 'the clique', blurb: 'fresh designs every month on a retainer. four tiers, approval required.', color: 'var(--pink-soft)', price: 'from $400/mo' },
+  { href: '/the-girls-trip', title: "the girls' trip", blurb: 'my flagship. a full rebrand, a creative direction plan and the option to spend 48 hours together. a roundtrip from blah to bold.', color: 'var(--pink)', price: 'from $4,000', trip: true },
+];
+---
+<Base title="services | Branded by Blair" description="everything i make for beauty brands, in one place: packages, websites, logo suites, branding services, creative direction, the clique and the girls' trip.">
+  <section class="sv-hero">
+    <img src="/brand/allergic.svg" alt="" class="hero-stk" style="width:200px;right:7vw;top:60px;--rot:9deg" />
+    <img src="/brand/squiggle.svg" alt="" class="hero-stk" style="width:80px;right:24vw;top:250px;--rot:-14deg;animation-delay:-1.4s" />
+    <div class="wrap">
+      <h1>the <span class="pop" style="--pc:var(--pink)">menu</span></h1>
+      <p class="sv-lead">everything i make for beauty brands, in one place. pick a category to see what's inside, or let the quiz pick for you.</p>
+      <div class="ctas">
+        <a href="/bff-quiz" class="btn btn-pink">take the bff quiz</a>
+        <a href="/product-page/discovery-call" class="btn btn-green">book a discovery call</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="menu-list" aria-label="service categories">
+    {rows.map((r, i) => (
+      <a href={r.href} class:list={['mrow', { trip: r.trip }]} style={`--c:${r.color}`}>
+        <span class="n px">{String(i + 1).padStart(2, '0')}</span>
+        <h2>{r.title}</h2>
+        <p>{r.blurb}{r.trip && <span class="seats">only 2 seats a quarter</span>}</p>
+        <span class="right">
+          <span class="price-pill" data-min-ids={r.ids?.join(',')}>{r.price}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </span>
+        {r.fan && <span class="fan" aria-hidden="true">{r.fan.map((src) => <img src={src} alt="" loading="lazy" />)}</span>}
+      </a>
+    ))}
+  </nav>
+
+  <GoodToKnow />
+  <CtaBand />
+</Base>
+<script>
+  import { getPrices, money } from '../lib/wix.js';
+  getPrices().then((p) => {
+    document.querySelectorAll('[data-min-ids]').forEach((el) => {
+      const ids = el.dataset.minIds.split(',').filter(Boolean);
+      const vals = ids.map((id) => p[id]).filter((n) => n != null);
+      if (vals.length) el.textContent = 'from ' + money(Math.min(...vals));
+    });
+  }).catch(() => {});
+</script>

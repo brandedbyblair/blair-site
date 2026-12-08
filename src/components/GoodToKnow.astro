@@ -1,0 +1,22 @@
+---
+const notes = [
+  ['turnaround', 'single services take 2 to 14 business days. packages take 4 to 6 weeks. the clock starts once your intake form and payment are in.', 'var(--mint)', '-2deg'],
+  ['need it fast?', 'most single services can rush: +$50 for 3 business days or +$100 for 24 hours. logo suites and content kits rush in 3 days only.', 'var(--yellow)', '1.5deg'],
+  ['paying', 'pay in full at checkout, or split it with klarna or afterpay. everything is design only, printing is never included unless stated.', 'var(--pink-soft)', '-1deg'],
+  ['still deciding?', "hop on a discovery call and we'll figure out the right fit together.", 'var(--green)', '2deg', true],
+];
+---
+<section class="gtk">
+  <div class="wrap">
+    <h2>good to <span class="pop" style="--pc:var(--yellow)">know</span></h2>
+    <div class="notes">
+      {notes.map(([h, p, bg, r, cta]) => (
+        <div class="notec" style={`--bg:${bg};--r:${r}`}>
+          <h3>{h}</h3>
+          <p>{p}</p>
+          {cta && <a href="/product-page/discovery-call" class="btn btn-ink">book a discovery call</a>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

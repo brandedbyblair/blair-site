@@ -51,10 +51,53 @@ export async function getCollections() {
   return collections.map((c) => ({ id: c.id, name: c.name, slug: c.slug }));
 }
 
-// sends the visitor to Wix's secure checkout for one product
-export async function buyNow(productId, quantity = 1) {
+// one product with its options + variant prices (for product pages)
+export async function getProduct(slug) {
+  const { products = [] } = await wix('/stores-reader/v1/products/query', {
+    query: { filter: JSON.stringify({ slug }) }, includeVariants: true,
+  });
+  const p = products[0];
+  if (!p) return null;
+  return {
+    id: p.id,
+    price: p.priceData?.discountedPrice ?? p.priceData?.price,
+    options: (p.productOptions || []).map((o) => ({ name: o.name, choices: o.choices.filter((c) => c.visible !== false && c.inStock !== false).map((c) => c.description) })),
+    variants: (p.variants || []).map((v) => ({ id: v.id, choices: v.choices || {}, price: v.variant?.priceData?.discountedPrice ?? v.variant?.priceData?.price, visible: v.variant?.visible !== false })),
+  };
+}
+
+// lowest live price per product id (for "from $x" labels)
+let pricePromise;
+export function getPrices() {
+  pricePromise ||= wix('/stores-reader/v1/products/query', { query: { paging: { limit: 100 } }, includeVariants: true }).then(({ products = [] }) => {
+    const out = {};
+    for (const p of products) {
+      const vs = (p.variants || []).map((v) => v.variant?.priceData?.discountedPrice ?? v.variant?.priceData?.price).filter((n) => n != null);
+      out[p.id] = vs.length ? Math.min(...vs) : (p.priceData?.discountedPrice ?? p.priceData?.price);
+    }
+    return out;
+  });
+  return pricePromise;
+}
+
+export const money = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
+// swaps every [data-price-id] label for the live Wix price
+export async function hydratePrices(root = document) {
+  const els = root.querySelectorAll('[data-price-id]');
+  if (!els.length) return;
+  try {
+    const prices = await getPrices();
+    els.forEach((el) => { const n = prices[el.dataset.priceId]; if (n != null) el.textContent = (el.dataset.prefix || '') + money(n) + (el.dataset.suffix || ''); });
+  } catch (e) {}
+}
+
+// sends the visitor to Wix's secure checkout for one product (variantId when it has options)
+export async function buyNow(productId, variantId, quantity = 1) {
+  const catalogReference = { catalogItemId: productId, appId: STORES_APP_ID };
+  if (variantId) catalogReference.options = { variantId };
   const { checkout } = await wix('/ecom/v1/checkouts', {
-    lineItems: [{ quantity, catalogReference: { catalogItemId: productId, appId: STORES_APP_ID } }],
+    lineItems: [{ quantity, catalogReference }],
     channelType: 'WEB',
   });
   const { redirectSession } = await wix('/redirect-session/v1/redirect-session', {

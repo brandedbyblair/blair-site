@@ -1,0 +1,17 @@
+---
+const { title = 'not sure which one?', pop = 'one', text = "take the bff quiz and i'll match you with where to start, or book a quick discovery call and we'll figure it out together." } = Astro.props;
+const head = title.replace(new RegExp(pop + '\\??$'), '');
+---
+<section class="cta-band">
+  <img src="/brand/cloud.svg" alt="" class="hero-stk" style="width:170px;right:5vw;top:-30px;--rot:8deg" loading="lazy" />
+  <div class="wrap cta-in">
+    <div>
+      <h2>{head}<span class="pop" style="--pc:var(--cyan)">{pop}{title.endsWith('?') ? '?' : ''}</span></h2>
+      <p>{text}</p>
+    </div>
+    <div class="ctas">
+      <a href="/bff-quiz" class="btn btn-pink">take the bff quiz</a>
+      <a href="/product-page/discovery-call" class="btn btn-green">book a discovery call</a>
+    </div>
+  </div>
+</section>

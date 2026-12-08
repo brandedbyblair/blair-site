@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { byCat } from '../data/services.js';
+import '../styles/services.css';
+const calls = byCat('calls');
+---
+<Base title="book a call | Branded by Blair" description="not sure what to book, or need real feedback on your brand? pick a discovery call or a consultation call.">
+  <section class="sv-hero">
+    <img src="/brand/keys.svg" alt="" class="hero-stk" style="width:190px;right:7vw;top:70px;--rot:-8deg" />
+    <div class="wrap">
+      <h1>let's <span class="pop" style="--pc:var(--mint)">talk</span></h1>
+      <p class="sv-lead">not sure what to book, or need real feedback on your brand? pick the call that fits. either fee is credited toward your service when you book within 7 days.</p>
+    </div>
+  </section>
+  <section class="grid-wrap">
+    <div class="wrap"><div class="pgrid" style="max-width:820px;grid-template-columns:1fr 1fr">{calls.map((s) => <ProductCard s={s} />)}</div></div>
+  </section>
+</Base>
+<script>
+  import { hydratePrices } from '../lib/wix.js';
+  hydratePrices();
+</script>

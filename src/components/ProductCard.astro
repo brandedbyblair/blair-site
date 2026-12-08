@@ -1,0 +1,15 @@
+---
+import { cover } from '../data/media.js';
+import { money, categories } from '../data/services.js';
+const { s } = Astro.props;
+const c = categories[s.cat]?.color || 'var(--mint)';
+---
+<a href={`/product-page/${s.slug}`} class="pcard" style={`--c:${c}`}>
+  {s.tag && <span class="tag">{s.tag}</span>}
+  <div class="cov">{cover(s.slug) && <img src={cover(s.slug, 600)} alt={`${s.name} cover`} loading="lazy" width="600" height="750" />}</div>
+  <div class="meta">
+    <h3>{s.name}</h3>
+    <span class="from" data-price-id={s.id} data-prefix="from ">from {money(s.from)}</span>
+  </div>
+  <span class="go">see details <span aria-hidden="true">→</span></span>
+</a>
