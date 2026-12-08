@@ -2,9 +2,8 @@
 import Base from '../layouts/Base.astro';
 import '../styles/offers.css';
 import '../styles/about.css';
-// klaviyo list for the mentorship waitlist. swap in the dedicated list id once it exists
-// (until then signups land on the group chat list, tagged "mentorship waitlist").
-const WAITLIST = 'Y7Nzey';
+// klaviyo mentorship waitlist list
+const WAITLIST = 'Sgm6E2';
 const weeks = [
   ['week 1', 'foundations + positioning', 'get clear on who you serve, what you offer and how you talk about it.', 'var(--pink-soft)'],
   ['week 2', 'marketing', 'the drop blueprint, part 1: how to market yourself so the right clients actually notice.', 'var(--cyan)'],
@@ -21,6 +20,8 @@ const how = [
 ];
 const forYou = ["you're a designer who's newer to the business side", "you're comfortable creating on your own, in whatever program you like", 'you want clients, positioning and a real client process', "you'll show up, do the work and stay consistent"];
 const notFor = ['learning design or software from scratch (it\'s a business mentorship)', 'a guarantee of sales, followers or clients (no mentor can promise that)', 'copying my style, forms or brand voice. we build yours', 'hands-on help in programs other than photoshop'];
+const mStats = [['332.3K', 'views in 30 days', 'up from 4.5K', 'var(--green)'], ['+808', 'new followers', '7,345 to 8,153', 'var(--pink)'], ['150K+', 'views on her top reel', 'plus another at 100K+', 'var(--mint)'], ['14', 'posts in 4 weeks', 'consistency was homework', 'var(--yellow)']];
+const reels = [['150K+ views', 'DgAvKOARul0', 'var(--green)'], ['100K+ views', 'DfUpUhcuASY', 'var(--pink)']];
 const gtk = ['spots are limited and first come, first served', 'payment plans: klarna or afterpay at checkout, or half now and half later', "the waitlist is open year-round, so you'll hear first when enrollment opens", 'classes are recorded, but you\'re still responsible for the material and assignments', 'price can change round to round'];
 ---
 <Base title="mentorship | Branded by Blair" description="Booked & Branded: a 6-week group mentorship for designers who are newer to the business side. positioning, marketing, portfolio, clients and systems.">
@@ -69,7 +70,36 @@ const gtk = ['spots are limited and first come, first served', 'payment plans: k
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0">
+
+  <section class="wins">
+    <div class="wrap">
+      <div class="wins-top">
+        <div>
+          <span class="wins-pill">mentee spotlight · round 3</span>
+          <h2>meet <span class="pop" style="--pc:var(--green)">M.</span></h2>
+          <p>3d artist + graphic designer behind <a href="https://www.instagram.com/mgrafxdesigns" target="_blank" rel="noopener">@mgrafxdesigns</a>. we rewrote her bio, built her content plan and she posted consistently as part of her homework. this is where she landed by week 4.</p>
+        </div>
+        <figure class="m-photo"><img src="/img/mentee-m.webp" alt="M of MGrafxDesigns" loading="lazy" /><figcaption>week 4 results</figcaption></figure>
+      </div>
+      <div class="mstats">{mStats.map(([b, l, s2, c]) => <div class="mstat" style={`--c:${c}`}><b>{b}</b><span>{l}</span><small>{s2}</small></div>)}</div>
+      <div class="ba">
+        <figure><span class="ba-tag">before</span><img src="/img/mentee-m-before.webp" alt="M's instagram profile before the mentorship: 7,345 followers, 4.5K views in 30 days" loading="lazy" /></figure>
+        <span class="ba-arrow" aria-hidden="true">→</span>
+        <figure><span class="ba-tag on">week 4</span><img src="/img/mentee-m-after.webp" alt="M's instagram profile at week 4: 8,153 followers, 332.3K views in 30 days" loading="lazy" /></figure>
+      </div>
+      <div class="reels">
+        {reels.map(([t, id, c]) => (
+          <div class="reel" style={`--c:${c}`}>
+            <div class="reel-top"><b>{t}</b><a href={`https://www.instagram.com/p/${id}/`} target="_blank" rel="noopener">open on instagram ↗</a></div>
+            <iframe src={`https://www.instagram.com/p/${id}/embed/`} title={`M's reel, ${t}`} loading="lazy" scrolling="no" allowtransparency="true"></iframe>
+          </div>
+        ))}
+        <blockquote class="m-quote">"nobody can say the mentorship don't work ok ok"<cite>M, @mgrafxdesigns</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:110px">
     <div class="wrap enroll">
       <div class="price-card">
         <span class="px" style="font-size:13px">round 4 · first-timers</span>
