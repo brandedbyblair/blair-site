@@ -7,7 +7,8 @@ const help = [['faqs','/faqs'],['policies','/policies'],['contact','/contact'],[
 <footer class="ft">
   <div class="wrap ft-grid">
     <div class="ft-brand">
-      <a href="/" class="ft-logo">blair</a>
+      <a href="/" class="ft-logo" aria-label="Branded by Blair home"><img src="/brand/logo-primary.svg" alt="Branded by Blair" width="230" height="153" loading="lazy" /></a>
+      <span class="ft-char" aria-hidden="true"><img src="/brand/character.svg" alt="" width="150" height="135" loading="lazy" /></span>
       <div class="note">
         <p class="hand">♫ what i'm designing to rn</p>
         {playlistEmbed
@@ -43,7 +44,13 @@ const help = [['faqs','/faqs'],['policies','/policies'],['contact','/contact'],[
 <style>
 .ft{background:var(--ink);color:#fff;padding:90px 0 36px;margin-top:0}
 .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:60px;border-bottom:1px solid #333}
-.ft-logo{font:700 72px/1 var(--f-head);letter-spacing:-.05em;text-decoration:none}
+.ft-brand{position:relative}
+.ft-logo{display:inline-block;line-height:0}
+.ft-logo img{width:230px;height:auto}
+.ft-char{position:absolute;left:258px;top:0;width:128px;height:128px;border-radius:50%;background:var(--pink-soft);border:3px solid #fff;box-shadow:5px 5px 0 var(--pink);display:grid;place-items:center;overflow:hidden;animation:bob 3.4s ease-in-out infinite}
+.ft-char img{width:96%;height:auto;margin-top:14%}
+@keyframes bob{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+@media (max-width:900px){.ft-logo img{width:190px}.ft-char{left:auto;right:0;width:96px;height:96px}}
 .note{background:var(--mint);color:var(--ink);padding:16px 20px 18px;margin:24px 0 36px;transform:rotate(-2deg);max-width:420px;box-shadow:6px 6px 0 rgba(255,255,255,.12)}
 .note .hand{font-size:25px;line-height:1.15;margin-bottom:10px}
 .note .ph{font-size:13px;opacity:.7}

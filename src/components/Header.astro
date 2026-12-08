@@ -9,7 +9,7 @@ const links = [
 ---
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a href="/" class="logo" aria-label="Branded by Blair home">BLAIR</a>
+    <a href="/" class="logo" aria-label="Branded by Blair home"><img src="/brand/logo-blair.svg" alt="BLAIR" width="112" height="50" /></a>
     <nav aria-label="main">
       {links.map(([l, h]) => <a href={h}>{l}</a>)}
     </nav>
@@ -20,7 +20,10 @@ const links = [
 <style>
 .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
 .hdr-in{display:flex;align-items:center;gap:32px;height:76px}
-.logo{font:700 34px/1 var(--f-head);letter-spacing:-.05em;text-decoration:none}
+.logo{display:block;line-height:0;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.logo img{height:46px;width:auto}
+.logo:hover{transform:rotate(-4deg) scale(1.05)}
+@media (max-width:900px){.logo img{height:40px}}
 nav{display:flex;gap:26px;margin-left:auto}
 nav a{font-size:16px;font-weight:500;text-decoration:none;position:relative}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:var(--pink);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .25s}

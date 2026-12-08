@@ -64,8 +64,11 @@ p{margin:0}
 .pat-check{background-image:conic-gradient(var(--ink) 25%,var(--green) 0 50%,var(--ink) 0 75%,var(--green) 0);background-size:28px 28px}
 
 /* smiley cursor (heart-eyes on links and buttons) */
-html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='14' fill='%23ffe562' stroke='%23111' stroke-width='2.5'/%3E%3Ccircle cx='12' cy='14' r='2' fill='%23111'/%3E%3Ccircle cx='22' cy='14' r='2' fill='%23111'/%3E%3Cpath d='M10.5 19.5c3.5 4.5 9.5 4.5 13 0' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") 17 17,auto}
-a,button,.btn,[role=button],summary,label{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='14' fill='%23ff48ba' stroke='%23111' stroke-width='2.5'/%3E%3Cpath d='M12 16.5l-3-3a1.9 1.9 0 0 1 3-2.3 1.9 1.9 0 0 1 3 2.3z' fill='%23fff' stroke='%23111' stroke-width='1.2'/%3E%3Cpath d='M22 16.5l-3-3a1.9 1.9 0 0 1 3-2.3 1.9 1.9 0 0 1 3 2.3z' fill='%23fff' stroke='%23111' stroke-width='1.2'/%3E%3Cpath d='M10.5 20c3.5 4.5 9.5 4.5 13 0' fill='%23111' stroke='%23111' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 19 19,pointer}
+html{cursor:url("/brand/cursor.png") 18 18,auto}
+a,button,.btn,[role=button],summary,label{cursor:url("/brand/cursor-hover.png") 22 22,pointer}
+.trail{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) scale(1) rotate(var(--r));animation:trail .8s cubic-bezier(.2,.7,.3,1) forwards}
+.trail svg{display:block;width:100%;height:100%}
+@keyframes trail{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,10px) scale(.4) rotate(calc(var(--r)*2))}}
 
 /* stickers (placeholders until Tay's elements land) */
 .sticker{position:absolute;display:inline-block;font:600 15px/1.1 var(--f-body);padding:9px 14px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);white-space:nowrap;z-index:3;will-change:transform}

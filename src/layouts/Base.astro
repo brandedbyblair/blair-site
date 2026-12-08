@@ -12,6 +12,7 @@ const { title = 'Branded by Blair | creative studio for beauty brands', descript
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -20,5 +21,31 @@ const { title = 'Branded by Blair | creative studio for beauty brands', descript
   <Header />
   <main><slot /></main>
   <Footer />
+  <script>
+    // sticker trail behind the smiley cursor (desktop only)
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (fine && !calm) {
+      const C = ["#ff48ba", "#00cdde", "#96ff42", "#ffe562"];
+      const shapes = [
+        (c) => `<svg viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="${c}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+        (c) => `<svg viewBox="0 0 24 24"><path d="M12 21s-9-5.6-9-11.5A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.9C21 15.4 12 21 12 21z" fill="${c}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+        (c) => `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="${c}" stroke="#111" stroke-width="1.6"/></svg>`,
+      ];
+      let lx = 0, ly = 0, last = 0, live = 0, i = 0;
+      addEventListener("pointermove", (e) => {
+        const now = performance.now();
+        if (now - last < 55 || Math.hypot(e.clientX - lx, e.clientY - ly) < 28 || live > 14) return;
+        last = now; lx = e.clientX; ly = e.clientY; live++; i++;
+        const el = document.createElement("span");
+        el.className = "trail";
+        el.innerHTML = shapes[i % shapes.length](C[i % C.length]);
+        const s = 12 + Math.random() * 10;
+        el.style.cssText = `left:${e.clientX + 10}px;top:${e.clientY + 12}px;width:${s}px;height:${s}px;--r:${(Math.random() * 80 - 40).toFixed(0)}deg`;
+        document.body.appendChild(el);
+        setTimeout(() => { el.remove(); live--; }, 800);
+      }, { passive: true });
+    }
+  </script>
   </body>
 </html>

@@ -49,16 +49,18 @@ const marquee = Array(10).fill('allergic to boring');
   <!-- status bar + marquee -->
   <section class="status">
     <div class="status-bar">
-      <span class="st-book"><i class="d" style="background:var(--green)"></i><em class="long">studio status: </em>now booking 2027</span>
+      <span class="st-book"><i class="d" style="background:var(--green)"></i><em class="tx"><em class="long">studio status: </em>now booking 2027</em></span>
       <span class="st-sep" aria-hidden="true">☺</span>
       <span class="st-count"><i class="d" style="background:var(--pink)"></i>q1 wraps in <b class="px" style="color:var(--pink)" data-countdown="2027-04-01T05:00:00Z">--</b></span>
-      <span class="st-trip"><i class="d" style="background:var(--cyan)"></i>girls' trip seats<em class="long"> left this quarter</em>: <b class="px" style="color:var(--cyan)">2</b></span>
+      <span class="st-trip"><i class="d" style="background:var(--cyan)"></i><em class="tx">girls' trip seats<em class="long"> left this quarter</em>:</em> <b class="px" style="color:var(--cyan)">2</b></span>
     </div>
     <div class="mq-band"><div class="track">{[...marquee,...marquee].map(t => <span>{t}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.1 1.6-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#111"/></svg></span>)}</div></div>
   </section>
 
   <!-- which girl -->
   <section class="girls">
+    <img src="/brand/allergic.svg" alt="" class="stk stk-allergic" loading="lazy" />
+    <img src="/brand/squiggle.svg" alt="" class="stk stk-squig" loading="lazy" />
     <div class="wrap">
       <div class="girls-head">
         <h2>which girl<br/><span class="pop" style="--pc:var(--green)">are you?</span></h2>
@@ -94,7 +96,7 @@ const marquee = Array(10).fill('allergic to boring');
   <section class="vibs" id="vibs">
     <div class="vibs-pin">
       <div class="wrap vibs-head">
-        <h2>my <span class="pop" style="--pc:var(--pink)">VIBs</span></h2>
+        <h2>my <span class="pop" style="--pc:var(--pink)">VIBs</span> <img src="/brand/smiley.svg" alt="" class="stk-inline" loading="lazy" /></h2>
         <p>very important brands. the ones who got the full experience.</p>
         <a href="/portfolio" class="btn btn-cyan">browse the portfolio</a>
       </div>
@@ -139,6 +141,7 @@ const marquee = Array(10).fill('allergic to boring');
 
   <!-- girls' trip -->
   <section class="trip pat-polka-mint">
+    <img src="/brand/cloud.svg" alt="" class="stk stk-cloud" loading="lazy" />
     <div class="wrap trip-in">
       <div class="trip-copy">
         <h2>the girls' trip</h2>
@@ -189,6 +192,7 @@ const marquee = Array(10).fill('allergic to boring');
   <section class="gc" id="group-chat">
     <div class="wrap gc-in">
       <img src={`${IMG}/blair-home-03.webp`} alt="Illustration of Hannah with headphones" loading="lazy" class="gc-art" />
+      <img src="/brand/keys.svg" alt="" class="stk stk-keys" loading="lazy" />
       <div class="gc-copy">
         <h2>join the group <span class="pop" style="--pc:var(--green)">chat</span></h2>
         <p>studio updates, first dibs when new spots open and a free launch-ready checklist, straight to your inbox.</p>
@@ -242,14 +246,23 @@ const marquee = Array(10).fill('allergic to boring');
 .status-bar b{font-weight:400;font-size:1.2em}
 .d{width:10px;height:10px;border-radius:50%;display:inline-block}
 .st-sep{display:none!important}
-.long{font-style:normal;white-space:pre}
+.long,.tx{font-style:normal}
+.long{white-space:pre}
 .st-book{order:1}.st-count{order:2}.st-trip{order:3}
 .mq-band{background:var(--mint);border-bottom:2.5px solid var(--ink);overflow:hidden;padding:13px 0}
 .track{display:inline-flex;align-items:center;will-change:transform}
 .mq-band span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;font:800 17px/1 var(--f-body);white-space:nowrap}
 
 /* which girl */
-.girls{padding:110px 0 130px}
+.girls{padding:110px 0 130px;position:relative}
+.stk{position:absolute;pointer-events:none;z-index:4;height:auto;--rot:0deg;transform:rotate(var(--rot));animation:stkfloat 4.5s ease-in-out infinite}
+@keyframes stkfloat{0%,100%{transform:rotate(var(--rot)) translateY(0)}50%{transform:rotate(calc(var(--rot) + 3deg)) translateY(-8px)}}
+.stk-allergic{width:190px;top:-62px;right:5vw;--rot:8deg}
+.stk-squig{width:96px;top:120px;left:6vw;--rot:-12deg;animation-delay:-1.5s}
+.stk-cloud{width:210px;top:-70px;left:4vw;--rot:-6deg;animation-delay:-2s}
+.stk-keys{width:210px;bottom:-56px;right:-28px;--rot:-7deg;animation-delay:-.8s}
+.stk-inline{display:inline-block;width:.7em;height:auto;vertical-align:middle;transform:rotate(12deg);margin-left:.08em}
+@media (prefers-reduced-motion:reduce){.stk{animation:none}}
 .girls-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:48px}
 .girls-head h2{font-size:clamp(48px,6vw,88px)}
 .girls-head p{max-width:420px;font-size:18px}
@@ -303,7 +316,7 @@ const marquee = Array(10).fill('allergic to boring');
 .sticker.static{position:relative;color:var(--ink)}
 
 /* trip */
-.trip{padding:130px 0;border-block:2.5px solid var(--ink)}
+.trip{position:relative;padding:130px 0;border-block:2.5px solid var(--ink)}
 .trip-copy{background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:40px;box-shadow:10px 10px 0 var(--ink)}
 .trip-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .trip h2{font-size:clamp(52px,6.4vw,96px)}
@@ -340,6 +353,7 @@ const marquee = Array(10).fill('allergic to boring');
 
 /* group chat */
 .gc{padding:0 0 120px}
+.gc-in{position:relative}
 .gc-in{background:var(--pink-soft);border:2px solid var(--ink);border-radius:32px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;padding:48px 56px;box-shadow:10px 10px 0 var(--ink)}
 .gc-copy h2{font-size:clamp(46px,5vw,76px);margin-bottom:16px}
 .gc-form{display:grid;gap:14px;margin-top:26px;max-width:460px}
@@ -353,6 +367,10 @@ const marquee = Array(10).fill('allergic to boring');
   .cards3,.also-grid{grid-template-columns:1fr}
   .gcard:nth-child(2){transform:none}
   .vibs-head{flex-direction:column;align-items:start}
+  .stk-allergic{width:118px;top:-44px;right:3vw}
+  .stk-squig{width:58px;top:70px;left:4vw}
+  .stk-cloud{width:130px;top:-46px;left:auto;right:4vw}
+  .stk-keys{width:140px;bottom:-44px;right:-8px}
   .girls-head p{font-size:16px}
   .about{padding:80px 0 90px}
   .about-in{gap:8px}
