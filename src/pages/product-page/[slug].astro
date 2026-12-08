@@ -125,7 +125,7 @@ const isPkg = s.cat === 'packages';
     buys.forEach((x) => { x.disabled = true; x.dataset.label = x.innerHTML; x.textContent = 'opening checkout…'; });
     try {
       const v = product ? match() : null;
-      await buyNow(form.dataset.id, v?.id);
+      await buyNow(product?.id || form.dataset.id, v?.id);
     } catch (e) {
       err.style.display = 'block';
       buys.forEach((x) => { x.disabled = false; x.innerHTML = x.dataset.label; });

@@ -24,7 +24,7 @@ const words = v.title.split(' ');
             <div class="chips2">{v.tags.map((t) => <span>{t}</span>)}</div>
           </div>
           <div class="cs-media">
-            <div class="frame"><img src={src(v.hero)} alt={`${v.name} hero`} /></div>
+            <div class="frame"><img src={src(v.hero)} alt={`${v.name} hero`} style={`object-position:${v.pos || 'center 25%'}`} /></div>
             <span class="cap">{v.heroCap}</span>
           </div>
         </div>
@@ -64,7 +64,7 @@ const words = v.title.split(' ');
       );
       return (
         <section class="cs-sec"><div class="wrap">{head}
-          <div class:list={['gal', { one: s.imgs.length === 1 }]} style={`--cols:${s.imgs.length === 4 ? 4 : Math.min(s.imgs.length, 3)}`}>{s.imgs.map((f) => <img src={src(f)} alt="" loading="lazy" />)}</div>
+          <div class:list={['gal', { one: s.imgs.length === 1, narrow: s.narrow }]} style={`--cols:${s.imgs.length === 4 ? 4 : Math.min(s.imgs.length, 3)}`}>{s.imgs.map((f) => <img src={src(f)} alt="" loading="lazy" />)}</div>
         </div></section>
       );
     })}
@@ -75,7 +75,7 @@ const words = v.title.split(' ');
       <div class="wrap">
         <a href={`/${next.slug}`} style={`--c:${next.color}`}>
           <div><small>next VIB</small><h2>{next.name}</h2><span class="btn btn-ink">next case study →</span></div>
-          <img src={src(next.cover)} alt="" loading="lazy" />
+          <img src={src(next.cover)} alt="" loading="lazy" style={`object-position:${next.pos || 'center 25%'}`} />
         </a>
         <a href="/portfolio" class="all" style="all:unset;display:inline-block;margin-top:26px;font-weight:600;cursor:pointer;text-decoration:underline">← all my VIBs</a>
       </div>

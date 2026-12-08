@@ -57,7 +57,7 @@ export const vibs = [
     card: 'from Imperial Virgin Hair to Velissé: a new name, a new look and the shoot to launch it.', cardTags: ['rebrand', 'creative direction', 'logo suite', 'website', 'packaging', 'content'],
     stats: [['6', 'services in one rebrand'], ['1', 'new name'], ['4', 'models in the launch shoot']],
     sections: [
-      { type: 'gallery', title: 'the logo suite', text: 'gold and dusty rose, with a monogram that works on everything from boxes to social posts.', imgs: [i('velisse', 2), i('velisse', 3)] },
+      { type: 'gallery', narrow: true, title: 'the logo suite', text: 'gold and dusty rose, with a monogram that works on everything from boxes to social posts.', imgs: [i('velisse', 2), i('velisse', 3)] },
       { type: 'gallery', title: 'the launch shoot', text: 'i planned the concept, styling and poses for her launch: four models, matching rose tones and plenty of hair.', imgs: [4, 5, 6].map((n) => i('velisse', n)) },
       { type: 'site', title: 'the website', text: 'her new shopify site for wigs, bundles and services. scroll the preview to see the whole homepage.', url: 'velissehairco.com', link: 'https://velissehairco.com', desktop: i('velisse', 7) },
     ],
@@ -79,7 +79,7 @@ export const vibs = [
     marquee: ['pretty grl approved', 'pink with an edge', 'chrome hearts', 'Y2K'],
   },
   {
-    slug: 'kluxeallure', name: 'KLuxeAllure', short: 'Kailyn', color: 'var(--mint)',
+    slug: 'kluxeallure', name: 'KLuxeAllure', short: 'Kailyn', color: 'var(--mint)', pos: 'center 12%',
     kicker: '5+ years together', title: 'packaging, content and a website for a lash supply brand',
     intro: 'Kailyn and i have worked together for 5+ years. her brand has done $1M+ in sales, and her storefront features products i designed. everything here was made to sell.',
     tags: ['packaging', 'social content', 'website'],

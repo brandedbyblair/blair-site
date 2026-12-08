@@ -9,7 +9,7 @@ const c = categories[s.cat]?.color || 'var(--mint)';
   <div class="cov">{cover(s.slug) && <img src={cover(s.slug, 600)} alt={`${s.name} cover`} loading="lazy" width="600" height="750" />}</div>
   <div class="meta">
     <h3>{s.name}</h3>
-    <span class="from" data-price-id={s.id} data-prefix="from ">{s.from > 0 ? `from ${money(s.from)}` : money(s.from)}</span>
+    <span class="from" data-price-id={s.id} data-price-slug={s.slug} data-prefix="from ">{s.from > 0 ? `from ${money(s.from)}` : money(s.from)}</span>
   </div>
   <span class="go">see details <span aria-hidden="true">→</span></span>
 </a>

@@ -118,3 +118,6 @@
   .nextv h2{font-size:52px}
 }
 @media (prefers-reduced-motion:reduce){.cs-mq .tr{animation:none}}
+
+.gal.narrow{max-width:760px;align-items:center}
+.gal.narrow img{margin-top:0!important}

@@ -73,7 +73,7 @@ export function getPrices() {
     const out = {};
     for (const p of products) {
       const vs = (p.variants || []).map((v) => v.variant?.priceData?.discountedPrice ?? v.variant?.priceData?.price).filter((n) => n != null);
-      out[p.id] = vs.length ? Math.min(...vs) : (p.priceData?.discountedPrice ?? p.priceData?.price);
+      out[p.id] = out[p.slug] = vs.length ? Math.min(...vs) : (p.priceData?.discountedPrice ?? p.priceData?.price);
     }
     return out;
   });
@@ -84,11 +84,11 @@ export const money = (n) => Number(n) === 0 ? 'free' : '$' + Number(n).toLocaleS
 
 // swaps every [data-price-id] label for the live Wix price
 export async function hydratePrices(root = document) {
-  const els = root.querySelectorAll('[data-price-id]');
+  const els = root.querySelectorAll('[data-price-id],[data-price-slug]');
   if (!els.length) return;
   try {
     const prices = await getPrices();
-    els.forEach((el) => { const n = prices[el.dataset.priceId]; if (n != null) el.textContent = (n > 0 ? el.dataset.prefix || '' : '') + money(n) + (n > 0 ? el.dataset.suffix || '' : ''); });
+    els.forEach((el) => { const n = prices[el.dataset.priceSlug] ?? prices[el.dataset.priceId]; if (n != null) el.textContent = (n > 0 ? el.dataset.prefix || '' : '') + money(n) + (n > 0 ? el.dataset.suffix || '' : ''); });
   } catch (e) {}
 }
 
