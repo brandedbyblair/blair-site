@@ -121,7 +121,10 @@
   .notes{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
-  .sv-hero{padding:56px 0 44px}
+  .sv-hero{padding:84px 0 44px}
+  .sv-hero .hero-stk{width:78px!important;top:12px!important;right:5vw!important}
+  .sv-hero .hero-stk+.hero-stk{display:none}
+  .cta-band .hero-stk{width:100px!important;top:-24px!important}
   .sv-hero h1{font-size:56px}
   .sv-hero .sv-lead{font-size:16px}
   .mrow{grid-template-columns:auto 1fr;gap:6px 16px;padding:26px 5vw}
