@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/offers.css';
+import '../styles/about.css';
+// klaviyo list for the mentorship waitlist. swap in the dedicated list id once it exists
+// (until then signups land on the group chat list, tagged "mentorship waitlist").
+const WAITLIST = 'Y7Nzey';
+const weeks = [
+  ['week 1', 'foundations + positioning', 'get clear on who you serve, what you offer and how you talk about it.', 'var(--pink-soft)'],
+  ['week 2', 'marketing', 'the drop blueprint, part 1: how to market yourself so the right clients actually notice.', 'var(--cyan)'],
+  ['week 3', 'brand strategy + direction', 'build a brand for your own business that feels like you, not like anyone else.', 'var(--yellow)'],
+  ['week 4', 'portfolio', 'turn your work into a portfolio that sells your services for you.', 'var(--mint)'],
+  ['week 5', 'getting clients', 'the drop blueprint, part 2: outreach, launches and turning interest into bookings.', 'var(--pink)'],
+  ['week 6', 'systems + client experience', 'the inquiry, onboarding and delivery flow that makes clients come back.', 'var(--green)'],
+];
+const how = [
+  ['live group sessions', 'a new lesson goes live every sunday, with direct feedback from me. sessions are recorded if you miss one.', 'var(--pink)'],
+  ['weekly homework', 'assignments are due fridays, so you put every lesson into practice while we\'re still in it.', 'var(--cyan)'],
+  ['text + voice access', 'message me throughout the round. you\'ll get response times and boundaries during onboarding.', 'var(--green)'],
+  ['alumni after', 'you keep the resources and become Booked & Branded alumni, with access to alumni-only offers.', 'var(--yellow)'],
+];
+const forYou = ["you're a designer who's newer to the business side", "you're comfortable creating on your own, in whatever program you like", 'you want clients, positioning and a real client process', "you'll show up, do the work and stay consistent"];
+const notFor = ['learning design or software from scratch (it\'s a business mentorship)', 'a guarantee of sales, followers or clients (no mentor can promise that)', 'copying my style, forms or brand voice. we build yours', 'hands-on help in programs other than photoshop'];
+const gtk = ['spots are limited and first come, first served', 'payment plans: klarna or afterpay at checkout, or half now and half later', "the waitlist is open year-round, so you'll hear first when enrollment opens", 'classes are recorded, but you\'re still responsible for the material and assignments', 'price can change round to round'];
+---
+<Base title="mentorship | Branded by Blair" description="Booked & Branded: a 6-week group mentorship for designers who are newer to the business side. positioning, marketing, portfolio, clients and systems.">
+  <section class="of-hero">
+    <div class="wrap of-hero-in">
+      <div>
+        <span class="of-pill">round 4 starts jan 31, 2027</span>
+        <h1>booked + <span class="pop" style="--pc:var(--pink)">branded</span></h1>
+        <p class="of-sub">the business side of design, finally explained.</p>
+        <p class="of-lead">a 6-week group mentorship for designers who are ready to get clients, position themselves and run a real studio. not a design class: the stuff nobody teaches you after you learn the software.</p>
+        <div class="ctas"><a href="#waitlist" class="btn btn-pink">join the waitlist</a><a href="#curriculum" class="btn btn-cyan">see the curriculum</a></div>
+      </div>
+      <div class="chat" aria-hidden="true">
+        <div class="chat-top"><span class="av"><img src="/img/pfp-pink.webp" alt="" /></span><span><b>booked + branded 🎀</b><small>round 4 · 10 spots</small></span></div>
+        <div class="msgs">
+          <p class="msg them">week 1 lesson is live, homework due friday 📌</p>
+          <p class="msg me">already on it!</p>
+          <p class="msg them">see y'all sunday 🎀</p>
+          <span class="typing"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="curriculum" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-h"><h2>the 6 <span class="pop" style="--pc:var(--yellow)">weeks</span></h2><p>each week builds on the last, with weekly assignments so you leave with real changes in your business, not just notes.</p></div>
+      <div class="weeks6">{weeks.map(([w, h, p, c]) => <article class="wk" style={`--c:${c}`}><small>{w}</small><h3>{h}</h3><p>{p}</p></article>)}</div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><h2>how it <span class="pop" style="--pc:var(--mint)">works</span></h2></div>
+      <ol class="steps" style="--n:4">{how.map(([h, p, c], i) => <li class="step" style={`--c:${c}`}><span class="num">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><h2>is it a <span class="pop" style="--pc:var(--cyan)">fit?</span></h2></div>
+      <div class="fit">
+        <div class="fitc" style="--c:var(--pink-soft)"><h3>it's for you if</h3><ul class="hearts" style="grid-template-columns:1fr">{forYou.map((t) => <li>{t}</li>)}</ul></div>
+        <div class="fitc" style="--c:#fff"><h3>it's not for</h3><ul class="hearts" style="grid-template-columns:1fr">{notFor.map((t) => <li>{t}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap enroll">
+      <div class="price-card">
+        <span class="px" style="font-size:13px">round 4 · first-timers</span>
+        <span class="amt" data-price-slug="booked-branded-mentorship">$897</span>
+        <div class="meta"><span>6 weeks</span><span>live group calls</span><span>starts jan 31</span></div>
+        <p style="font-size:16px">payment plans available with klarna, afterpay, or half now and half later.</p>
+        <button class="btn btn-ink" data-enroll>enroll now →</button>
+        <p class="kl-msg" data-enroll-err></p>
+      </div>
+      <div class="fitc" style="--c:var(--mint)">
+        <h3>already an alum?</h3>
+        <p style="font-size:16px;margin-bottom:18px">past mentees get their own options: the inner circle runs alongside each round with 1:1 sessions, and monthly support is open between rounds. check the alumni chat for details.</p>
+        <a href="/book-a-call" class="btn btn-ink">not sure yet? book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gtk2">
+    <div class="wrap gtk2-in">
+      <h2>good to <span class="pop" style="--pc:var(--yellow)">know</span></h2>
+      <ul class="hearts">{gtk.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="of-cta" id="waitlist">
+    <div class="wrap">
+      <div class="of-cta-in" style="--c:var(--pink-soft)">
+        <div>
+          <h2>get on the <span class="pop" style="--pc:var(--pink)">list</span></h2>
+          <p>the waitlist hears first when enrollment opens, before anyone else. spots go fast.</p>
+          <div class="ctas"><a href="/digital-goods" class="btn btn-green">start with the designer's playbook</a></div>
+        </div>
+        <div class="wait">
+          <h3>join the waitlist</h3>
+          <p>you'll get an email the second round 4 opens.</p>
+          <form data-signup data-list={WAITLIST} data-source="mentorship waitlist" data-done="you're on the waitlist! watch your inbox ✿" novalidate>
+            <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
+            <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
+            <button class="btn btn-ink" type="submit">add me to the waitlist</button>
+            <p class="kl-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initSignups } from '../lib/signup.js';
+  import { hydratePrices, getProduct, buyNow } from '../lib/wix.js';
+  initSignups();
+  hydratePrices();
+  const b = document.querySelector('[data-enroll]'), err = document.querySelector('[data-enroll-err]');
+  b?.addEventListener('click', async () => {
+    const o = b.innerHTML; b.disabled = true; b.textContent = 'opening checkout…'; err.textContent = '';
+    try { const p = await getProduct('booked-branded-mentorship'); await buyNow(p.id); }
+    catch { b.disabled = false; b.innerHTML = o; err.textContent = 'checkout didn\'t open. join the waitlist or email info@brandedbyblair.com.'; }
+  });
+</script>

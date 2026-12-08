@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/offers.css';
+import '../styles/about.css';
+const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
+const tl = [
+  ['age 10', 'wanted to be a fashion designer (and dm\'d Khloe Kardashian about it)', 'var(--pink)'],
+  ['age 12', 'pretty little liars edits + ariana grande fan pages', 'var(--cyan)'],
+  ['class of 2020', 'graduated mid-pandemic, took a gap year', 'var(--yellow)'],
+  ['the gap year', 'turned the fan page skills into a real business', 'var(--green)'],
+  ['college', 'criminal justice to communication studies, plus lead designer for the football team', 'var(--mint)'],
+  ['along the way', '1,000+ projects and official tour merch for Mariah the Scientist', 'var(--pink-soft)'],
+  ['now', "you're next on my list!", 'var(--pink)'],
+];
+const nums = [['1,000+', 'projects designed', 'var(--pink-soft)'], ['$1M+', 'in sales for some of my clients, with graphics i made', 'var(--mint)'], ['400+', 'students taught through courses, mentorship + tutorials', 'var(--yellow)'], ['10+', 'years of making brands look the part', 'var(--green)']];
+const facts = [
+  ['✝', 'Jesus first, everything else second', 'var(--pink-soft)'],
+  ['🎮', "i'm probably playing fortnite after i close my laptop", 'var(--cyan)'],
+  ['🍝', 'pasta is my love language', 'var(--yellow)'],
+  ['🐈', "i'm a long distance cat mom", 'var(--mint)'],
+  ['💅', '2000s barbie girl at heart (bratz still eats tho)', 'var(--pink)'],
+  ['🎀', 'me + anything pink = meant to be', 'var(--pink-soft)'],
+  ['📺', 'pretty little liars is my comfort show', 'var(--green)'],
+  ['🔎', 'i almost became a criminal profiler (#criminalminds, iykyk)', 'var(--cyan)'],
+];
+const logos = ['monaleo', 'kash-hair-collective', 'mariah-the-scientist', 'allure', 'kluxeallure', 'playhouse-hair', 'sew-vain-beauty', 'shevault', 'velisse-hair', 'vanity-strands', 'her-haus-of-hair'];
+const press = [
+  ['CanvasRebel', 'featured twice!', 'https://canvasrebel.com/meet-hannah-carroll-2/', 'var(--pink)'],
+  ['VoyageATL', 'interview', 'https://voyageatl.com/interview/check-out-hannah-carrolls-story/', 'var(--cyan)'],
+  ['BoldJourney', 'interview', 'https://boldjourney.com/news/meet-hannah-carroll/', 'var(--yellow)'],
+  ['ShoutoutOhio', 'interview', 'https://shoutoutohio.com/meet-hannah-carroll-graphic-designer-hair-business-owner/', 'var(--green)'],
+];
+---
+<Base title="about | Branded by Blair" description="meet hannah blair, founder of Branded by Blair, a creative studio for beauty brands that refuse to blend in.">
+  <section class="of-hero">
+    <div class="wrap ab-hero-in">
+      <div>
+        <h1>meet your <span class="pop" style="--pc:var(--pink)">bestie</span></h1>
+        <p class="aka">aka <b>"my branding bff,"</b> <b>"thee girly graphic designer,"</b> <b>"my go-to girl"</b> and <b>"ms. creative genius."</b> i'm hannah blair, founder of Branded by Blair, a creative studio for beauty brands that refuse to blend in.</p>
+        <div class="ctas"><a href="/services" class="btn btn-pink">work with me</a><a href="/portfolio" class="btn btn-cyan">see my VIBs</a></div>
+      </div>
+      <div class="ab-photo">
+        <div class="frame"><img src={`${IMG}/blair-about-01.webp`} alt="Hannah Blair" /></div>
+        <span class="tag">hiii, i'm hannah! ♡</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap lore">
+      <div class="lore-copy">
+        <h2 style="font-size:clamp(44px,5.4vw,80px);margin-bottom:28px">the <span class="pop" style="--pc:var(--yellow)">lore</span></h2>
+        <p>at 10, i was dead set on being a fashion designer. it was so serious i dm'd Khloe Kardashian asking her to help me. by 12 i was making pretty little liars edits and ariana grande fan pages, and that's where the design bug really bit.</p>
+        <p>i graduated high school in 2020, right in the middle of the pandemic. school wasn't an option right away, so i took a gap year. people kept asking me to make things for them, so i thought, why not make it a business?</p>
+        <p>when i did start college, i majored in criminal justice because i wanted to be a criminal profiler. that lasted until sophomore year, when i switched to communication studies with a digital and new media concentration. meanwhile, i was the lead graphic designer for our football team.</p>
+        <p>fast forward to now: i've worked with so many brands, including artists like Mariah the Scientist on <a href="/mariah-the-scientist">official tour merch</a>. i love all things cute and girly, which means i love you too. no wonder we're besties already.</p>
+      </div>
+      <ol class="tl">{tl.map(([b, s, c]) => <li style={`--c:${c}`}><b>{b}</b><span>{s}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <div class="nums">{nums.map(([b, s, c]) => <div class="num2" style={`--c:${c}`}><b>{b}</b><span>{s}</span></div>)}</div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><h2>fun <span class="pop" style="--pc:var(--cyan)">facts</span></h2><p>the stuff that doesn't fit in a bio.</p></div>
+      <div class="facts2">{facts.map(([i, t, c], k) => <div class="f2" style={`--c:${c};--r:${['-1.5deg','1deg','-.5deg','1.5deg'][k % 4]}`}><i aria-hidden="true">{i}</i><span>{t}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:20px">
+    <div class="wrap"><h2 class="px-label" style="margin-bottom:18px">the girls i've designed for</h2></div>
+    <div class="logo-row" aria-label="brands i've designed for"><div class="tr">{[...logos, ...logos].map((l) => <img src={`${IMG}/blair-logo-${l}.png`} alt={l.replace(/-/g, ' ')} loading="lazy" />)}</div></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><h2>as seen <span class="pop" style="--pc:var(--green)">in</span></h2></div>
+      <div class="press">{press.map(([n, s, h, c]) => <a href={h} target="_blank" rel="noopener" style={`--c:${c}`}><b>{n}</b><small><span>{s}</span><span aria-hidden="true">↗</span></small></a>)}</div>
+    </div>
+  </section>
+
+  <section class="verse2">
+    <div class="wrap">
+      <h2>before you go, <span class="pop" style="--pc:var(--pink)">bestie</span></h2>
+      <p>Jesus loves you more than i ever could, and that's saying a lot.</p>
+      <blockquote>"But God demonstrates his own love for us in this: While we were still sinners, Christ died for us." romans 5:8</blockquote>
+      <div class="ctas"><a href="/services" class="btn btn-pink">browse services</a><a href="/bff-quiz" class="btn btn-cyan">take the bff quiz</a><a href="/book-a-call" class="btn btn-green">book a call</a></div>
+    </div>
+  </section>
+</Base>
