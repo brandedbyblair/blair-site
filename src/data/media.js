@@ -29,6 +29,17 @@ const M = {
   'hair-bae-package': 'd9b440_8af8d73bd8f24ee6a591e2ea77287f25~mv2.png',
   'revamp-bae-package': 'd9b440_2f4d783b2f784be797c1d5aa427a9eee~mv2.png',
   'beauty-bae-package': 'd9b440_2f0da0ffde5b4c51a838960dc66ffb10~mv2.png',
+  'booked-branded-mentorship': 'd9b440_3a90a834df324627b21af6012042a5d1~mv2.png',
+  'client-attraction-checklist': 'd9b440_0374e1a66cd94496bcf7b2a484084a37~mv2.png',
+  'content-coach-hair-edition': 'd9b440_2b741894331f403d9be776fa8dc1f579~mv2.png',
+  'content-coach-lash-tech-edition': 'd9b440_c600c696f05d460bb4f3282b875bd0d9~mv2.png',
+  'pretty-girls-love-fonts-20': 'd9b440_1209b3e2de464edeaf349cac757aa01b~mv2.png',
+  'pretty-girls-love-fonts-the-ultimate-font-guide': 'd9b440_1a419d67a3714faea41c01b65f556845~mv2.png',
+  'wix-website-design-tutorial': 'd9b440_9062c72b50c64793a82255a6130a9081~mv2.png',
+  'design-tutorial-6-pack-content': 'd9b440_59056ae4536d4d9db820f99d89c79db6~mv2.png',
+  'the-marketing-playbook-mastering-social-media': 'd9b440_0185e4a1d2d14fbeba22640aa579d378~mv2.png',
+  'im-just-a-girl-business-lifestyle-planner': 'd9b440_a3012659d94a499080653e04e80f2eeb~mv2.png',
+  'the-designers-playbook': 'd9b440_5f9cf50f873f4632a64eef3921e97d4b~mv2.png',
 };
 // fill to a 4:5 card, served as webp
 export const cover = (slug, w = 600) => M[slug] ? `https://static.wixstatic.com/media/${M[slug]}/v1/fill/w_${w},h_${Math.round(w * 1.25)},al_t,q_85,enc_auto/file.webp` : null;

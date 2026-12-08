@@ -6,7 +6,7 @@ import { categories, byCat, fromPrice, money } from '../data/services.js';
 import { cover } from '../data/media.js';
 import '../styles/services.css';
 
-const shop = Object.entries(categories).map(([key, c]) => ({
+const shop = Object.entries(categories).filter(([, c]) => !c.hidden).map(([key, c]) => ({
   href: c.path, title: c.title, blurb: c.blurb, color: c.color,
   price: `from ${money(fromPrice(key))}`, ids: byCat(key).map((s) => s.id),
   fan: byCat(key).slice(0, 3).map((s) => cover(s.slug, 240)),

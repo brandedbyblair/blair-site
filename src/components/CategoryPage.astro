@@ -5,7 +5,7 @@ import GoodToKnow from './GoodToKnow.astro';
 import CtaBand from './CtaBand.astro';
 import { categories, byCat } from '../data/services.js';
 import '../styles/services.css';
-const { cat, sticker = '/brand/smiley.svg' } = Astro.props;
+const { cat, notes = true, cta = {} } = Astro.props;
 const c = categories[cat];
 const items = byCat(cat);
 const groups = [...new Set(items.map((s) => s.group).filter(Boolean))];
@@ -34,8 +34,8 @@ const head = c.title.endsWith(c.pop) ? c.title.slice(0, -c.pop.length) : '';
         : <div class="pgrid">{items.map((s) => <ProductCard s={s} />)}</div>}
     </div>
   </section>
-  <GoodToKnow />
-  <CtaBand />
+  {notes && <GoodToKnow />}
+  <CtaBand {...cta} />
 </Base>
 <script>
   import { hydratePrices } from '../lib/wix.js';

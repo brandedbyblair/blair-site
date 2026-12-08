@@ -7,7 +7,7 @@ const links = [
   ['about', '/about'],
 ];
 const svc = [
-  ...Object.entries(categories).map(([k, c]) => [c.title, c.path, c.color, `from ${money(fromPrice(k))}`]),
+  ...Object.entries(categories).filter(([, c]) => !c.hidden).map(([k, c]) => [c.title, c.path, c.color, `from ${money(fromPrice(k))}`]),
   ['creative direction', '/creative-direction', 'var(--mint)', 'from $200'],
   ['the clique', '/the-clique', 'var(--pink-soft)', 'from $400/mo'],
   ["the girls' trip", '/the-girls-trip', 'var(--ink)', 'from $4,000'],

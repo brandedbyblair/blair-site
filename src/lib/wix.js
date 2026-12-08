@@ -80,7 +80,7 @@ export function getPrices() {
   return pricePromise;
 }
 
-export const money = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+export const money = (n) => Number(n) === 0 ? 'free' : '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
 // swaps every [data-price-id] label for the live Wix price
 export async function hydratePrices(root = document) {
@@ -88,7 +88,7 @@ export async function hydratePrices(root = document) {
   if (!els.length) return;
   try {
     const prices = await getPrices();
-    els.forEach((el) => { const n = prices[el.dataset.priceId]; if (n != null) el.textContent = (el.dataset.prefix || '') + money(n) + (el.dataset.suffix || ''); });
+    els.forEach((el) => { const n = prices[el.dataset.priceId]; if (n != null) el.textContent = (n > 0 ? el.dataset.prefix || '' : '') + money(n) + (n > 0 ? el.dataset.suffix || '' : ''); });
   } catch (e) {}
 }
 

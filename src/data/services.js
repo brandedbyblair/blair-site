@@ -27,6 +27,15 @@ export const categories = {
     lead: "your full brand identity in one package: every logo, color and file you'll ever need, plus brand guidelines if you want them.",
     blurb: "a full logo suite with every file you'll ever need, plus brand guidelines if you want them.",
   },
+  'digital-goods': {
+    title: 'digital goods',
+    pop: 'goods',
+    color: 'var(--mint)',
+    path: '/digital-goods',
+    lead: 'playbooks, tutorials, templates and guides from my desk to yours. for designers leveling up and beauty brands doing it themselves for now.',
+    blurb: 'playbooks, tutorials, templates and guides from my desk to yours.',
+    hidden: true,
+  },
   branding: {
     title: 'branding services',
     pop: 'branding',
@@ -177,6 +186,52 @@ export const services = [
     turnaround: T_SINGLE,
   })),
 
+  // digital goods
+  ...[
+    ['the-designers-playbook', 'f8f34f42-54b2-4d5e-9117-4fd4cd505c4a', 67, "the designer's playbook", 'guides + playbooks', 'bestseller',
+      "the exact branding process i use to build memorable brands from start to finish. whether you're a designer leveling up your creative process or a business owner who wants to understand what goes into strong branding, this playbook walks you through how i think, plan and create.",
+      [['includes', ['25+ page digital playbook', 'my complete branding + creative process', 'client research techniques', 'creative direction walkthrough', 'moodboard strategy', 'color theory + palette planning', 'typography selection process', 'layout + composition tips', 'logo development insights', 'client presentation process', 'website design strategy', 'reflections, quizzes + exercises throughout']],
+       ['bonus', ["the designer's workbook with 6 printable worksheets: brand discovery, creative direction, color planning, typography planning, brand audit and portfolio reflection"]],
+       ['perfect for', ['beginner + intermediate graphic designers', 'freelance creatives + branding designers', 'beauty industry designers', 'business owners who want a stronger brand strategy']]],
+      'digital download (PDF), delivered instantly after purchase'],
+    ['the-marketing-playbook-mastering-social-media', '8d468d77-b1e9-4b81-9c52-d0060651173a', 30.99, 'the marketing playbook: mastering social media', 'guides + playbooks', null,
+      'your guide to social media marketing that actually works, packed with strategies you can put to use right away.',
+      [['chapters', ['brand identity', 'brand collateral', 'marketing material', 'why social media managers + graphic designers matter', 'brand campaigns vs marketing campaigns']],
+       ['perfect for', ['beauty business owners: lash techs, nail techs, wig businesses, hair stylists', 'graphic designers who want to help clients plan stronger campaigns']]]],
+    ['pretty-girls-love-fonts-the-ultimate-font-guide', '38df337f-db35-4dbc-b770-8aa3cae25df9', 20.99, 'pretty girls love fonts: the ultimate font guide', 'guides + playbooks', null,
+      "our first e-book, and it's all about fonts. the hidden gems behind typography, good and bad font pairings, and the fonts 101 secrets of the design world.",
+      [['includes', ['typography basics', "font pairing do's and don'ts", 'access to 20+ of my favorite fonts']]],
+      'digital download only, no hard copies'],
+    ['pretty-girls-love-fonts-20', '7fc0b7b0-fede-4aad-8bb5-466781bb0e7a', 20.99, 'pretty girls love fonts 2.0', 'guides + playbooks', null,
+      'the font e-book is back and better than ever. 30+ brand new fonts for your collection, plus where to find every single one for free.',
+      [['includes', ['30+ new fonts', 'links to download each one free']]],
+      'digital download only, no hard copies'],
+    ['design-tutorial-6-pack-content', '507eeb18-aa8f-4473-9bfa-261ca39cfbe1', 30.99, 'design tutorial: 6-pack content', 'tutorials', null,
+      "for designers who want to master the content trends everyone's asking for. i walk you through a full 6-post content pack from start to finish.",
+      [['covers', ['mockup creation', 'canvas + text sizing', 'texture placement', 'the viral metallic text effect']],
+       ['good to know', ['best for intermediate designers with some photoshop experience (it moves fast), but anyone can buy', 'your PDF includes the google drive link to the tutorial']]]],
+    ['wix-website-design-tutorial', '5a8dcc98-77c6-4075-a587-147b876abae8', 60, 'wix website design tutorial', 'tutorials', null,
+      'learn how to build a full wix website from scratch, step by step, start to finish.',
+      [['covers', ['banner design', 'collection cover design', 'menu design', 'page development', 'product + category setup', 'animations + transitions', 'mobile setup']],
+       ['bonus', ['40+ resources, including 8 stock photos, film dust, grain + noise textures and mockups']]]],
+    ['im-just-a-girl-business-lifestyle-planner', '3a74cbdb-a242-4ffc-a451-cea7180632f4', 49.99, "i'm just a girl: business + lifestyle planner", 'templates + coaching', 'resell rights',
+      'our first done-for-you product. use it as your own planner, or customize it and resell it to your clients and audience as your own.',
+      [['includes', ['a full business + lifestyle planner', 'fully editable in canva (template link included)', 'resell rights: customize it as much as you want and sell it as yours']]]],
+    ['content-coach-lash-tech-edition', '8ac1fc39-6a11-4f46-b65c-b3391a79890c', 15, 'content coach: lash tech edition', 'templates + coaching', null,
+      'social media made easy for lash techs. content ideas, engagement tips and a monthly planner so you always know what to post.',
+      [['includes', ['reel + tiktok video ideas', 'caption ideas', 'content + flyer ideas', 'engagement tips', '7 editable canva templates', 'monthly content planner']]]],
+    ['content-coach-hair-edition', 'a5f729b6-1f20-4c9f-aaeb-f3fbf08368e8', 15, 'content coach: hair edition', 'templates + coaching', null,
+      'social media made easy for hair stylists and wig businesses. content ideas, engagement tips and a monthly planner so you always know what to post.',
+      [['includes', ['reel + tiktok video ideas', 'caption ideas', 'content + flyer ideas', 'engagement tips', '7 editable canva templates', 'monthly content planner']]]],
+    ['client-attraction-checklist', '763bb561-b54e-47a2-b6b6-4b231fc3919c', 0, 'client attraction checklist', 'freebies', 'free',
+      "not sure why dream clients aren't finding you? this free checklist walks you through everything that needs to be in place to attract the clients you actually want. the right ones, not just any.",
+      [['covers 6 key areas', ['foundation: your niche, target client, visuals + professional presence', 'positioning: your bio, portfolio + how you frame your services', 'content: what you post and whether it speaks to your ideal client', 'client pathway: your inquiry process, pricing + onboarding', 'consistency + visibility: showing up where it counts', 'ceo standards: boundaries, pricing confidence + tracking your business']],
+       ['good to know', ['free digital download, no excuses', 'not for resale or redistribution']]]],
+  ].map(([slug, id, from, name, group, tag, blurb, lists, delivery]) => ({
+    slug, id, from, name, group, tag, blurb, lists, cat: 'digital-goods', digital: true,
+    delivery: delivery || 'digital download',
+  })),
+
   // calls (listed on book a call, but each gets a product page)
   {
     slug: 'discovery-call', id: 'cecbca04-afe9-4e87-b8bc-b81c4ba2997e', cat: 'calls', from: 25,
@@ -200,4 +255,4 @@ export const services = [
 
 export const byCat = (cat) => services.filter((s) => s.cat === cat);
 export const fromPrice = (cat) => Math.min(...byCat(cat).map((s) => s.from));
-export const money = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 });
+export const money = (n) => Number(n) === 0 ? 'free' : '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 });

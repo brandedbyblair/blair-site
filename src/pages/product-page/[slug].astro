@@ -36,11 +36,14 @@ const isPkg = s.cat === 'packages';
           </form>
 
           <div class="buy-row">
-            <button class="btn btn-pink" data-buy disabled>book now <span aria-hidden="true">→</span></button>
-            <a href="/product-page/discovery-call" class="btn btn-cyan">questions? book a call</a>
+            <button class="btn btn-pink" data-buy disabled>{s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book now'} <span aria-hidden="true">→</span></button>
+            {s.digital ? <a href="mailto:info@brandedbyblair.com" class="btn btn-cyan">questions? email me</a> : <a href="/product-page/discovery-call" class="btn btn-cyan">questions? book a call</a>}
           </div>
           <p class="buy-err" data-err>checkout didn't open. try again, or email info@brandedbyblair.com and i'll send you a link.</p>
-          <p class="pay-note">pay in full at checkout, or <b>split it with klarna or afterpay</b>. {s.cat !== 'calls' && 'your intake form comes right after you book.'}</p>
+          {s.digital
+            ? <p class="pay-note">{s.from === 0 ? 'free download, no card needed.' : 'secure checkout.'} your files are sent to the email you use at checkout.</p>
+            : <p class="pay-note">pay in full at checkout, or <b>split it with klarna or afterpay</b>. {s.cat !== 'calls' && 'your intake form comes right after you book.'}</p>}
+          {s.delivery && <div class="chipline"><span>{s.delivery}</span></div>}
           {s.turnaround && (
             <div class="chipline">
               <span>turnaround: {s.turnaround}</span>
@@ -75,7 +78,7 @@ const isPkg = s.cat === 'packages';
 
   <div class="mbar" data-mbar style={`--c:${c}`}>
     <span class="amt" data-amt>{money(s.from)}</span>
-    <button class="btn btn-pink" data-buy disabled>book now</button>
+    <button class="btn btn-pink" data-buy disabled>{s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book now'}</button>
   </div>
 </Base>
 

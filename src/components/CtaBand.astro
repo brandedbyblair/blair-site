@@ -1,5 +1,5 @@
 ---
-const { title = 'not sure which one?', pop = 'one', text = "take the bff quiz and i'll match you with where to start, or book a quick discovery call and we'll figure it out together." } = Astro.props;
+const { buttons = [['take the bff quiz', '/bff-quiz', 'btn-pink'], ['book a discovery call', '/product-page/discovery-call', 'btn-green']], title = 'not sure which one?', pop = 'one', text = "take the bff quiz and i'll match you with where to start, or book a quick discovery call and we'll figure it out together." } = Astro.props;
 const head = title.replace(new RegExp(pop + '\\??$'), '');
 ---
 <section class="cta-band">
@@ -9,8 +9,7 @@ const head = title.replace(new RegExp(pop + '\\??$'), '');
       <p>{text}</p>
     </div>
     <div class="ctas">
-      <a href="/bff-quiz" class="btn btn-pink">take the bff quiz</a>
-      <a href="/product-page/discovery-call" class="btn btn-green">book a discovery call</a>
+      {buttons.map(([t, h, c]) => <a href={h} class={`btn ${c}`}>{t}</a>)}
     </div>
   </div>
 </section>
