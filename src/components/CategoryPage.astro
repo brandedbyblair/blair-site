@@ -14,7 +14,7 @@ const head = c.title.endsWith(c.pop) ? c.title.slice(0, -c.pop.length) : '';
 <Base title={`${c.title} | Branded by Blair`} description={c.lead}>
   <section class="sv-hero">
     <div class="wrap">
-      <a href="/services" class="crumb">← all services</a>
+      {c.hidden ? <a href="/" class="crumb">← home</a> : <a href="/services" class="crumb">← all services</a>}
       <h1>{head}<span class="pop" style={`--pc:${c.color}`}>{c.pop}</span></h1>
       <p class="sv-lead">{c.lead}</p>
     </div>
