@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/offers.css';
+const HB = 'https://www.honeybook.com/widget/brandedby_blair_204927/cf_id/6590c74a67e52c0e0e3fc63e';
+const tiers = [
+  ['the new friend', 5, '$400', 'var(--pink-soft)'],
+  ['the bestie', 10, '$750', 'var(--mint)'],
+  ['the ride or die', 15, '$1,050', 'var(--yellow)', true],
+  ['the day one', 20, '$1,300', 'var(--green)', true],
+];
+const gets = ['custom graphics every month (your tier sets the count)', 'priority turnaround over menu projects, with free rush', 'a monthly content brief: send your promos, launches and dates once a month', 'up to 5 free revisions a month', 'the ride or die + the day one also get a 15-minute monthly planning call'];
+const mix = [['email campaign design', 'var(--pink)'], ['mailer + thank you cards', 'var(--cyan)'], ['website banners', 'var(--green)'], ['instagram reel covers', 'var(--yellow)'], ['social media flyers', 'var(--mint)'], ['product labels + mockups', 'var(--pink-soft)']];
+const steps = [
+  ['apply', 'tell me about your brand and how much content you need each month.', 'var(--pink)'],
+  ['get approved', "if we're a fit, you pick your tier and lock in your spot.", 'var(--cyan)'],
+  ['send your brief', 'once a month, send your promos, launches and dates in one content brief.', 'var(--green)'],
+  ['get your graphics', 'priority turnaround, on brand, every single month.', 'var(--yellow)'],
+];
+const gtk = ['approval required, with a 3-month minimum', 'your retainer renews on the 1st and payment is due by the 3rd', "1 skip per term with at least 7 days' notice", "unused graphics don't roll over to the next month", 'extra revisions are $15 each, and redesigns are $50', "after your first 3 months, cancel with 7 days' notice before your next billing date"];
+---
+<Base title="the clique | Branded by Blair" description="your brand's new bff. fresh, on-brand graphics every month on a retainer. four tiers, approval required.">
+  <section class="of-hero">
+    <div class="wrap of-hero-in">
+      <div>
+        <span class="of-pill">monthly retainer · approval required</span>
+        <h1>the <span class="pop" style="--pc:var(--pink)">clique</span></h1>
+        <p class="of-sub">your brand's new bff.</p>
+        <p class="of-lead">fresh, on-brand graphics every month without booking one project at a time. pick your tier, send one brief a month and stay consistent all year.</p>
+        <div class="ctas"><a href={HB} class="btn btn-pink">apply to join</a><a href="#tiers" class="btn btn-cyan">see the tiers</a></div>
+      </div>
+      <div class="chat" aria-hidden="true">
+        <div class="chat-top"><span class="av"><img src="/img/pfp-pink.webp" alt="" /></span><span><b>the clique 💕</b><small>you + hannah</small></span></div>
+        <div class="msgs">
+          <p class="msg me">my brief for this month is in!</p>
+          <p class="msg them">got it, your graphics are on the way</p>
+          <p class="msg me">best friend behavior fr</p>
+          <span class="typing"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tiers" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-h"><h2>pick your <span class="pop" style="--pc:var(--green)">tier</span></h2><p>every tier is a 3-month minimum, billed monthly.</p></div>
+      <div class="tiers">
+        {tiers.map(([n, g, p, c, call], i) => (
+          <article class="tier" style={`--c:${c}`}>
+            <div class="lvl" aria-label={`level ${i + 1} of 4`}>{[0, 1, 2, 3].map((k) => <span class:list={{ on: k <= i }}>♥</span>)}</div>
+            <h3>{n}</h3>
+            <span class="big">{g}</span>
+            <span class="unit">graphics a month</span>
+            <span class="amt">{p} <small>/month</small></span>
+            {call && <span class="extra">+ monthly planning call</span>}
+          </article>
+        ))}
+      </div>
+      <div class="gets">
+        <h3>every tier <span class="pop" style="--pc:var(--cyan)">gets</span></h3>
+        <ul class="hearts">{gets.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-h"><h2>mix + <span class="pop" style="--pc:var(--yellow)">match</span></h2><p>your monthly graphics can be any mix of these. use them all on one launch or spread them across the month.</p></div>
+      <div class="mix">{mix.map(([t, c], i) => <div class="mixc" style={`--c:${c}`}><b>{String(i + 1).padStart(2, '0')}</b><span>{t}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-h"><h2>how it <span class="pop" style="--pc:var(--mint)">works</span></h2></div>
+      <ol class="steps" style="--n:4">{steps.map(([h, p, c], i) => <li class="step" style={`--c:${c}`}><span class="num">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec gtk2">
+    <div class="wrap gtk2-in">
+      <h2>good to <span class="pop" style="--pc:var(--yellow)">know</span></h2>
+      <ul class="hearts">{gtk.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="of-cta">
+    <div class="wrap">
+      <div class="of-cta-in" style="--c:var(--pink-soft)">
+        <div>
+          <h2>join the <span class="pop" style="--pc:var(--pink)">clique</span></h2>
+          <p>tell me about your brand and how much content you need. if we're a fit, you'll hear from me.</p>
+          <div class="ctas"><a href={HB} class="btn btn-pink">apply to join</a><a href="/book-a-call" class="btn btn-green">book a call first</a></div>
+        </div>
+        <div class="wait">
+          <h3>not ready to apply yet?</h3>
+          <p>get on the list and you'll hear first when a clique spot opens.</p>
+          <form data-signup data-list="WqBc7P" data-source="the clique waitlist" data-done="you're on the list! you'll hear first when a spot opens ✿" novalidate>
+            <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
+            <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
+            <button class="btn btn-ink" type="submit">add me to the list</button>
+            <p class="kl-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initSignups } from '../lib/signup.js';
+  initSignups();
+</script>

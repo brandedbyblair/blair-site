@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/offers.css';
+const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
+const HB = 'https://www.honeybook.com/widget/brandedby_blair_204927/cf_id/6933db45f2285c002a17b0ec';
+const pkgs = [
+  ['the mini muse', '$200', 'var(--pink-soft)', 'for the girlies who just need something cute and simple. one model, one polished look, and a plan so you show up knowing exactly what to do.', ['1 model', '2 curated outfit options', '1 final look', 'moodboard + pose plan', 'full shoot outline', 'photographer recommendations']],
+  ['the main character', '$250', 'var(--pink)', 'one model with a little more range, so you leave the shoot with options for your site, socials and launch.', ['1 model', '3 outfit options', '1 to 2 final looks', 'moodboard + pose plan', 'full shoot outline', 'photographer recommendations'], 'most booked'],
+  ['the double take', '$300', 'var(--cyan)', 'multi-model looks for content that feels like a campaign, not a selfie.', ['2 models', '4 outfit options (2 each or mixed)', '1 final look per model', 'moodboard + pose plan', 'full shoot outline', 'photographer recommendations', '15 to 30 minute creative strategy call']],
+  ['the main event', '$400', 'var(--green)', 'for launches, campaigns and high-glam shoots. the full plan for a shoot that looks like a big-budget brand.', ['up to 4 models', '4 to 6 curated outfit options', '1 to 2 final looks per model', 'full campaign creative plan', 'moodboard + pose plan', 'photographer recommendations', 'up to 60 minute campaign strategy call', 'priority service + faster turnaround']],
+];
+const steps = [
+  ['inquire', "send the creative direction inquiry form. once you're approved, you pick your package.", 'var(--pink)'],
+  ['the plan', 'i build your concept, moodboard, poses and a full shoot outline.', 'var(--cyan)'],
+  ['the styling', "i add curated outfit options to your plan. once you approve, you order them in your models' sizes.", 'var(--green)'],
+  ['pre-shoot call', 'a 30-minute call about 5 to 7 days before your shoot to walk through the plan.', 'var(--yellow)'],
+  ['shoot day', 'you show up knowing exactly what to do. want me there? on-set direction is an add-on.', 'var(--pink-soft)'],
+];
+const shoots = [
+  ['MinksXAsia', 'blair-minksxasia-04.webp', '/minksxasia'],
+  ['Velissé Hair', 'blair-velisse-06.webp', '/velisse'],
+  ['BeLashedByAlii', 'blair-creative-direction-01.webp', '/belashedbyalii'],
+  ['Soléa Hair Co.', 'blair-creative-direction-02.webp'],
+  ['HerLashDoll', 'blair-creative-direction-03.webp'],
+];
+const gtk = ['book at least 1 month before your shoot date', 'creative direction is planning only. branding and design are separate services', 'photographer, models, outfits, glam and studio costs are paid separately by you', 'no product packaging on set, so your photos stay evergreen if your packaging changes', 'changes can be made after you review your outfit options, before the plan is final', 'on-set creative direction is available as an add-on'];
+---
+<Base title="creative direction | Branded by Blair" description="a plan for your shoot, so every photo has a job. concept, styling, poses and shot flow for beauty brand photoshoots.">
+  <section class="of-hero">
+    <div class="wrap of-hero-in">
+      <div>
+        <span class="of-pill">inquiry only</span>
+        <h1>creative <span class="pop" style="--pc:var(--mint)">direction</span></h1>
+        <p class="of-sub">a plan for your shoot, so every photo has a job.</p>
+        <p class="of-lead">i plan the concept, styling, poses and shot flow, so you walk on set knowing exactly what to do and walk away with photos made for your site, socials and launch.</p>
+        <div class="ctas"><a href={HB} class="btn btn-pink">send an inquiry</a><a href="#packages" class="btn btn-cyan">see the packages</a></div>
+      </div>
+      <div class="polas" aria-hidden="true">
+        <div class="pola"><img src={`${IMG}/blair-minksxasia-01.webp`} alt="" /><span>take 01</span></div>
+        <div class="pola"><img src={`${IMG}/blair-velisse-01.webp`} alt="" /><span>take 02</span></div>
+        <div class="pola"><img src={`${IMG}/blair-belashedbyalii-01.webp`} alt="" /><span>take 03</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="heads-up"><div class="wrap"><b>heads up, bestie</b><p>i plan the shoot. your photographer, models, glam and studio are booked and paid by you.</p></div></div>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec-h"><h2>the <span class="pop" style="--pc:var(--pink)">packages</span></h2><p>pick by how many models and looks you need. every package comes with a moodboard, a pose plan and photographer recommendations.</p></div>
+      <div class="sheets">
+        {pkgs.map(([n, p, c, d, list, flag], i) => (
+          <article class="sheet" style={`--c:${c}`}>
+            {flag && <span class="flag">{flag}</span>}
+            <div class="sheet-top"><div class="take"><span>scene {String(i + 1).padStart(2, '0')}</span><span>take 1</span></div><h3>{n}</h3><span class="amt">{p}</span></div>
+            <div class="sheet-body"><p>{d}</p><ul class="ticks">{list.map((t) => <li>{t}</li>)}</ul><a href={HB} class="btn btn-ink">inquire</a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><h2>how it <span class="pop" style="--pc:var(--yellow)">works</span></h2></div>
+      <ol class="steps">{steps.map(([h, p, c], i) => <li class="step" style={`--c:${c}`}><span class="num">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><h2>shoots i've <span class="pop" style="--pc:var(--cyan)">planned</span></h2><p>a few of the shoots i planned for my girls. tap a VIB to see her full case study.</p></div>
+      <div class="shoots">
+        {shoots.map(([n, img, href]) => {
+          const Tag = href ? 'a' : 'div';
+          return <Tag href={href} class="shoot"><img src={`${IMG}/${img}`} alt={`${n} shoot`} loading="lazy" /><span>{n}{href && <em aria-hidden="true" style="font-style:normal">→</em>}</span></Tag>;
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gtk2">
+    <div class="wrap gtk2-in">
+      <h2>good to <span class="pop" style="--pc:var(--yellow)">know</span></h2>
+      <ul class="hearts">{gtk.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="of-cta">
+    <div class="wrap">
+      <div class="of-cta-in" style="--c:var(--pink-soft);grid-template-columns:1fr">
+        <div>
+          <h2>ready to plan your <span class="pop" style="--pc:var(--mint)">shoot?</span></h2>
+          <p>send an inquiry with your shoot date and what you're dreaming up. if we're a fit, you'll pick your package and we'll get started.</p>
+          <div class="ctas"><a href={HB} class="btn btn-pink">send an inquiry</a><a href="/book-a-call" class="btn btn-green">book a call first</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

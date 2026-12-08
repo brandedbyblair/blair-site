@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/offers.css';
+const HB = 'https://www.honeybook.com/widget/brandedby_blair_204927/cf_id/6afe7d459e33a4cf15de5d48';
+const rows = [
+  ['day 1: reveal + launch planning', 'virtual call', 'in person'],
+  ['day 2: shoot', 'directed remotely', 'on set with you'],
+  ['support', 'launch week + 3 days', 'launch week + 14 days'],
+  ['communication', 'email', 'text + voice notes'],
+  ['BTS content from set', null, 'yes'],
+  ['30-day check-in call', null, 'yes'],
+  ['priority booking', null, 'yes'],
+  ['welcome gift on day 1', null, 'yes'],
+  ['travel', 'n/a', 'included (continental US)'],
+];
+const seats = [['carry-on', '$4,000', 'var(--mint)', 1], ['first class', '$8,500', 'var(--pink)', 2]];
+const both = ['strategy + discovery session (virtual)', 'full rebrand: logo suite, palette, typography and brand presentation', 'a creative direction plan for your shoot', 'website design on shopify', 'the unboxing: mailer box or polymailer + thank you card', 'launch strategy + rollout calendar', 'list building: a waitlist page + signup pop-up', 'launch email + SMS sequence: up to 10 emails and 6 texts', 'reveal content for your launch', 'launch week support'];
+const quoted = ['product packaging: labels, lash trays, hang tags, product boxes, PR boxes', 'extra emails, texts or website pages beyond what\'s included'];
+const yours = ['your photographer, models, glam and location'];
+const phases = [
+  ['strategy + discovery', 1, 1, 'var(--pink-soft)'],
+  ['logo + palette', 2, 2, 'var(--pink)'],
+  ['creative direction + build', 4, 2, 'var(--cyan)'],
+  ['day 1 + day 2', 6, 1, 'var(--yellow)'],
+  ['revisions + list building', 7, 3, 'var(--mint)'],
+  ['launch week', 10, 1, 'var(--green)'],
+  ['post-launch support', 11, 2, 'var(--pink-soft)'],
+];
+const board = ['application only, with 2 seats a quarter', 'a 50% non-refundable deposit holds your seat, and the other 50% is due before day 1', "klarna and afterpay work if you're approved for the amount", "final files, your site launch and live email + SMS flows are released once you've paid in full", "discount codes don't apply unless the promo says so"];
+---
+<Base title="the girls' trip | Branded by Blair" description="a 12-week rebrand and relaunch for beauty brands ready for a real moment. application only, 2 seats a quarter.">
+  <section class="trip-hero">
+    <div class="wrap of-hero-in">
+      <div>
+        <span class="of-pill">application only · 2 seats a quarter</span>
+        <h1><span class="dep">departing blah.</span>arriving <span class="pop" style="--pc:var(--pink)">bold.</span></h1>
+        <p class="of-lead">a 12-week rebrand and relaunch for beauty brands ready for a real moment. we build the whole brand, then we launch it together: your list, your emails and texts, and a rollout plan that makes noise.</p>
+        <div class="ctas"><a href={HB} class="btn btn-pink">apply for a seat</a><a href="#seats" class="btn btn-green">pick your seat</a></div>
+      </div>
+      <div class="bp" aria-label="boarding pass: blah to bold, 12 weeks, 2 seats a quarter, landing launch week">
+        <div class="bp-main">
+          <div class="bp-top"><b>BLAIR</b><span>boarding pass · 2027</span></div>
+          <div class="bp-route"><div><small>from</small><strong>blah</strong></div><span aria-hidden="true" style="font-size:28px">✈</span><div style="text-align:right"><small>to</small><strong>bold</strong></div></div>
+          <div class="bp-meta"><div><small>flight time</small><b>12 weeks</b></div><div><small>seats</small><b>2 a quarter</b></div><div><small>landing</small><b>launch week</b></div></div>
+        </div>
+        <div class="bp-stub"><span class="v">admit one</span><span class="bars" aria-hidden="true"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <h2>not just a new <span class="pop" style="--pc:var(--cyan)">look.</span></h2>
+      <p>the girls' trip is your brand build + launch, all in one trip. it's for hair, lash and beauty brands ready for a whole new look and a relaunch people actually notice.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="seats" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><h2>pick your <span class="pop" style="--pc:var(--pink)">seat</span></h2><p>same 12-week program, same core deliverables. first class adds 48 hours together in person.</p></div>
+      <div class="seatsg">
+        {seats.map(([n, p, c, col]) => (
+          <article class:list={['seat', { first: col === 2 }]} style={`--c:${c}`}>
+            <div class="seat-top"><div><small>BLAIR · 2027</small><h3>{n}</h3></div><div class="amt"><small>starting at</small><b>{p}</b></div></div>
+            <ul class="rows">{rows.map((r) => <li><span>{r[0]}</span>{r[col] ? <b>{r[col]}</b> : <span class="no">no</span>}</li>)}</ul>
+            <a href={HB} class={`btn ${col === 2 ? 'btn-pink' : 'btn-ink'}`}>apply for a seat</a>
+          </article>
+        ))}
+      </div>
+      <p class="fine2">travel outside the continental US is quoted separately.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><h2>what's <span class="pop" style="--pc:var(--yellow)">packed</span></h2></div>
+      <div class="packed">
+        <div class="bag" style="--c:#fff"><h3>in both seats</h3><ul class="hearts" style="grid-template-columns:1fr">{both.map((t) => <li>{t}</li>)}</ul></div>
+        <div class="bag" style="--c:var(--mint)"><h3>quoted after your strategy call</h3><ul class="hearts" style="grid-template-columns:1fr">{quoted.map((t) => <li>{t}</li>)}</ul></div>
+        <div class="bag" style="--c:var(--yellow)"><h3>booked + paid by you</h3><ul class="hearts" style="grid-template-columns:1fr">{yours.map((t) => <li>{t}</li>)}</ul><p class="note">the shoot is model, brand and lifestyle imagery, so your photos stay evergreen even if your packaging changes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><h2>the <span class="pop" style="--pc:var(--green)">itinerary</span></h2><p>your logo is approved by week 3, we meet in week 6 and you launch in week 10.</p></div>
+      <div class="itin">
+        <div class="weeks">{Array.from({ length: 12 }, (_, i) => <span>wk {i + 1}</span>)}</div>
+        <div class="phases">{phases.map(([t, s, w, c]) => <div class="phase" style={`--s:${s};--w:${w};--c:${c}`}><span class="wk px">{w > 1 ? `wk ${s}–${s + w - 1}` : `wk ${s}`}</span><span class="bar"></span><span class:list={['lab', { left: s + w > 9 }]}>{t}</span></div>)}</div>
+      </div>
+      <div class="days">
+        <div class="day" style="--c:var(--pink-soft)"><small>week 6 · day 1</small><h3>the reveal</h3><p>your first look at everything built on your approved logo: the full brand presentation, packaging mockups, a site preview and your campaign direction. then we lock your launch date, walk the rollout calendar and do a final run-through of the shoot plan.</p></div>
+        <div class="day" style="--c:var(--mint)"><small>week 6 · day 2</small><h3>the shoot</h3><p>every shot has a job in your launch: site hero, collection covers, email headers and teasers. first class, i'm on set directing and catching BTS for your launch content. carry-on, you run the day from my plan and i direct remotely.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gtk2">
+    <div class="wrap gtk2-in">
+      <h2>before you <span class="pop" style="--pc:var(--pink)">board</span></h2>
+      <ul class="hearts">{board.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="of-cta trip-cta" id="apply">
+    <div class="wrap">
+      <div class="of-cta-in">
+        <div>
+          <h2>ready to <span class="pop" style="--pc:#fff">board?</span></h2>
+          <p>tell me about your brand and your launch. if we're a fit, i'll send your boarding details.</p>
+          <div class="ctas"><a href={HB} class="btn btn-ink">apply for a seat</a><a href="/book-a-call" class="btn btn-green">book a call first</a></div>
+          <span class="seats-left"><i></i>seats left this quarter: 2</span>
+        </div>
+        <div class="wait">
+          <h3>seats full or not ready?</h3>
+          <p>join the boarding list and you'll hear first when a seat opens.</p>
+          <form data-signup data-list="QQ42K5" data-source="girls trip boarding list" data-done="you're on the boarding list! you'll hear first when a seat opens ✈" novalidate>
+            <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
+            <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
+            <button class="btn btn-ink" type="submit">add me to the list</button>
+            <p class="kl-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initSignups } from '../lib/signup.js';
+  initSignups();
+</script>
