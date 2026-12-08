@@ -20,7 +20,7 @@
 .mrow:hover h2{transform:translateX(12px) rotate(-1deg)}
 .mrow p{font-size:17px;max-width:420px}
 .mrow .right{display:flex;align-items:center;gap:18px;justify-self:end}
-.price-pill{font:400 16px var(--f-pixel);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.price-pill{color:var(--ink);font:400 16px var(--f-pixel);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
 .arrow{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:24px;flex-shrink:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .2s}
 .mrow:hover .arrow{transform:rotate(-45deg);background:var(--ink);color:#fff}
 .fan{position:absolute;right:calc(max(4vw,(100vw - 1240px)/2) + 330px);top:50%;width:120px;height:150px;pointer-events:none;z-index:1}

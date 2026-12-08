@@ -50,7 +50,6 @@ const marquee = Array(10).fill('allergic to boring');
   <section class="status">
     <div class="status-bar">
       <span class="st-book"><i class="d" style="background:var(--green)"></i><em class="tx"><em class="long">studio status: </em>now booking 2027</em></span>
-      <span class="st-sep" aria-hidden="true">☺</span>
       <span class="st-count"><i class="d" style="background:var(--pink)"></i>q1 wraps in <b class="px" style="color:var(--pink)" data-countdown="2027-04-01T05:00:00Z">--</b></span>
       <span class="st-trip"><i class="d" style="background:var(--cyan)"></i><em class="tx">girls' trip seats<em class="long"> left this quarter</em>:</em> <b class="px" style="color:var(--cyan)">2</b></span>
     </div>
@@ -59,7 +58,6 @@ const marquee = Array(10).fill('allergic to boring');
 
   <!-- which girl -->
   <section class="girls">
-    <img src="/brand/allergic.svg" alt="" class="stk stk-allergic" loading="lazy" />
     <img src="/brand/squiggle.svg" alt="" class="stk stk-squig" loading="lazy" />
     <div class="wrap">
       <div class="girls-head">
@@ -391,7 +389,8 @@ const marquee = Array(10).fill('allergic to boring');
   .st-book,.st-trip{font-size:13px;gap:6px}
   .st-count{order:0;width:100%;justify-content:center;font-size:16px}
   .st-count b{font-size:1.35em}
-  .st-book{order:1}.st-sep{display:flex!important;order:2;color:var(--yellow);font-size:18px}.st-trip{order:3}
+  .st-book{order:1}.st-trip{order:3}
+  .status-bar{gap:10px 26px}
   .hero-photo{width:min(300px,82vw);margin-bottom:8px}
   .about-photo{width:min(270px,76vw)}
   .about-copy,.trip-copy{padding:28px 22px}

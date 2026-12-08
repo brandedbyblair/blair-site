@@ -2,16 +2,16 @@
 const today = new Date();
 const saleOn = today < new Date('2027-01-08T06:00:00Z');
 const messages = [
-  saleOn && { text: '20% off everything through jan 7, no code needed (mentorship not included)', link: '/services', cta: 'shop now' },
-  { text: 'join the group chat for first dibs on new spots + a free launch-ready checklist', link: '#group-chat', cta: "i'm in" },
-  { text: "payment plans are available on every service, so your dream brand doesn't have to wait", link: '/services', cta: 'see services' },
-  { text: 'the mentorship waitlist is open. round 4 starts jan 31', link: '/mentorship', cta: 'join the waitlist' },
+  saleOn && { text: '20% off services thru jan 7, no code needed', short: '20% off services thru jan 7', link: '/services', cta: 'shop now' },
+  { text: 'payment plans on every service', link: '/services', cta: 'see services' },
+  { text: 'join the group chat for first dibs + freebies', short: 'join the group chat for freebies', link: '/#group-chat', cta: "i'm in" },
+  { text: 'the mentorship waitlist is open', link: '/mentorship', cta: 'join the waitlist', shortCta: 'join' },
 ].filter(Boolean);
 ---
 <div class="ann" role="region" aria-label="studio announcements">
   {messages.map((m, i) => (
     <p class:list={['ann-msg', { on: i === 0 }]}>
-      <span>{m.text}</span> <a href={m.link}>{m.cta} →</a>
+      <span class="full">{m.text}</span><span class="short">{m.short || m.text}</span> <a href={m.link}><span class="full">{m.cta}</span><span class="short">{m.shortCta || m.cta}</span> →</a>
     </p>
   ))}
 </div>
@@ -22,7 +22,8 @@ const messages = [
 .ann-msg.out{opacity:0;transform:translateY(-100%)}
 .ann a{color:var(--green);text-decoration:none;margin-left:.5em}
 .ann a:hover{text-decoration:underline}
-@media (max-width:640px){.ann{font-size:11px}}
+.short{display:none}
+@media (max-width:640px){.ann{font-size:11.5px}.full{display:none}.short{display:inline}}
 </style>
 <script>
 const msgs=[...document.querySelectorAll('.ann-msg')];let i=0;
