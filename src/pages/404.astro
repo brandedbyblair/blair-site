@@ -4,35 +4,27 @@ const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
 ---
 <Base title="page not found | Branded by Blair" description="this page left the group chat.">
   <section class="nf">
-    <div class="wrap nf-in">
-      <div class="nf-pic">
-        <img src={`${IMG}/blair-home-03.webp`} alt="illustration of Hannah looking confused" width="460" height="575" />
-        <span class="nf-q" aria-hidden="true">??</span>
-      </div>
-      <div class="nf-txt">
-        <span class="nf-code">error 404</span>
-        <h1>this page left the <span class="pop">group chat.</span></h1>
-        <p>the link might be old, or it moved somewhere cuter. let's get you back to the good stuff.</p>
-        <div class="nf-btns">
-          <a href="/" class="btn btn-pink">take me home</a>
-          <a href="/services" class="btn btn-cyan">see services</a>
-          <a href="/book-a-call" class="btn btn-green">book a call</a>
-        </div>
+    <div class="wrap">
+      <span class="nf-code">404 page</span>
+      <h1>this page left the group chat.</h1>
+      <img src={`${IMG}/blair-home-03.webp`} alt="illustration of Hannah looking confused" width="240" height="300" />
+      <p>maybe the link is old, maybe it moved.</p>
+      <div class="nf-links">
+        <a href="/" class="btn btn-pink">take me home</a>
+        <a href="/services" class="txt">services →</a>
+        <a href="/contact" class="txt">contact →</a>
       </div>
     </div>
   </section>
 </Base>
 <style>
-.nf{padding:70px 0 120px;background:radial-gradient(circle,rgba(0,0,0,.08) 2px,transparent 2.5px) 0 0/26px 26px}
-.nf-in{display:grid;grid-template-columns:.8fr 1fr;gap:70px;align-items:center}
-.nf-pic{position:relative;justify-self:center}
-.nf-pic img{width:100%;max-width:420px;border:3px solid var(--ink);border-radius:28px;box-shadow:12px 12px 0 var(--pink);transform:rotate(-3deg);display:block}
-.nf-q{position:absolute;top:-30px;right:-24px;font:700 110px/1 var(--f-head);color:var(--yellow);-webkit-text-stroke:3px var(--ink);transform:rotate(12deg);animation:nfq 2.4s ease-in-out infinite}
-@keyframes nfq{50%{transform:rotate(4deg) translateY(-8px)}}
-.nf-code{display:inline-block;font:400 15px var(--f-pixel);background:var(--ink);color:var(--green);padding:8px 14px;border-radius:10px}
-.nf h1{font-size:clamp(48px,6.5vw,96px);letter-spacing:-.055em;line-height:.95;margin:20px 0 18px}
-.nf p{font-size:18px;max-width:440px}
-.nf-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-@media (max-width:900px){.nf{padding:40px 0 80px}.nf-in{grid-template-columns:1fr;gap:44px;text-align:center}.nf-pic img{max-width:260px}.nf-q{font-size:70px;right:-14px}.nf p{font-size:16px;margin:0 auto}.nf-btns{justify-content:center}}
-@media (prefers-reduced-motion:reduce){.nf-q{animation:none}}
+.nf{padding:90px 0 130px;text-align:center}
+.nf-code{font:400 15px var(--f-pixel)}
+.nf h1{font-size:clamp(44px,6vw,88px);letter-spacing:-.055em;line-height:1;margin:16px auto 40px;max-width:900px;text-wrap:balance}
+.nf img{width:220px;height:auto;display:block;margin:0 auto}
+.nf p{font-size:17px;margin:30px 0 26px}
+.nf-links{display:flex;flex-direction:column;align-items:center;gap:14px}
+.nf-links .txt{font:400 15px var(--f-pixel);color:var(--ink);text-decoration:none}
+.nf-links .txt:hover{color:var(--pink-deep)}
+@media (max-width:640px){.nf{padding:60px 0 90px}.nf h1{font-size:44px;margin-bottom:30px}.nf img{width:170px}.nf p{font-size:15px}}
 </style>
