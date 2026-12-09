@@ -196,8 +196,8 @@ const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist 
       <div class="head"><h2>a week in the <span class="hl" style="--hc:var(--mint)">life</span></h2><p>how much time does it take? here's a normal week.</p></div>
       <div class="planner">
         {days.map(([d, h, p, c]) => h
-          ? <div class="day on" style={`--c:${c}`}><span class="dh">{d}</span><div class="dc"><h4>{h}</h4><p>{p}</p></div></div>
-          : <div class="day off"><span class="dh">{d}</span><div class="dc">free ♡</div></div>)}
+          ? <div class="pday on" style={`--c:${c}`}><span class="dh">{d}</span><div class="dc"><h4>{h}</h4><p>{p}</p></div></div>
+          : <div class="pday off"><span class="dh">{d}</span><div class="dc">free ♡</div></div>)}
       </div>
       <p class="foot">all semester long: text + voice access to me in between.</p>
     </div>
