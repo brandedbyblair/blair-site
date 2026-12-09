@@ -1,0 +1,98 @@
+---
+const PDF = '/freebies/launch-ready-checklist.pdf';
+---
+<dialog class="fp" aria-label="free launch ready checklist" data-fp>
+  <button class="fp-x" type="button" aria-label="close" data-fp-close>✕</button>
+  <div class="fp-in">
+    <div class="fp-art" aria-hidden="true">
+      <div class="fp-doc">
+        <small>free guide</small>
+        <b>the launch <em>ready</em> checklist</b>
+        <ul><li>brand basics</li><li>website</li><li>product + content</li><li>pre-launch hype</li><li>launch day + after</li></ul>
+      </div>
+      <span class="fp-stk">free ♡</span>
+    </div>
+    <div class="fp-body" data-fp-body>
+      <h2>launching soon?</h2>
+      <p>get the launch ready checklist free: everything your brand needs before, during and after launch. for brand owners and designers.</p>
+      <form data-signup data-list="Y7Nzey" data-source="freebie popup: launch ready checklist" data-done="you're in the group chat ♡">
+        <input type="text" name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
+        <input type="email" name="email" placeholder="your email" required autocomplete="email" aria-label="email" />
+        <button class="btn btn-pink" type="submit">send me the checklist</button>
+        <p class="kl-msg" aria-live="polite"></p>
+      </form>
+      <small class="fp-fine">you'll also join the group chat for studio updates. unsubscribe anytime.</small>
+    </div>
+    <div class="fp-body fp-done" data-fp-done hidden>
+      <h2>it's yours!</h2>
+      <p>download your checklist below, and welcome to the group chat.</p>
+      <a class="btn btn-pink" href={PDF} download>download the checklist ↓</a>
+    </div>
+  </div>
+</dialog>
+<style>
+.fp{border:0;padding:0;background:transparent;max-width:780px;width:calc(100% - 28px);max-height:calc(100dvh - 28px);overflow:visible}
+.fp::backdrop{background:rgba(17,17,17,.55);backdrop-filter:blur(4px)}
+.fp[open]{animation:fpin .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fpin{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.fp-x{position:absolute;top:-14px;right:-8px;z-index:5;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:var(--ink);color:#fff;font-size:18px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--pink);transition:transform .25s}
+.fp-x:hover{transform:rotate(90deg)}
+.fp-in{display:grid;grid-template-columns:1fr 1.15fr;background:#fff;border:2.5px solid var(--ink);border-radius:30px;box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.fp-art{position:relative;background-color:var(--pink-soft);background-image:radial-gradient(#fff 22%,transparent 23%),radial-gradient(#fff 22%,transparent 23%);background-size:36px 36px;background-position:0 0,18px 18px;border-right:2.5px solid var(--ink);display:grid;place-items:center;padding:34px 26px}
+.fp-doc{background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:20px;transform:rotate(-4deg);width:100%;max-width:230px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.fp-in:hover .fp-doc{transform:rotate(-1deg) translateY(-4px)}
+.fp-doc small{font:400 10px var(--f-pixel)}
+.fp-doc b{display:block;font:700 28px/.92 var(--f-head);letter-spacing:-.05em;margin:8px 0 12px}
+.fp-doc em{font-style:normal;color:var(--pink)}
+.fp-doc ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.fp-doc li{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600}
+.fp-doc li::before{content:"";width:13px;height:13px;border:2px solid var(--ink);border-radius:4px;flex-shrink:0}
+.fp-doc li:nth-child(-n+2)::before{background:var(--green)}
+.fp-stk{position:absolute;top:18px;left:18px;font:400 22px var(--f-hand);background:var(--yellow);border:2.5px solid var(--ink);border-radius:14px;padding:4px 12px;transform:rotate(-8deg)}
+.fp-body{padding:38px 34px 30px;display:flex;flex-direction:column;justify-content:center}
+.fp-body h2{font-size:clamp(36px,4.4vw,52px);letter-spacing:-.05em}
+.fp-body p{font-size:16px;margin:12px 0 18px}
+.fp-body form{display:grid;gap:10px}
+.fp-body input{font:16px var(--f-body);padding:13px 18px;border:2.5px solid var(--ink);border-radius:999px;min-width:0}
+.fp-body .btn{justify-content:center}
+.fp-body .kl-msg{font-size:13px;margin:0;color:var(--pink-deep)}
+.fp-fine{font-size:12px;margin-top:10px;opacity:.75}
+.fp-done{align-items:flex-start}
+.fp-body[hidden]{display:none}
+@media (max-width:700px){
+  .fp-in{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--ink)}
+  .fp-art{border-right:0;border-bottom:2.5px solid var(--ink);padding:22px 20px 26px}
+  .fp-doc{max-width:200px;padding:14px}
+  .fp-doc b{font-size:22px}
+  .fp-doc ul{display:none}
+  .fp-stk{font-size:18px}
+  .fp-body{padding:22px 20px 22px}
+  .fp-body h2{font-size:34px}
+  .fp-body p{font-size:14.5px;margin:8px 0 14px}
+}
+</style>
+<script>
+  import { initSignups } from '../lib/signup.js';
+  const KEY = 'bbb-freebie-snooze', DAY = 864e5;
+  const d = document.querySelector('[data-fp]');
+  const get = () => { try { return +localStorage.getItem(KEY) || 0; } catch { return 0; } };
+  const snooze = (days) => { try { localStorage.setItem(KEY, String(Date.now() + days * DAY)); } catch {} };
+  if (d && typeof d.showModal === 'function') {
+    initSignups(d);
+    let shown = false;
+    const open = () => { if (shown || get() > Date.now() || document.querySelector('dialog[open]')) return; shown = true; d.showModal(); };
+    d.addEventListener('close', () => { if (get() < Date.now()) snooze(7); });
+    d.querySelector('[data-fp-close]').addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('signup:done', () => {
+      snooze(180);
+      d.querySelector('[data-fp-body]').hidden = true;
+      d.querySelector('[data-fp-done]').hidden = false;
+    });
+    if (get() <= Date.now()) {
+      const t = setTimeout(open, 15000);
+      const onScroll = () => { if (scrollY > (document.body.scrollHeight - innerHeight) * .5) { clearTimeout(t); removeEventListener('scroll', onScroll); open(); } };
+      addEventListener('scroll', onScroll, { passive: true });
+    }
+  }
+</script>
