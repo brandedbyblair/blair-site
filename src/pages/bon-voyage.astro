@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase();
+---
+<Base title="bon voyage | Branded by Blair" description="your girls' trip application is in.">
+  <section class="bv">
+    <div class="wrap">
+      <div class="bv-head">
+        <span class="bv-plane" aria-hidden="true">✈</span>
+        <h1>bon <span class="pop">voyage!</span></h1>
+        <p>your girls' trip application is in. i read every single one, so give me a few business days and i'll be in your inbox.</p>
+      </div>
+
+      <div class="pass" role="img" aria-label="boarding pass: passenger your brand, status in review, next stop your inbox">
+        <div class="pass-main">
+          <div class="pass-top"><b>the girls' trip</b><span class="px">boarding pass</span></div>
+          <div class="route"><div><small>from</small><strong>where you are</strong></div><span aria-hidden="true">- - ✈ - -</span><div><small>to</small><strong>where you're going</strong></div></div>
+          <div class="pass-row">
+            <div><small>passenger</small><b>your brand</b></div>
+            <div><small>status</small><b class="st">in review</b></div>
+            <div><small>next stop</small><b>your inbox</b></div>
+          </div>
+        </div>
+        <div class="pass-stub">
+          <small>seat</small><b>1A</b><small>class</small><b>first</b>
+          <div class="bars" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <h2 class="bv-h2">while you wait</h2>
+      <div class="bv-cards">
+        <a href="/portfolio" class="bvc" style="--c:var(--pink)"><span>01</span><b>browse the vibs</b><p>see what full brand transformations look like.</p></a>
+        <a href="https://instagram.com/brandedbyblair" target="_blank" rel="noopener" class="bvc" style="--c:var(--cyan)"><span>02</span><b>follow along</b><p>behind the scenes lives on instagram.</p></a>
+        <div class="bvc gc" style="--c:var(--green)"><span>03</span><b>join the group chat</b><p>first dibs, freebies and studio news.</p>
+          <form data-signup data-list="Y7Nzey" data-source="bon-voyage" data-done="you're in, check your inbox ♡">
+            <input type="email" name="email" placeholder="your email" required aria-label="email" /><button class="btn btn-ink" type="submit">i'm in</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+.bv{padding:60px 0 120px;background:linear-gradient(180deg,var(--pink-soft),#fff 60%)}
+.bv-head{text-align:center;max-width:620px;margin:0 auto}
+.bv-plane{display:inline-block;font-size:44px;animation:fly 3s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(10px,-8px) rotate(-6deg)}}
+.bv h1{font-size:clamp(64px,9vw,130px);letter-spacing:-.06em;line-height:.9;margin:6px 0 16px}
+.bv-head p{font-size:18px}
+.pass{display:grid;grid-template-columns:1fr 200px;max-width:860px;margin:54px auto 0;filter:drop-shadow(10px 10px 0 var(--ink));transform:rotate(-1deg)}
+.pass-main,.pass-stub{background:#fff;border:3px solid var(--ink)}
+.pass-main{border-radius:28px 0 0 28px;padding:30px 34px;border-right:3px dashed var(--ink)}
+.pass-stub{border-left:0;border-radius:0 28px 28px 0;background:var(--pink);padding:26px;display:flex;flex-direction:column;gap:4px}
+.pass small{font:400 12px var(--f-pixel);opacity:.7;display:block}
+.pass-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid var(--ink);padding-bottom:14px}
+.pass-top b{font:700 26px var(--f-head);letter-spacing:-.03em}
+.route{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0}
+.route strong{font:700 clamp(22px,2.6vw,34px)/1 var(--f-head);letter-spacing:-.04em}
+.route>span{font-weight:700;white-space:nowrap;color:var(--pink-deep)}
+.route div:last-child{text-align:right}
+.pass-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:var(--mint);border:2.5px solid var(--ink);border-radius:16px;padding:14px 18px}
+.pass-row b{font-size:18px}
+.st{background:var(--yellow);padding:0 6px;border-radius:6px}
+.pass-stub b{font:700 30px var(--f-head);margin-bottom:8px}
+.bars{margin-top:auto;height:54px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px);border-radius:4px}
+.bv-h2{text-align:center;font-size:clamp(36px,4vw,54px);letter-spacing:-.045em;margin:90px 0 30px}
+.bv-cards{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:20px}
+.bvc{border:2.5px solid var(--ink);border-radius:24px;padding:26px;background:var(--c);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+a.bvc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:6px 8px 0 var(--ink)}
+.bvc span{font:400 14px var(--f-pixel)}
+.bvc b{font:700 26px var(--f-head);letter-spacing:-.03em}
+.gc form{display:flex;gap:8px;margin-top:8px}
+.gc input{flex:1;min-width:0;font:15px var(--f-body);padding:12px 16px;border:2.5px solid var(--ink);border-radius:999px}
+@media (max-width:900px){
+  .bv{padding:40px 0 80px}.bv h1{font-size:68px}.bv-head p{font-size:16px}
+  .pass{grid-template-columns:1fr;transform:none;filter:drop-shadow(6px 6px 0 var(--ink))}
+  .pass-main{border-radius:24px 24px 0 0;border-right:3px solid var(--ink);border-bottom:3px dashed var(--ink);padding:22px}
+  .pass-stub{border:3px solid var(--ink);border-top:0;border-radius:0 0 24px 24px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+  .pass-stub b{font-size:22px;margin:0 12px 0 0}.bars{width:100%;height:36px}
+  .route{flex-direction:column;align-items:flex-start;gap:8px}.route>span{transform:rotate(90deg);margin:10px 0 10px 10px}.route div:last-child{text-align:left}
+  .pass-row{grid-template-columns:1fr;gap:10px}
+  .bv-h2{margin:60px 0 22px}.bv-cards{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.bv-plane{animation:none}}
+</style>
+<script>
+  import { initSignups } from '../lib/signup.js';
+  initSignups();
+</script>

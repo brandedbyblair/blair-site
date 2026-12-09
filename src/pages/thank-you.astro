@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="thank you | Branded by Blair" description="your order is in.">
+  <section class="ty">
+    <div class="wrap">
+      <div class="ty-card">
+        <img class="ty-girl" src="/brand/character-1.svg" alt="" />
+        <span class="ty-stamp" aria-hidden="true">paid ♡</span>
+        <h1>you're <span class="pop">official.</span></h1>
+        <p class="ty-lead">thank you for trusting me with your brand. your receipt is on its way to your inbox.</p>
+        <ol class="ty-steps">
+          <li style="--c:var(--pink)"><b>booked a service?</b><span>look out for my welcome email with your contract, intake form and client portal link within 1 to 2 business days.</span></li>
+          <li style="--c:var(--cyan)"><b>grabbed a digital good?</b><span>your download link is in your order confirmation email. check promotions or spam if it's hiding.</span></li>
+          <li style="--c:var(--green)"><b>booked a call?</b><span>pick your time with the scheduling link in your email and come with questions.</span></li>
+        </ol>
+        <div class="ty-btns">
+          <a href="https://brandedbyblair.hbportal.co/app/login" class="btn btn-ink">client portal</a>
+          <a href="/" class="btn btn-pink">back home</a>
+        </div>
+        <p class="ty-small">something look off? email <a href="mailto:info@brandedbyblair.com">info@brandedbyblair.com</a> and i'll fix it.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+.ty{padding:80px 0 120px;background:radial-gradient(circle,rgba(255,72,186,.2) 2px,transparent 2.5px) 0 0/26px 26px}
+.ty-card{position:relative;max-width:720px;margin:0 auto;background:#fff;border:3px solid var(--ink);border-radius:32px;box-shadow:12px 12px 0 var(--ink);padding:60px 50px 44px;text-align:center}
+.ty-girl{position:absolute;top:-70px;left:50%;width:130px;height:130px;object-fit:contain;transform:translateX(-50%);background:var(--pink-soft);border:3px solid var(--ink);border-radius:50%;padding:12px 10px 0}
+.ty-stamp{position:absolute;top:30px;right:30px;font:400 15px var(--f-pixel);color:var(--pink-deep);border:3px solid var(--pink-deep);border-radius:12px;padding:8px 12px;transform:rotate(14deg);animation:stamp .6s .3s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes stamp{from{opacity:0;transform:rotate(14deg) scale(2.4)}}
+.ty h1{font-size:clamp(54px,7vw,96px);letter-spacing:-.06em;margin-top:30px}
+.ty-lead{font-size:18px;max-width:480px;margin:12px auto 34px}
+.ty-steps{list-style:none;padding:0;display:grid;gap:12px;text-align:left}
+.ty-steps li{display:grid;gap:4px;border:2.5px solid var(--ink);border-left:14px solid var(--c);border-radius:18px;padding:16px 20px}
+.ty-steps b{font-size:17px}
+.ty-steps span{font-size:15px}
+.ty-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:32px 0 18px}
+.ty-small{font-size:14px}
+@media (max-width:640px){.ty{padding:90px 0 80px}.ty-card{padding:54px 20px 30px;box-shadow:6px 6px 0 var(--ink)}.ty-girl{width:110px;height:110px;top:-58px}.ty-stamp{top:14px;right:12px;font-size:12px}.ty h1{font-size:54px}.ty-lead{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.ty-stamp{animation:none}}
+</style>
