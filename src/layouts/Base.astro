@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FreebiePopup from '../components/FreebiePopup.astro';
 import QuizPopup from '../components/QuizPopup.astro';
+import CartDrawer from '../components/CartDrawer.astro';
 const QUIZ_PAGES = ['/services', '/packages', '/websites', '/logo-design', '/branding'];
 const NO_FREEBIE = ['/bff-quiz', '/thank-you', '/bon-voyage', '/waitlist', '/404'];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -28,6 +29,7 @@ const { title = 'Branded by Blair | creative studio for beauty brands', descript
   <Header />
   <main><slot /></main>
   <Footer />
+  <CartDrawer />
   {showFreebie && <FreebiePopup />}
   {showQuiz && <QuizPopup />}
   <script>

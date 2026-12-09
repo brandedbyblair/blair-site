@@ -13,20 +13,26 @@ const cat = categories[s.cat];
 const c = cat?.color || 'var(--mint)';
 const back = cat ? { href: cat.path, label: cat.title } : { href: '/services', label: 'all services' };
 const related = services.filter((x) => x.cat === s.cat && x.slug !== s.slug).slice(0, 3);
-const stickers = { packages: '/brand/smiley.svg', websites: '/brand/keys.svg', 'logo-design': '/brand/submark.svg', branding: '/brand/allergic.svg', calls: '/brand/smiley.svg' };
 const isPkg = s.cat === 'packages';
+const showQty = !s.digital && s.cat !== 'calls';
+const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book now';
 ---
 <Base title={`${s.name} | Branded by Blair`} description={s.blurb}>
   <section class="pp" style={`--c:${c}`}>
     <div class="wrap">
       <a href={back.href} class="crumb">← {back.label}</a>
       <div class="pp-in">
-        <div class="pp-media">
-          <div class="pp-frame">{cover(s.slug) && <img src={cover(s.slug, 900)} alt={`${s.name} cover`} width="900" height="1125" />}</div>
+        <div class="pp-media" data-gal>
+          <div class="pp-frame">
+            <img data-main src={cover(s.slug, 1000) || ''} alt={`${s.name}`} width="1000" height="1250" />
+            <button class="gal-arr prev" type="button" aria-label="previous image" data-prev hidden>‹</button>
+            <button class="gal-arr next" type="button" aria-label="next image" data-next hidden>›</button>
+            <span class="gal-n" data-n hidden></span>
+          </div>
+          <div class="thumbs" data-thumbs></div>
         </div>
 
         <div class="pp-copy">
-          {s.tag && <span class="tagline">{s.tag}</span>}
           <h1>{s.name}</h1>
           <div class="pp-price"><span class="amt" data-amt>{money(s.from)}</span></div>
           <p class="pp-blurb">{s.blurb}</p>
@@ -35,33 +41,36 @@ const isPkg = s.cat === 'packages';
             <p class="opt-load">loading options…</p>
           </form>
 
-          <div class="buy-row">
-            <button class="btn btn-pink" data-buy disabled>{s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book now'} <span aria-hidden="true">→</span></button>
-            {s.digital ? <a href="mailto:info@brandedbyblair.com" class="btn btn-cyan">questions? email me</a> : <a href="/product-page/discovery-call" class="btn btn-cyan">questions? book a call</a>}
+          <div class="buy">
+            {showQty && <div class="qbox"><span>qty</span><div class="qty2"><button type="button" data-qm aria-label="less">−</button><input data-qn type="number" min="1" max="20" value="1" aria-label="quantity" /><button type="button" data-qp aria-label="more">+</button></div></div>}
+            <div class="buy-row">
+              <button class="btn btn-ink add" data-add disabled>add to cart</button>
+              <button class="btn btn-pink" data-buy disabled>{buyLabel} <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="added" data-added hidden>added to your cart ♡ <button type="button" data-cart-open>view cart</button></p>
+            <p class="buy-err" data-err>that didn't go through. try again, or email info@brandedbyblair.com and i'll send you a link.</p>
           </div>
-          <p class="buy-err" data-err>checkout didn't open. try again, or email info@brandedbyblair.com and i'll send you a link.</p>
           {s.digital
             ? <p class="pay-note">{s.from === 0 ? 'free download, no card needed.' : 'secure checkout.'} your files are sent to the email you use at checkout.</p>
-            : <p class="pay-note">pay in full at checkout, or <b>split it with klarna or afterpay</b>. {s.cat !== 'calls' && 'your intake form comes right after you book.'}</p>}
-          {s.delivery && <div class="chipline"><span>{s.delivery}</span></div>}
-          {s.turnaround && (
+            : <p class="pay-note">pay in full or split it with klarna or afterpay. {s.cat !== 'calls' && 'your intake form comes right after you book.'} questions? <a href={s.digital ? 'mailto:info@brandedbyblair.com' : '/product-page/discovery-call'}>{s.digital ? 'email me' : 'book a call'}</a></p>}
+          {(s.delivery || s.turnaround) && (
             <div class="chipline">
-              <span>turnaround: {s.turnaround}</span>
-              {s.cat !== 'calls' && s.cat !== 'websites' && !isPkg && <span>rush available</span>}
-              {s.cat !== 'calls' && <span>design only</span>}
+              {s.delivery && <span>{s.delivery}</span>}
+              {s.turnaround && <span>turnaround: {s.turnaround}</span>}
+              {s.turnaround && s.cat !== 'calls' && s.cat !== 'websites' && !isPkg && <span>rush available</span>}
             </div>
           )}
 
-          <div class="pp-lists">
-            {s.lists.map(([h, items], i) => (
-              <div class:list={['plist', { wide: i === 0 && items.length > 6 }]}>
+          <div class="pp-details">
+            {s.lists.map(([h, items]) => (
+              <div class="pd">
                 <h2>{h}</h2>
                 <ul>{items.map((t) => <li>{t}</li>)}</ul>
               </div>
             ))}
+            {s.note && <p class="pd-note">{s.note}</p>}
+            {s.upsell && <p class="pd-note">need a website too, or want your launch handled start to finish? <a href="/the-girls-trip">apply for the girls' trip →</a></p>}
           </div>
-          {s.note && <p class="pp-note">{s.note}</p>}
-          {s.upsell && <p class="pp-note" style="background:var(--mint)">ready to go all the way? need a website too, or want your launch handled start to finish? <a href="/the-girls-trip"><b>apply for the girls' trip →</b></a></p>}
         </div>
       </div>
     </div>
@@ -78,64 +87,106 @@ const isPkg = s.cat === 'packages';
 
   <div class="mbar" data-mbar style={`--c:${c}`}>
     <span class="amt" data-amt>{money(s.from)}</span>
-    <button class="btn btn-pink" data-buy disabled>{s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book now'}</button>
+    <button class="btn btn-ink" data-add disabled>add to cart</button>
   </div>
 </Base>
 
 <script>
-  import { getProduct, buyNow, money, hydratePrices } from '../../lib/wix.js';
+  import { getProduct, buyNow, addToCart, money, hydratePrices } from '../../lib/wix.js';
   hydratePrices(document.querySelector('.related') || undefined);
 
   const form = document.querySelector('[data-opts]');
   const amts = document.querySelectorAll('[data-amt]');
   const buys = document.querySelectorAll('[data-buy]');
+  const adds = document.querySelectorAll('[data-add]');
   const err = document.querySelector('[data-err]');
+  const added = document.querySelector('[data-added]');
+  const qn = document.querySelector('[data-qn]');
   let product;
 
+  // ---- gallery ----
+  const gal = document.querySelector('[data-gal]');
+  const main = gal.querySelector('[data-main]'), thumbs = gal.querySelector('[data-thumbs]');
+  const nEl = gal.querySelector('[data-n]'), prev = gal.querySelector('[data-prev]'), next = gal.querySelector('[data-next]');
+  const size = (u, w) => { if (!u.includes('static.wixstatic.com/media/')) return u; const base = u.split('/v1/')[0]; return `${base}/v1/fill/w_${w},h_${Math.round(w * 1.25)},al_c,q_85/${base.split('/').pop()}`; };
+  let imgs = [], cur = 0;
+  const show = (i) => {
+    if (!imgs.length) return;
+    cur = (i + imgs.length) % imgs.length;
+    main.src = size(imgs[cur].url, 1000);
+    nEl.textContent = `${cur + 1} / ${imgs.length}`;
+    thumbs.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur));
+    thumbs.children[cur]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  };
+  const setImages = (list) => {
+    if (!list.length) return;
+    imgs = list;
+    if (imgs.length > 1) {
+      thumbs.innerHTML = imgs.map((m, k) => `<button type="button" aria-label="image ${k + 1}"><img src="${size(m.url, 160)}" alt="" loading="lazy"></button>`).join('');
+      thumbs.querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => show(k)));
+      [prev, next, nEl].forEach((el) => (el.hidden = false));
+    }
+    show(0);
+  };
+  prev.addEventListener('click', () => show(cur - 1));
+  next.addEventListener('click', () => show(cur + 1));
+  let sx = null;
+  main.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
+  main.addEventListener('touchend', (e) => { if (sx == null || imgs.length < 2) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+
+  // ---- options ----
   const pretty = (t) => t.replace(/\?$/, '').toLowerCase();
   const selected = () => Object.fromEntries([...form.querySelectorAll('input:checked')].map((i) => [i.name, i.value]));
   const match = () => {
-    if (!product.variants.length || !product.options.length) return null;
+    if (!product?.variants.length || !product.options.length) return null;
     const sel = selected();
     return product.variants.find((v) => product.options.every((o) => v.choices[o.name] === sel[o.name])) || null;
   };
-  const update = () => {
-    const v = match();
-    const price = v ? v.price : product.price;
-    amts.forEach((a) => (a.textContent = money(price)));
-  };
+  const qty = () => Math.max(1, Math.min(20, parseInt(qn?.value, 10) || 1));
+  const update = () => { const v = match(); const price = v ? v.price : product.price; amts.forEach((a) => (a.textContent = money(price * qty()))); };
+  document.querySelector('[data-qm]')?.addEventListener('click', () => { qn.value = Math.max(1, qty() - 1); product && update(); });
+  document.querySelector('[data-qp]')?.addEventListener('click', () => { qn.value = Math.min(20, qty() + 1); product && update(); });
+  qn?.addEventListener('change', () => { qn.value = qty(); product && update(); });
 
+  const ready = () => [...buys, ...adds].forEach((b) => (b.disabled = false));
   getProduct(form.dataset.slug).then((p) => {
     if (!p) throw new Error('missing');
     product = p;
-    form.innerHTML = p.options.map((o, oi) => `
+    setImages(p.images || []);
+    form.innerHTML = p.options.map((o) => `
       <fieldset class="opt"><legend>${pretty(o.name)}</legend><div class="chips">
         ${o.choices.map((c, ci) => `<label class="chip"><input type="radio" name="${o.name.replace(/"/g, '&quot;')}" value="${c.replace(/"/g, '&quot;')}" ${ci === 0 ? 'checked' : ''}><span>${c.toLowerCase()}</span></label>`).join('')}
       </div></fieldset>`).join('');
     form.addEventListener('change', update);
-    update();
-    buys.forEach((b) => (b.disabled = false));
-  }).catch(() => {
-    form.innerHTML = '';
-    buys.forEach((b) => (b.disabled = false));
-  });
+    update(); ready();
+  }).catch(() => { form.innerHTML = ''; ready(); });
+
+  const busy = (els, label) => els.forEach((x) => { x.disabled = true; x.dataset.label = x.innerHTML; x.textContent = label; });
+  const unbusy = (els) => els.forEach((x) => { x.disabled = false; x.innerHTML = x.dataset.label; });
+
+  adds.forEach((b) => b.addEventListener('click', async () => {
+    err.style.display = 'none'; added.hidden = true;
+    busy([...adds], 'adding…');
+    try {
+      await addToCart(product?.id || form.dataset.id, match()?.id, qty());
+      added.hidden = false;
+      document.querySelectorAll('.cartbtn').forEach((c) => { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); });
+      window.dispatchEvent(new Event('cart:open'));
+    } catch (e) { err.style.display = 'block'; }
+    unbusy([...adds]);
+  }));
 
   buys.forEach((b) => b.addEventListener('click', async () => {
     err.style.display = 'none';
-    buys.forEach((x) => { x.disabled = true; x.dataset.label = x.innerHTML; x.textContent = 'opening checkout…'; });
-    try {
-      const v = product ? match() : null;
-      await buyNow(product?.id || form.dataset.id, v?.id);
-    } catch (e) {
-      err.style.display = 'block';
-      buys.forEach((x) => { x.disabled = false; x.innerHTML = x.dataset.label; });
-    }
+    busy([...buys], 'opening checkout…');
+    try { await buyNow(product?.id || form.dataset.id, match()?.id, qty()); }
+    catch (e) { err.style.display = 'block'; unbusy([...buys]); }
   }));
 
-  // mobile buy bar shows once the main button scrolls away
+  // mobile bar shows once the main buttons scroll away
   const bar = document.querySelector('[data-mbar]');
-  const main = document.querySelector('.buy-row');
-  if (bar && main && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(main);
+  const row = document.querySelector('.buy-row');
+  if (bar && row && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(row);
   }
 </script>

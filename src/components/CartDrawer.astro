@@ -1,0 +1,93 @@
+<dialog class="cd" aria-label="your cart" data-cart>
+  <div class="cd-in">
+    <div class="cd-head"><h2>your cart</h2><button class="cd-x" type="button" aria-label="close cart" data-cart-close>✕</button></div>
+    <div class="cd-list" data-cart-list><p class="cd-msg">loading…</p></div>
+    <div class="cd-foot" data-cart-foot hidden>
+      <div class="cd-sub"><span>subtotal</span><b data-cart-sub>$0</b></div>
+      <p class="cd-note">pay in full or split it with klarna or afterpay at checkout.</p>
+      <button class="btn btn-pink cd-go" type="button" data-cart-checkout>checkout →</button>
+      <button class="cd-keep" type="button" data-cart-close>keep shopping</button>
+      <p class="cd-err" data-cart-err hidden>checkout didn't open. try again, or email info@brandedbyblair.com.</p>
+    </div>
+  </div>
+</dialog>
+<style is:global>
+.cd{margin:0 0 0 auto;padding:0;border:0;height:100dvh;max-height:100dvh;width:min(440px,100vw);max-width:100vw;background:transparent}
+.cd::backdrop{background:rgba(17,17,17,.45);backdrop-filter:blur(3px)}
+.cd[open]{animation:cdin .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes cdin{from{transform:translateX(100%)}}
+.cd-in{height:100%;background:#fff;border-left:2.5px solid var(--ink);display:flex;flex-direction:column}
+.cd-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:2px solid var(--ink)}
+.cd-head h2{font-size:34px;letter-spacing:-.045em}
+.cd-x{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:16px;font-weight:800;cursor:pointer;color:var(--ink);transition:transform .25s}
+.cd-x:hover{transform:rotate(90deg)}
+.cd-list{flex:1;overflow-y:auto;padding:8px 24px}
+.cd .cd-msg{font-size:16px;padding:30px 0;text-align:center}
+.cd .cd-msg a{font-weight:700;color:var(--pink-deep)}
+.cd .ci{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1.5px dashed #ccc;align-items:start}
+.cd .ci img,.ci .ph{width:72px;height:90px;object-fit:cover;border:2px solid var(--ink);border-radius:12px;background:var(--pink-soft);display:block}
+.cd .ci b{display:block;font-size:16px;line-height:1.2}
+.cd .ci small{display:block;font-size:13px;opacity:.75;margin-top:3px}
+.cd .ci .pr{font:400 15px var(--f-pixel);white-space:nowrap}
+.cd .qty{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;margin-top:10px;overflow:hidden}
+.cd .qty button{width:30px;height:28px;border:0;background:#fff;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.cd .qty button:hover{background:var(--pink-soft)}
+.cd .qty span{min-width:24px;text-align:center;font-weight:600;font-size:14px}
+.cd .ci .rm{background:none;border:0;font-size:13px;text-decoration:underline;cursor:pointer;margin-left:12px;color:var(--ink);padding:0}
+.cd .ci.busy{opacity:.5;pointer-events:none}
+.cd-foot{padding:20px 24px calc(20px + env(safe-area-inset-bottom));border-top:2px solid var(--ink);display:grid;gap:10px}
+.cd-foot[hidden]{display:none}
+.cd-sub{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.cd-sub b{font:400 24px var(--f-pixel)}
+.cd-note{font-size:13px;margin:0}
+.cd-go{justify-content:center;width:100%}
+.cd-go[disabled]{opacity:.6;pointer-events:none}
+.cd-keep{background:none;border:0;font:600 15px var(--f-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--ink);padding:6px}
+.cd-err{color:var(--pink-deep);font-size:14px;font-weight:600;margin:0}
+.cd-err[hidden]{display:none}
+</style>
+<script>
+  import { getCart, setQty, removeItem, checkoutCart, money } from '../lib/wix.js';
+  const d = document.querySelector('[data-cart]');
+  const list = d.querySelector('[data-cart-list]'), foot = d.querySelector('[data-cart-foot]');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let cart = { items: [], subtotal: 0, count: 0 };
+
+  const render = () => {
+    document.querySelectorAll('[data-cart-count]').forEach((n) => { n.textContent = cart.count; n.hidden = !cart.count; });
+    if (!cart.items.length) { list.innerHTML = '<p class="cd-msg">your cart is empty. <a href="/services">shop the menu →</a></p>'; foot.hidden = true; return; }
+    list.innerHTML = cart.items.map((i) => `<div class="ci" data-id="${i.id}">
+      ${i.image ? `<img src="${esc(i.image)}" alt="" loading="lazy">` : '<span class="ph"></span>'}
+      <div><b>${esc(i.name.toLowerCase())}</b>${i.options.map((o) => `<small>${esc(o)}</small>`).join('')}
+        <div><span class="qty"><button type="button" data-q="-1" aria-label="less">−</button><span>${i.qty}</span><button type="button" data-q="1" aria-label="more">+</button></span><button type="button" class="rm" data-rm>remove</button></div></div>
+      <span class="pr">${money(i.price * i.qty)}</span></div>`).join('');
+    d.querySelector('[data-cart-sub]').textContent = money(cart.subtotal);
+    foot.hidden = false;
+  };
+  window.addEventListener('cart:change', (e) => { cart = e.detail; render(); });
+
+  const open = () => { if (!d.open) d.showModal(); getCart().catch(() => {}); };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-cart-open]')) open(); });
+  window.addEventListener('cart:open', open);
+  d.querySelectorAll('[data-cart-close]').forEach((b) => b.addEventListener('click', () => d.close()));
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+
+  list.addEventListener('click', async (e) => {
+    const row = e.target.closest('.ci'); if (!row) return;
+    const item = cart.items.find((i) => i.id === row.dataset.id);
+    const q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
+    if (!q && !rm) return;
+    row.classList.add('busy');
+    try { rm ? await removeItem(item.id) : await setQty(item.id, item.qty + Number(q.dataset.q)); } catch { row.classList.remove('busy'); }
+  });
+
+  const go = d.querySelector('[data-cart-checkout]'), err = d.querySelector('[data-cart-err]');
+  go.addEventListener('click', async () => {
+    err.hidden = true; go.disabled = true; go.textContent = 'opening checkout…';
+    try { await checkoutCart(); } catch { err.hidden = false; go.disabled = false; go.textContent = 'checkout →'; }
+  });
+
+  // show the count on load (only if this browser has a session already), and reopen after "back to cart" from checkout
+  try { if (localStorage.getItem('blair-wix-token')) getCart().catch(() => {}); } catch {}
+  if (new URLSearchParams(location.search).has('cart')) open();
+</script>

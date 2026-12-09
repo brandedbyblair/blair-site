@@ -4,27 +4,30 @@ const STORES_APP_ID = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
 const API = 'https://www.wixapis.com';
 const KEY = 'blair-wix-token';
 
+// one visitor session per browser: the refresh token keeps the same cart across visits
+let tokenPromise;
 async function getToken() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && saved.expires > Date.now() + 60_000) return saved.access;
-  } catch (e) {}
-  const res = await fetch(`${API}/oauth2/token`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ clientId: CLIENT_ID, grantType: 'anonymous' }),
-  });
-  const t = await res.json();
-  const token = { access: t.access_token, expires: Date.now() + (t.expires_in || 3600) * 1000 };
-  try { localStorage.setItem(KEY, JSON.stringify(token)); } catch (e) {}
-  return token.access;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (saved?.access && saved.expires > Date.now() + 60_000) return saved.access;
+  tokenPromise ||= (async () => {
+    const ask = (body) => fetch(`${API}/oauth2/token`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clientId: CLIENT_ID, ...body }) }).then((r) => (r.ok ? r.json() : Promise.reject(r)));
+    let t;
+    if (saved?.refresh) { try { t = await ask({ grantType: 'refresh_token', refresh_token: saved.refresh }); } catch (e) {} }
+    if (!t) t = await ask({ grantType: 'anonymous' });
+    const token = { access: t.access_token, refresh: t.refresh_token || saved?.refresh, expires: Date.now() + (t.expires_in || 3600) * 1000 };
+    try { localStorage.setItem(KEY, JSON.stringify(token)); } catch (e) {}
+    tokenPromise = null;
+    return token.access;
+  })();
+  return tokenPromise;
 }
 
-async function wix(path, body) {
+async function wix(path, body, method = 'POST') {
   const res = await fetch(`${API}${path}`, {
-    method: 'POST',
+    method,
     headers: { Authorization: await getToken(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(body || {}),
+    body: method === 'GET' ? undefined : JSON.stringify(body || {}),
   });
   if (!res.ok) throw new Error(`wix ${path} ${res.status}`);
   return res.json();
@@ -61,6 +64,7 @@ export async function getProduct(slug) {
   return {
     id: p.id,
     price: p.priceData?.discountedPrice ?? p.priceData?.price,
+    images: (p.media?.items || []).filter((m) => m.mediaType !== 'video' && m.image?.url).map((m) => ({ url: m.image.url, alt: m.title || m.image.altText || '' })),
     options: (p.productOptions || []).map((o) => ({ name: o.name, choices: o.choices.filter((c) => c.visible !== false && c.inStock !== false).map((c) => c.description) })),
     variants: (p.variants || []).map((v) => ({ id: v.id, choices: v.choices || {}, price: v.variant?.priceData?.discountedPrice ?? v.variant?.priceData?.price, visible: v.variant?.visible !== false })),
   };
@@ -94,15 +98,65 @@ export async function hydratePrices(root = document) {
 
 // sends the visitor to Wix's secure checkout for one product (variantId when it has options)
 export async function buyNow(productId, variantId, quantity = 1) {
-  const catalogReference = { catalogItemId: productId, appId: STORES_APP_ID };
-  if (variantId) catalogReference.options = { variantId };
   const { checkout } = await wix('/ecom/v1/checkouts', {
-    lineItems: [{ quantity, catalogReference }],
+    lineItems: [{ quantity, catalogReference: { catalogItemId: productId, appId: STORES_APP_ID, ...(variantId ? { options: { variantId } } : {}) } }],
     channelType: 'WEB',
   });
+  await toCheckout(checkout.id);
+}
+
+// ---- cart (wix current cart, tied to this browser's visitor session) ----
+const catRef = (productId, variantId) => {
+  const r = { catalogItemId: productId, appId: STORES_APP_ID };
+  if (variantId) r.options = { variantId };
+  return r;
+};
+const wixImg = (u, w = 160) => {
+  if (!u) return '';
+  const m = String(u).match(/^wix:image:\/\/v1\/([^/#]+)/);
+  const id = m ? m[1] : (String(u).match(/media\/([^/?#]+)/) || [])[1];
+  return id ? `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${Math.round(w * 1.25)},al_c,q_85/${id}` : u;
+};
+const shape = (cart) => {
+  const items = (cart?.lineItems || []).map((li) => ({
+    id: li.id,
+    name: li.productName?.translated || li.productName?.original || 'item',
+    qty: li.quantity,
+    price: Number(li.price?.amount ?? 0),
+    options: (li.descriptionLines || []).map((d) => `${(d.name?.translated || d.name?.original || '').replace(/\?$/, '').toLowerCase()}: ${(d.plainText?.translated || d.plainText?.original || d.colorInfo?.translated || d.colorInfo?.original || '').toLowerCase()}`).filter((t) => !t.endsWith(': ')),
+    image: wixImg(li.image?.url || li.image),
+    slug: li.url?.relativePath?.split('/').pop() || li.productSlug || '',
+  }));
+  const subtotal = cart?.subtotal?.amount != null ? Number(cart.subtotal.amount) : items.reduce((n, i) => n + i.price * i.qty, 0);
+  return { items, subtotal, count: items.reduce((n, i) => n + i.qty, 0) };
+};
+const emit = (c) => { window.dispatchEvent(new CustomEvent('cart:change', { detail: c })); return c; };
+
+export async function getCart() {
+  try { const { cart } = await wix('/ecom/v1/carts/current', null, 'GET'); return emit(shape(cart)); }
+  catch (e) { if (String(e.message).includes(' 404')) return emit(shape(null)); throw e; }
+}
+export async function addToCart(productId, variantId, quantity = 1) {
+  const { cart } = await wix('/ecom/v1/carts/current/add-to-cart', { lineItems: [{ quantity, catalogReference: catRef(productId, variantId) }] });
+  return emit(shape(cart));
+}
+export async function setQty(lineItemId, quantity) {
+  if (quantity < 1) return removeItem(lineItemId);
+  const { cart } = await wix('/ecom/v1/carts/current/update-line-items-quantity', { lineItems: [{ id: lineItemId, quantity }] });
+  return emit(shape(cart));
+}
+export async function removeItem(lineItemId) {
+  const { cart } = await wix('/ecom/v1/carts/current/remove-line-items', { lineItemIds: [lineItemId] });
+  return emit(shape(cart));
+}
+async function toCheckout(checkoutId) {
   const { redirectSession } = await wix('/redirect-session/v1/redirect-session', {
-    ecomCheckout: { checkoutId: checkout.id },
-    callbacks: { postFlowUrl: window.location.origin, thankYouPageUrl: `${window.location.origin}/thank-you` },
+    ecomCheckout: { checkoutId },
+    callbacks: { postFlowUrl: window.location.origin, thankYouPageUrl: `${window.location.origin}/thank-you`, cartPageUrl: window.location.origin + '/?cart=1' },
   });
   window.location.href = redirectSession.fullUrl;
+}
+export async function checkoutCart() {
+  const { checkoutId } = await wix('/ecom/v1/carts/current/create-checkout', { channelType: 'WEB' });
+  await toCheckout(checkoutId);
 }
