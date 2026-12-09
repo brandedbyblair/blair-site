@@ -44,7 +44,7 @@ function match(a) {
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function mountQuiz(el, { onDone } = {}) {
+export function mountQuiz(el, { onDone, skipIntro } = {}) {
   const st = { step: 0, name: '', a: {} };
   const confetti = () => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -58,9 +58,10 @@ export function mountQuiz(el, { onDone } = {}) {
     const s = st.step, nm = esc(st.name.trim() || 'bestie');
     let h = '';
     if (s === 0) {
-      h = `<div class="qz-card qz-in"><span class="qz-tag">how well do we really know each other?</span>
+      h = skipIntro ? `<div class="qz-card qz-in"><h2 class="qz-q">first things first.</h2>` : `<div class="qz-card qz-in"><span class="qz-tag">how well do we really know each other?</span>
         <h2 class="qz-h">the bff test</h2>
-        <p class="qz-sub">6 questions, 1 minute tops, no wrong answers. tell me about your brand and i'll match you with where to start.</p>
+        <p class="qz-sub">6 questions, 1 minute tops, no wrong answers. tell me about your brand and i'll match you with where to start.</p>`;
+      h += `
         <label class="qz-name"><span>what should i call you?</span><input type="text" maxlength="30" placeholder="your first name" value="${esc(st.name)}" autocomplete="given-name" /></label>
         <button class="btn btn-pink qz-go" type="button">let's go →</button></div>`;
     } else if (s <= QS.length) {

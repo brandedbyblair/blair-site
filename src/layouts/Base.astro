@@ -4,9 +4,12 @@ import AnnouncementBar from '../components/AnnouncementBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FreebiePopup from '../components/FreebiePopup.astro';
-const NO_FREEBIE = ['/', '/bff-quiz', '/thank-you', '/bon-voyage', '/waitlist', '/404'];
+import QuizPopup from '../components/QuizPopup.astro';
+const QUIZ_PAGES = ['/services', '/packages', '/websites', '/logo-design', '/branding'];
+const NO_FREEBIE = ['/bff-quiz', '/thank-you', '/bon-voyage', '/waitlist', '/404'];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const showFreebie = !NO_FREEBIE.includes(path) && !path.startsWith('/404');
+const showQuiz = QUIZ_PAGES.includes(path);
+const showFreebie = !showQuiz && !NO_FREEBIE.includes(path) && !path.startsWith('/404');
 const { title = 'Branded by Blair | creative studio for beauty brands', description = 'branding, websites and launch content for lash, hair and beauty brands that refuse to blend in.' } = Astro.props;
 ---
 <!doctype html>
@@ -26,6 +29,7 @@ const { title = 'Branded by Blair | creative studio for beauty brands', descript
   <main><slot /></main>
   <Footer />
   {showFreebie && <FreebiePopup />}
+  {showQuiz && <QuizPopup />}
   <script>
     // sticker trail behind the smiley cursor (desktop only)
     const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
