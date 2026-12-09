@@ -1,32 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
-const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase();
 ---
 <Base title="bon voyage | Branded by Blair" description="your girls' trip application is in.">
-  <section class="bv">
-    <div class="wrap">
-      <div class="bv-head">
-        <span class="bv-plane" aria-hidden="true">✈</span>
-        <h1>bon <span class="pop">voyage!</span></h1>
-        <p>your girls' trip application is in. i read every single one, so give me a few business days and i'll be in your inbox.</p>
+  <section class="bv-hero">
+    <div class="wrap bv-hero-in">
+      <div class="bv-fly" aria-hidden="true">
+        <svg viewBox="0 0 600 170" width="100%">
+          <defs><mask id="bvm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="700" height="260">
+            <path d="M-10,140 C70,140 130,152 200,118 C262,88 292,40 268,24 C244,8 222,52 252,76 C290,106 350,64 410,72 C470,80 520,52 572,40" fill="none" stroke="#fff" stroke-width="10" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">
+              <animate attributeName="stroke-dashoffset" values="1;0;0;0" keyTimes="0;0.72;0.9;1" dur="6s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.86;0.96;1" dur="6s" repeatCount="indefinite"/>
+            </path></mask></defs>
+          <path d="M-10,140 C70,140 130,152 200,118 C262,88 292,40 268,24 C244,8 222,52 252,76 C290,106 350,64 410,72 C470,80 520,52 572,40" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 9" mask="url(#bvm)"/>
+          <g>
+            <path d="M22,0 C22,-4 16,-5 10,-5 L-2,-5 L-12,-22 L-19,-22 L-12,-5 L-22,-5 L-28,-13 L-33,-13 L-30,0 L-33,13 L-28,13 L-22,5 L-12,5 L-19,22 L-12,22 L-2,5 L10,5 C16,5 22,4 22,0 Z" fill="#FF48BA" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="13" cy="0" r="2.2" fill="#111"/>
+            <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1;1" keyTimes="0;0.72;0.9;1" calcMode="linear" path="M-10,140 C70,140 130,152 200,118 C262,88 292,40 268,24 C244,8 222,52 252,76 C290,106 350,64 410,72 C470,80 520,52 572,40"/>
+            <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.86;0.96;1" dur="6s" repeatCount="indefinite"/>
+          </g>
+        </svg>
       </div>
-
-      <div class="pass" role="img" aria-label="boarding pass: passenger your brand, status in review, next stop your inbox">
-        <div class="pass-main">
-          <div class="pass-top"><b>the girls' trip</b><span class="px">boarding pass</span></div>
-          <div class="route"><div><small>from</small><strong>where you are</strong></div><span aria-hidden="true">- - ✈ - -</span><div><small>to</small><strong>where you're going</strong></div></div>
-          <div class="pass-row">
-            <div><small>passenger</small><b>your brand</b></div>
-            <div><small>status</small><b class="st">in review</b></div>
+      <div class="bv-card">
+        <div class="bv-card-top"><img src="/brand/logo-blair.svg" alt="Blair" /><span>application received</span></div>
+        <div class="bv-card-body">
+          <h1>bon voyage!</h1>
+          <p>your application is in, bestie. i'll review everything and follow up with next steps as soon as i can.</p>
+          <div class="bv-row">
+            <div><small>status</small><b>in review</b></div>
             <div><small>next stop</small><b>your inbox</b></div>
+            <div><small>passenger</small><b>your brand</b></div>
           </div>
         </div>
-        <div class="pass-stub">
-          <small>seat</small><b>1A</b><small>class</small><b>first</b>
-          <div class="bars" aria-hidden="true"></div>
-        </div>
       </div>
-
+    </div>
+  </section>
+  <section class="bv">
+    <div class="wrap">
       <h2 class="bv-h2">while you wait</h2>
       <div class="bv-cards">
         <a href="/portfolio" class="bvc" style="--c:var(--pink)"><span>01</span><b>browse the vibs</b><p>see what full brand transformations look like.</p></a>
@@ -41,28 +50,21 @@ const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'num
   </section>
 </Base>
 <style>
-.bv{padding:60px 0 120px;background:linear-gradient(180deg,var(--pink-soft),#fff 60%)}
-.bv-head{text-align:center;max-width:620px;margin:0 auto}
-.bv-plane{display:inline-block;font-size:44px;animation:fly 3s ease-in-out infinite}
-@keyframes fly{50%{transform:translate(10px,-8px) rotate(-6deg)}}
-.bv h1{font-size:clamp(64px,9vw,130px);letter-spacing:-.06em;line-height:.9;margin:6px 0 16px}
-.bv-head p{font-size:18px}
-.pass{display:grid;grid-template-columns:1fr 200px;max-width:860px;margin:54px auto 0;filter:drop-shadow(10px 10px 0 var(--ink));transform:rotate(-1deg)}
-.pass-main,.pass-stub{background:#fff;border:3px solid var(--ink)}
-.pass-main{border-radius:28px 0 0 28px;padding:30px 34px;border-right:3px dashed var(--ink)}
-.pass-stub{border-left:0;border-radius:0 28px 28px 0;background:var(--pink);padding:26px;display:flex;flex-direction:column;gap:4px}
-.pass small{font:400 12px var(--f-pixel);opacity:.7;display:block}
-.pass-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid var(--ink);padding-bottom:14px}
-.pass-top b{font:700 26px var(--f-head);letter-spacing:-.03em}
-.route{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0}
-.route strong{font:700 clamp(22px,2.6vw,34px)/1 var(--f-head);letter-spacing:-.04em}
-.route>span{font-weight:700;white-space:nowrap;color:var(--pink-deep)}
-.route div:last-child{text-align:right}
-.pass-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:var(--mint);border:2.5px solid var(--ink);border-radius:16px;padding:14px 18px}
-.pass-row b{font-size:18px}
-.st{background:var(--yellow);padding:0 6px;border-radius:6px}
-.pass-stub b{font:700 30px var(--f-head);margin-bottom:8px}
-.bars{margin-top:auto;height:54px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px);border-radius:4px}
+.bv-hero{background-color:var(--mint);background-image:radial-gradient(#fff 22%,transparent 23%),radial-gradient(#fff 22%,transparent 23%);background-size:56px 56px;background-position:0 0,28px 28px;border-bottom:2.5px solid var(--ink)}
+.bv-hero-in{padding:30px 0 70px;display:grid;place-items:center;text-align:center}
+.bv-fly{width:640px;max-width:96vw;margin:0 auto -6px}
+.bv-fly svg{display:block;overflow:visible}
+.bv-card{width:560px;max-width:92vw;background:#fff;border:2.5px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 16px 0 -2px var(--ink);rotate:-2deg}
+.bv-card-top{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:var(--pink);border-bottom:3px dashed var(--ink)}
+.bv-card-top img{height:30px;filter:brightness(0) invert(1) drop-shadow(1.5px 1.5px 0 #111)}
+.bv-card-top span{font-weight:800;font-size:15px}
+.bv-card-body{padding:34px 30px 36px}
+.bv-card h1{font-size:clamp(44px,6vw,72px);letter-spacing:-.055em;line-height:.9}
+.bv-card p{font-size:16px;max-width:420px;margin:18px auto 0}
+.bv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;padding-top:20px;border-top:2.5px solid var(--ink);text-align:left}
+.bv-row small{font-size:12px;font-weight:700;display:block}
+.bv-row b{font-size:15px;font-weight:800}
+.bv{padding:10px 0 120px}
 .bv-h2{text-align:center;font-size:clamp(36px,4vw,54px);letter-spacing:-.045em;margin:90px 0 30px}
 .bv-cards{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:20px}
 .bvc{border:2.5px solid var(--ink);border-radius:24px;padding:26px;background:var(--c);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
@@ -72,16 +74,11 @@ a.bvc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:6px 8px 0 var(--
 .gc form{display:flex;gap:8px;margin-top:8px}
 .gc input{flex:1;min-width:0;font:15px var(--f-body);padding:12px 16px;border:2.5px solid var(--ink);border-radius:999px}
 @media (max-width:900px){
-  .bv{padding:40px 0 80px}.bv h1{font-size:68px}.bv-head p{font-size:16px}
-  .pass{grid-template-columns:1fr;transform:none;filter:drop-shadow(6px 6px 0 var(--ink))}
-  .pass-main{border-radius:24px 24px 0 0;border-right:3px solid var(--ink);border-bottom:3px dashed var(--ink);padding:22px}
-  .pass-stub{border:3px solid var(--ink);border-top:0;border-radius:0 0 24px 24px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
-  .pass-stub b{font-size:22px;margin:0 12px 0 0}.bars{width:100%;height:36px}
-  .route{flex-direction:column;align-items:flex-start;gap:8px}.route>span{transform:rotate(90deg);margin:10px 0 10px 10px}.route div:last-child{text-align:left}
-  .pass-row{grid-template-columns:1fr;gap:10px}
+  .bv-hero-in{padding:20px 0 50px}.bv-card{rotate:-1deg}.bv-card-body{padding:26px 20px 28px}.bv-card h1{font-size:44px}.bv-card p{font-size:15px}.bv-card-top{padding:16px 20px}.bv-card-top img{height:24px}
+  .bv{padding-bottom:80px}
   .bv-h2{margin:60px 0 22px}.bv-cards{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.bv-plane{animation:none}}
+@media (prefers-reduced-motion:reduce){}
 </style>
 <script>
   import { initSignups } from '../lib/signup.js';
