@@ -1,6 +1,6 @@
 ---
 import HelpPage from '../components/HelpPage.astro';
-const secs = [['about', 'the basics'], ['purchases', 'purchases'], ['use', 'using the site'], ['content', 'my content'], ['links', 'other sites'], ['liability', 'the legal bits'], ['changes', 'changes + contact']];
+const secs = [['about', 'the basics'], ['purchases', 'purchases'], ['plans', 'payment plans'], ['use', 'using the site'], ['content', 'my content'], ['links', 'other sites'], ['liability', 'the legal bits'], ['changes', 'changes + contact']];
 ---
 <HelpPage title="terms + conditions" h1="terms" lead="the rules for using this site and buying from the studio, kept as short as i could make them." updated="effective jan 1, 2027" sections={secs}>
   <section class="hp-sec" id="about"><h2>the basics</h2>
@@ -9,9 +9,15 @@ const secs = [['about', 'the basics'], ['purchases', 'purchases'], ['use', 'usin
   </section>
   <section class="hp-sec" id="purchases"><h2>purchases</h2>
     <ul><li>Prices are listed in U.S. dollars and can change at any time. You pay the price shown when you check out.</li>
-    <li>Checkout is handled by Wix and its payment partners. Klarna and Afterpay are third-party services with their own terms.</li>
+    <li>Checkout is handled by Wix and its payment partners.</li>
     <li>Every design service, retainer, mentorship and digital product follows the rules on my <a href="/policies">policies</a> page, including turnaround, revisions, files, refunds and creative rights.</li>
     <li>I can refuse or cancel any order, for example if a listing has a pricing error. If I cancel, you'll get a refund for that order.</li></ul>
+  </section>
+  <section class="hp-sec" id="plans"><h2>payment plans</h2>
+    <ul><li>You can choose to pay using Klarna. Klarna will provide you with specific payment terms. For further information or questions regarding your payment, please visit <a href="https://www.klarna.com/us/" target="_blank" rel="noopener">Klarna's website</a>.</li>
+    <li>You can also choose to pay using Afterpay, subject to Afterpay's approval and <a href="https://www.afterpay.com/en-US/installment-agreement" target="_blank" rel="noopener">installment agreement</a>.</li>
+    <li>Klarna and Afterpay decide who's approved and for what amount. Paying with either costs the same as paying in full. I don't add fees or raise prices for using them.</li>
+    <li>Refunds on orders paid with Klarna or Afterpay follow my normal <a href="/policies#refunds">refund policy</a> and go back through the provider you used.</li></ul>
   </section>
   <section class="hp-sec" id="use"><h2>using the site</h2>
     <p>Please don't:</p>
