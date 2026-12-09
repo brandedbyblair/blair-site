@@ -60,10 +60,10 @@
 .pcard:nth-child(even):hover .cov{--tilt:1.5deg}
 .pcard:hover .cov img{transform:scale(1.05)}
 .pcard .tag{position:absolute;top:14px;left:14px;z-index:2;font:600 13px/1 var(--f-body);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 11px;box-shadow:2px 2px 0 var(--ink)}
-.pcard .meta{display:flex;justify-content:space-between;align-items:start;gap:14px;margin-top:20px}
+.pcard .meta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:20px}
 .pcard h3{font-size:26px;letter-spacing:-.03em}
-.pcard .from{font:400 15px var(--f-pixel);white-space:nowrap;padding-top:4px}
-.pcard .go{font-weight:600;font-size:15px;margin-top:8px;display:inline-flex;gap:6px}
+.pcard .from{font:400 15px var(--f-pixel);white-space:nowrap}
+.pcard .go{font-weight:600;font-size:15px;margin-top:8px;display:inline-flex;gap:6px;align-self:center}
 .pcard:hover .go{color:var(--pink-deep)}
 
 /* bottom cta band */
@@ -139,7 +139,7 @@
   .pcard .cov{border-radius:16px;box-shadow:0 5px 0 var(--ink)}
   .pcard .tag{font-size:11px;padding:5px 8px;top:9px;left:9px}
   .pcard h3{font-size:18px}
-  .pcard .meta{flex-direction:column;gap:4px;margin-top:12px}
+  .pcard .meta{gap:4px;margin-top:12px}
   .pcard .from{font-size:13px;padding:0}
   .pcard .go{display:none}
   .cta-band{padding:70px 0}
