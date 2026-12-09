@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/offers.css';
+import '../styles/mentor.css';
+const WAITLIST = 'Sgm6E2';
+const perks = [['first dibs', 'early access to every round before the public', 'var(--pink)', '-3deg'], ['6 weeks', 'live group calls, recorded', 'var(--cyan)', '2deg'], ['text + voice', 'direct access to me all semester', 'var(--green)', '-2deg'], ['10 spots', 'a round. first come, first served', 'var(--yellow)', '3deg']];
+const ticker = ['get booked, not just busy', 'positioning', 'marketing', 'your portfolio', 'getting clients', 'systems'];
+---
+<Base title="the waitlist | Booked & Branded" description="the year round waitlist for Booked & Branded. join once and hear first every time a round opens.">
+<div class="mb wl">
+  <section class="wl-hero">
+    <div class="wrap">
+      <div class="pass">
+        <div class="pass-l">
+          <span class="note">booked &amp; branded mentorship</span>
+          <h1>get on<br />the <span class="hl" style="--hc:var(--pink)">list.</span></h1>
+          <p>the year round waitlist for designers who are ready to get booked, not just busy. join once and you'll hear first every time a round opens, with early access before the public.</p>
+          <form data-signup data-list={WAITLIST} data-source="waitlist page" data-done="you're on the list! watch your inbox ✿" novalidate>
+            <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
+            <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
+            <button class="btn btn-pink" type="submit">add me to the list</button>
+            <p class="kl-msg" aria-live="polite"></p>
+          </form>
+          <a href="/mentorship" class="wl-link">see what's inside the mentorship →</a>
+        </div>
+        <div class="pass-r">
+          <small>until round 4 starts</small>
+          <div class="cd" data-cd="2027-01-31T23:00:00Z">
+            <div><b data-d>00</b><span>days</span></div><div><b data-h>00</b><span>hours</span></div><div><b data-m>00</b><span>mins</span></div><div><b data-s>00</b><span>secs</span></div>
+          </div>
+          <small>sunday, jan 31</small>
+          <span class="admit">admit one</span>
+        </div>
+      </div>
+      <div class="wl-perks">{perks.map(([b, p, c, r]) => <div class="sticky" style={`--c:${c};--r:${r}`}><h3>{b}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+  <div class="wl-tick" aria-hidden="true"><div class="tr">{[...ticker, ...ticker, ...ticker, ...ticker].map((t) => <span>{t}</span>)}</div></div>
+</div>
+</Base>
+<style>
+.wl-hero{padding:60px 0 90px}
+.pass{display:grid;grid-template-columns:1.5fr .7fr;background:#fff;border:3px solid var(--ink);border-radius:30px;box-shadow:12px 12px 0 var(--ink);position:relative}
+.pass::before,.pass::after{content:"";position:absolute;right:calc(31.8% - 18px);width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.pass::before{top:-20px;clip-path:inset(50% 0 0 0)}.pass::after{bottom:-20px;clip-path:inset(0 0 50% 0)}
+.pass-l{padding:50px;border-right:3px dashed var(--ink)}
+.pass-l h1{font-size:clamp(60px,8vw,128px);letter-spacing:-.06em;line-height:.9;margin:10px 0 20px}
+.pass-l p{font-size:18px;max-width:520px}
+.pass-l form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;margin-top:28px}
+.pass-l input{font:16px var(--f-body);padding:14px 16px;border:2.5px solid var(--ink);border-radius:999px}
+.pass-l .kl-msg{grid-column:1/-1;color:var(--pink-deep);font-size:14px;margin:0}
+.pass-l .kl-done{font-size:18px;grid-column:1/-1}
+.wl-link{display:inline-block;margin-top:18px;font-weight:700}
+.pass-r{background:var(--pink);border-radius:0 27px 27px 0;padding:40px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.pass-r small{font:400 13px var(--f-pixel)}
+.cd{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:230px}
+.cd div{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px 6px}
+.cd b{display:block;font:400 40px/1 var(--f-pixel)}
+.cd span{font-size:12px;font-weight:600}
+.admit{font:700 22px var(--f-head);letter-spacing:-.03em;writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;right:14px;top:50%;translate:0 -50%;opacity:.2}
+.wl-perks{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
+.wl-perks .sticky{min-height:0}
+.wl-perks .sticky h3{margin-top:0}
+.wl-tick{background:var(--ink);color:var(--green);padding:18px 0;overflow:hidden}
+.wl-tick .tr{display:flex;width:max-content;animation:wl 28s linear infinite}
+.wl-tick span{font:400 18px var(--f-pixel);padding-right:40px;white-space:nowrap}
+.wl-tick span::after{content:"✿";margin-left:40px;color:var(--pink)}
+@keyframes wl{to{transform:translateX(-50%)}}
+@media (max-width:900px){
+  .wl-hero{padding:30px 0 60px}
+  .pass{grid-template-columns:1fr;box-shadow:8px 8px 0 var(--ink)}
+  .pass::before,.pass::after{display:none}
+  .pass-l{padding:28px 22px;border-right:0;border-bottom:3px dashed var(--ink)}
+  .pass-l h1{font-size:62px}
+  .pass-l p{font-size:16px}
+  .pass-l form{grid-template-columns:1fr}
+  .pass-r{border-radius:0 0 27px 27px;padding:28px 20px}
+  .cd{grid-template-columns:repeat(4,1fr);max-width:none}
+  .cd b{font-size:28px}
+  .admit{display:none}
+  .wl-perks{grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){.wl-tick .tr{animation:none}}
+</style>
+<script>
+  import { initSignups } from '../lib/signup.js';
+  initSignups();
+  const cd = document.querySelector('[data-cd]');
+  const end = new Date(cd.dataset.cd).getTime(), pad = (n) => String(n).padStart(2, '0');
+  const tick = () => { let t = Math.max(0, end - Date.now()) / 1000;
+    cd.querySelector('[data-d]').textContent = pad(Math.floor(t / 86400)); cd.querySelector('[data-h]').textContent = pad(Math.floor(t % 86400 / 3600));
+    cd.querySelector('[data-m]').textContent = pad(Math.floor(t % 3600 / 60)); cd.querySelector('[data-s]').textContent = pad(Math.floor(t % 60)); };
+  tick(); setInterval(tick, 1000);
+</script>

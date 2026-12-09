@@ -2,81 +2,132 @@
 import Base from '../layouts/Base.astro';
 import '../styles/offers.css';
 import '../styles/about.css';
-// klaviyo mentorship waitlist list
+import '../styles/mentor.css';
+// enrollment state: 'waitlist' (before enrollment opens), 'open' (taking payments), 'full'
+const STATE = 'waitlist';
 const WAITLIST = 'Sgm6E2';
-const weeks = [
-  ['week 1', 'foundations + positioning', 'get clear on who you serve, what you offer and how you talk about it.', 'var(--pink-soft)'],
-  ['week 2', 'marketing', 'the drop blueprint, part 1: how to market yourself so the right clients actually notice.', 'var(--cyan)'],
-  ['week 3', 'brand strategy + direction', 'build a brand for your own business that feels like you, not like anyone else.', 'var(--yellow)'],
-  ['week 4', 'portfolio', 'turn your work into a portfolio that sells your services for you.', 'var(--mint)'],
-  ['week 5', 'getting clients', 'the drop blueprint, part 2: outreach, launches and turning interest into bookings.', 'var(--pink)'],
-  ['week 6', 'systems + client experience', 'the inquiry, onboarding and delivery flow that makes clients come back.', 'var(--green)'],
-];
-const how = [
-  ['live group sessions', 'a new lesson goes live every sunday, with direct feedback from me. sessions are recorded if you miss one.', 'var(--pink)'],
-  ['weekly homework', 'assignments are due fridays, so you put every lesson into practice while we\'re still in it.', 'var(--cyan)'],
-  ['text + voice access', 'message me throughout the round. you\'ll get response times and boundaries during onboarding.', 'var(--green)'],
-  ['alumni after', 'you keep the resources and become Booked & Branded alumni, with access to alumni-only offers.', 'var(--yellow)'],
-];
-const forYou = ["you're a designer who's newer to the business side", "you're comfortable creating on your own, in whatever program you like", 'you want clients, positioning and a real client process', "you'll show up, do the work and stay consistent"];
-const notFor = ['learning design or software from scratch (it\'s a business mentorship)', 'a guarantee of sales, followers or clients (no mentor can promise that)', 'copying my style, forms or brand voice. we build yours', 'hands-on help in programs other than photoshop'];
 const mStats = [['332.3K', 'views in 30 days', 'up from 4.5K', 'var(--green)'], ['+808', 'new followers', '7,345 to 8,153', 'var(--pink)'], ['150K+', 'views on her top reel', 'plus another at 100K+', 'var(--mint)'], ['14', 'posts in 4 weeks', 'consistency was homework', 'var(--yellow)']];
 const reels = [['150K+ views', 'DgAvKOARul0', 'var(--green)'], ['100K+ views', 'DfUpUhcuASY', 'var(--pink)']];
-const gtk = ['spots are limited and first come, first served', 'payment plans: klarna or afterpay at checkout, or half now and half later', "the waitlist is open year-round, so you'll hear first when enrollment opens", 'classes are recorded, but you\'re still responsible for the material and assignments', 'price can change round to round'];
+const yes = ["you post all the time but the inquiries aren't coming", "you're scared to raise your prices", "you don't know how to market yourself without it feeling corny", "your instagram looks cute but it isn't getting you paid", "you're ready to show up, do the work and get booked"];
+const no = ['you want to learn photoshop or design basics', "you're not ready to charge what your work is worth", 'you want everything handed to you with no follow through', "you're not open to feedback or accountability", "you're cool with winging it"];
+const wins = [
+  ["Class was not only wonderful but it made me so much more confident in my designs. You were super patient and helpful and you don't gatekeep for NOTHINGGG!", '💗'],
+  ["You not only taught me that clients will pay what you're worth but also taught me not to be afraid to ask for what I'm worth.", '‼️'],
+  ['It has increased my confidence in presenting my work and pitching clients, tips and strategies I use to grow my portfolio and book clients consistently.', ''],
+  ['Not holding our hands but holding us accountable and making sure we are willing to put in the work too... I literally have new friends and business to connect with.', '🥹'],
+  ["i definitely feel like i'm getting the value of my investment... everything has honestly been 10/10 for me!", '🔥'],
+];
+const weeks = [
+  ['the foundations', 'set the tone for your business. find your why, define your niche and build the confidence to show up consistently.', 'your niche + positioning, locked in', 'var(--pink-soft)'],
+  ['marketing mania i', "speak directly to your ideal client, market your services and create content with intention, so you're not just posting to post.", 'a content plan that actually sells', 'var(--cyan)'],
+  ['brand strategy + direction', "define the direction for your own brand: the clients you want, how you sound and how you show up, so it's yours and nobody else's.", 'a brand direction that attracts the right clients', 'var(--yellow)'],
+  ['building your portfolio', "turn your skills into a portfolio that books, even if you haven't had clients yet. mock projects, mockups and presenting your work with intention.", 'a portfolio built to get inquiries', 'var(--mint)'],
+  ['marketing mania ii', 'stop waiting for clients to find you. find leads, pitch with confidence, follow up and turn more conversations into bookings.', 'your pitch + follow-up process', 'var(--pink)'],
+  ['systems + client process', 'get your backend together like a ceo: boundaries, contracts, file delivery and workflows that give every client a premium experience.', 'a client process from inquiry to delivery', 'var(--green)'],
+];
+const receipt = [
+  ['6 live group calls (recorded)', 'incl.'],
+  ['weekly assignments + content prompts', 'incl.'],
+  ['text + voice access to me', 'incl.'],
+  ['the digital goods vault', '$300+'],
+  ['past class replays', 'incl.'],
+  ['the creative business hub (notion)', 'incl.'],
+  ['templates + resources', 'incl.'],
+  ['30% off year 1 of honeybook', 'incl.'],
+  ['private classmates group', 'incl.'],
+];
+const extras = [
+  ['01', 'study buddies', "you're paired with another designer for check-ins and accountability all semester.", 'var(--yellow)', '-3deg'],
+  ['02', 'critique café', 'pop-up 24-hour windows to drop your work, content or client questions and get feedback.', 'var(--pink-soft)', '2deg'],
+  ['03', 'the class directory', 'meet your classmates, see what everyone specializes in and build real connections.', 'var(--mint)', '-1.5deg'],
+  ['04', 'weekly challenges', 'take what we cover in class and put it straight into your business.', 'var(--green)', '3deg'],
+];
+const days = [
+  ['sun', 'class is in session', 'the live lesson + your assignment for the week.', 'var(--pink)'],
+  ['mon', 'the big 3', 'set your top 3 priorities for the week with your study buddy.', 'var(--cyan)'],
+  ['tue'], ['wed', 'midweek check-in', 'reflect, ask questions and get guidance.', 'var(--yellow)'], ['thu'],
+  ['fri', 'win + reset', 'assignments are due, wins get celebrated and you reset for next week.', 'var(--green)'], ['sat'],
+];
+const quiz = [['can you already design on your own?', 'yes', 'not yet'], ['can you give it a few hours a week for 6 weeks?', 'yes', 'not right now'], ['are you open to feedback, even the honest kind?', 'yes', 'ehh'], ['do you want design to actually pay you?', 'yes!', "it's just a hobby"]];
+const creds = [['10+ years of design experience', 'var(--pink-soft)'], ['built a six-figure studio from scratch', 'var(--mint)'], ['merch for mariah the scientist', 'var(--yellow)'], ['booked out consistently every month', 'var(--green)'], ['featured in canvasrebel, voyageatl + boldjourney', 'var(--cyan)'], ['3 rounds of mentees and counting', 'var(--pink)']];
+const pay = [['pay in full', '$897', 'one payment at checkout.', 'var(--pink-soft)'], ['2 payments', '$448.50', 'half at checkout, half at the start of week 3.', 'var(--yellow)'], ['pay later', '4x', 'split it with afterpay or klarna at checkout.', 'var(--mint)']];
+const faqs = [
+  ['is this beginner friendly?', "yes, on the business side. you don't need clients, an audience or business experience. you do need to already know how to design, since this isn't a design or software course."],
+  ['is it group or 1:1?', 'group. classes are live on sundays at 6pm et / 5pm ct, and you have text + voice access to me all semester.'],
+  ['what if i miss a class?', 'every class is recorded, so you can catch the replay and still turn in your assignment.'],
+  ['is there homework?', "yes, one assignment a week, due fridays. that's where the real progress happens."],
+  ['do i need clients already?', "no. we build your portfolio and your client process during the 6 weeks, whether you've had 0 clients or 50."],
+  ['will this guarantee clients or sales?', 'no mentor can promise that. i\'ll teach you how to market, pitch, position yourself and show up with confidence. your results come from how much you put in.'],
+  ['what happens after the 6 weeks?', 'you keep your resources and replays, and alumni get access to ongoing support between rounds.'],
+  ['how many spots are there?', '10 per round, first come, first served. the waitlist gets first dibs.'],
+  ['are payment plans available?', 'yes. pay in full, pay half now and half at week 3, or split it with afterpay or klarna.'],
+];
+const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist hears first and gets first access to spots before the public.', open: '10 spots, first come, first served. class starts sunday, jan 31.', full: "this round is full. join the waitlist and you'll be first to hear when the next round opens." }[STATE];
 ---
-<Base title="mentorship | Branded by Blair" description="Booked & Branded: a 6-week group mentorship for designers who are newer to the business side. positioning, marketing, portfolio, clients and systems.">
-  <section class="of-hero">
-    <div class="wrap of-hero-in">
-      <div>
-        <span class="of-pill">round 4 starts jan 31, 2027</span>
-        <h1>booked + <span class="pop" style="--pc:var(--pink)">branded</span></h1>
-        <p class="of-sub">the business side of design, finally explained.</p>
-        <p class="of-lead">a 6-week group mentorship for designers who are ready to get clients, position themselves and run a real studio. not a design class: the stuff nobody teaches you after you learn the software.</p>
-        <div class="ctas"><a href="#waitlist" class="btn btn-pink">join the waitlist</a><a href="#curriculum" class="btn btn-cyan">see the curriculum</a></div>
+<Base title="mentorship | Branded by Blair" description="Booked & Branded: a 6-week group mentorship for designers who are good at design and ready to get good at business.">
+<div class="mb">
+  <section class="mb-hero">
+    <div class="wrap">
+      <span class="tag">booked &amp; branded, round 4</span>
+      <h1>get booked,<span class="swap">not just <span class="w"><s data-swap>busy</s></span>.</span></h1>
+      <p class="lead">a 6-week group mentorship for designers who are good at design and ready to get good at business. positioning, marketing, your portfolio, getting clients and the systems that keep them coming back.</p>
+      <div class="ctas">
+        {STATE === 'open' ? <button class="btn btn-pink" data-enroll>enroll now →</button> : <a href="#join" class="btn btn-pink">join the waitlist</a>}
+        <a href="#syllabus" class="btn btn-cyan">see the curriculum</a>
       </div>
-      <div class="chat" aria-hidden="true">
-        <div class="chat-top"><span class="av"><img src="/img/pfp-pink.webp" alt="" /></span><span><b>booked + branded 🎀</b><small>round 4 · 10 spots</small></span></div>
-        <div class="msgs">
-          <p class="msg them">week 1 lesson is live, homework due friday 📌</p>
-          <p class="msg me">already on it!</p>
-          <p class="msg them">see y'all sunday 🎀</p>
-          <span class="typing"><i></i><i></i><i></i></span>
+      <div class="seats" aria-label="10 spots per round">{Array.from({ length: 10 }, () => <i></i>)}<span>10 spots. that's it.</span></div>
+      <div class="syl">
+        <span class="clip">class schedule · winter '27</span>
+        <div><small>starts</small><b>sun, jan 31</b></div>
+        <div><small>class time</small><b>sundays · 6pm et / 5pm ct</b></div>
+        <div><small>length</small><b>6 weeks</b></div>
+        <div><small>format</small><b>live group calls</b></div>
+        <div><small>spots</small><b>10 only</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="you">
+    <div class="wrap">
+      <div class="you-head">
+        <h2>is this <span class="hl" style="--hc:var(--yellow)">you?</span></h2>
+        <p>this isn't a design course. you already know how to design. this is everything nobody taught you about turning it into a business.</p>
+      </div>
+      <div class="books">
+        <div class="page">
+          <h3>this is for you if...</h3>
+          <ul>{yes.map((t) => <li><button class="chk" type="button" aria-pressed="false" aria-label="that's me"></button>{t}</li>)}</ul>
+          <p class="count-me" data-count aria-live="polite">tap the ones that sound like you</p>
+        </div>
+        <div class="page no">
+          <h3>this isn't for you if...</h3>
+          <ul>{no.map((t) => <li>{t}</li>)}</ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="curriculum" style="padding-top:30px">
+  <section class="wins2">
     <div class="wrap">
-      <div class="sec-h"><h2>the 6 <span class="pop" style="--pc:var(--yellow)">weeks</span></h2><p>each week builds on the last, with weekly assignments so you leave with real changes in your business, not just notes.</p></div>
-      <div class="weeks6">{weeks.map(([w, h, p, c]) => <article class="wk" style={`--c:${c}`}><small>{w}</small><h3>{h}</h3><p>{p}</p></article>)}</div>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-h"><h2>how it <span class="pop" style="--pc:var(--mint)">works</span></h2></div>
-      <ol class="steps" style="--n:4">{how.map(([h, p, c], i) => <li class="step" style={`--c:${c}`}><span class="num">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-h"><h2>is it a <span class="pop" style="--pc:var(--cyan)">fit?</span></h2></div>
-      <div class="fit">
-        <div class="fitc" style="--c:var(--pink-soft)"><h3>it's for you if</h3><ul class="hearts" style="grid-template-columns:1fr">{forYou.map((t) => <li>{t}</li>)}</ul></div>
-        <div class="fitc" style="--c:#fff"><h3>it's not for</h3><ul class="hearts" style="grid-template-columns:1fr">{notFor.map((t) => <li>{t}</li>)}</ul></div>
+      <div class="head"><h2>mentee <span class="hl" style="--hc:#fff">wins</span></h2><p>straight from the group chat, unedited.</p></div>
+      <div class="phone2">
+        <div class="p2-top">
+          <div class="avs">{['🎀','💻','✨','🦋','💅'].map((e, i) => <span style={`--c:${['var(--pink)','var(--cyan)','var(--yellow)','var(--mint)','var(--green)'][i]}`}>{e}</span>)}</div>
+          <b>booked &amp; branded alumni</b><small>past rounds</small>
+        </div>
+        <div class="thread">
+          {wins.map(([t, r], i) => <p class:list={['bub', i % 2 ? 'me' : 'them']}><span class="who">booked &amp; branded mentee</span>{t}{r && <span class="react">{r}</span>}</p>)}
+        </div>
       </div>
     </div>
   </section>
-
 
   <section class="wins">
     <div class="wrap">
       <div class="wins-top">
         <div>
-          <span class="wins-pill">mentee spotlight · round 3</span>
-          <h2>meet <span class="pop" style="--pc:var(--green)">M.</span></h2>
+          <span class="note" style="color:var(--green)">mentee spotlight, round 3</span>
+          <h2>meet <span class="hl" style="--hc:var(--pink)">M.</span></h2>
           <p>3d artist + graphic designer behind <a href="https://www.instagram.com/mgrafxdesigns" target="_blank" rel="noopener">@mgrafxdesigns</a>. we rewrote her bio, built her content plan and she posted consistently as part of her homework. this is where she landed by week 4.</p>
         </div>
         <figure class="m-photo"><img src="/img/mentee-m.webp" alt="M of MGrafxDesigns" loading="lazy" /><figcaption>week 4 results</figcaption></figure>
@@ -99,62 +150,160 @@ const gtk = ['spots are limited and first come, first served', 'payment plans: k
     </div>
   </section>
 
-  <section class="sec" style="padding-top:110px">
-    <div class="wrap enroll">
-      <div class="price-card">
-        <span class="px" style="font-size:13px">round 4 · first-timers</span>
-        <span class="amt" data-price-slug="booked-branded-mentorship">$897</span>
-        <div class="meta"><span>6 weeks</span><span>live group calls</span><span>starts jan 31</span></div>
-        <p style="font-size:16px">payment plans available with klarna, afterpay, or half now and half later.</p>
-        <button class="btn btn-ink" data-enroll>enroll now →</button>
-        <p class="kl-msg" data-enroll-err></p>
+  <section class="cur" id="syllabus">
+    <div class="wrap cur-in">
+      <div class="intro">
+        <h2>the <span class="hl" style="--hc:var(--cyan)">syllabus</span></h2>
+        <p>one class a week, one assignment a week. tap through to see what we cover and what you walk away with.</p>
+        <span class="note">week 3 is my fave ♡</span>
       </div>
-      <div class="fitc" style="--c:var(--mint)">
-        <h3>already an alum?</h3>
-        <p style="font-size:16px;margin-bottom:18px">past mentees get their own options: the inner circle runs alongside each round with 1:1 sessions, and monthly support is open between rounds. check the alumni chat for details.</p>
-        <a href="/book-a-call" class="btn btn-ink">not sure yet? book a call</a>
+      <div>
+        <div class="tabs" role="tablist">{weeks.map((_, i) => <button role="tab" id={`t${i}`} aria-controls={`l${i}`} aria-selected={i === 0 ? 'true' : 'false'}>week {i + 1}</button>)}</div>
+        {weeks.map(([h, p, leave, c], i) => (
+          <article class="lesson" role="tabpanel" id={`l${i}`} aria-labelledby={`t${i}`} hidden={i !== 0} style={`--c:${c}`}>
+            <small>week {i + 1} of 6</small><h3>{h}</h3><p>{p}</p>
+            <div class="leave"><span>you leave with:</span>{leave}</div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="sec gtk2">
-    <div class="wrap gtk2-in">
-      <h2>good to <span class="pop" style="--pc:var(--yellow)">know</span></h2>
-      <ul class="hearts">{gtk.map((t) => <li>{t}</li>)}</ul>
+  <section class="get">
+    <div class="wrap get-in">
+      <div>
+        <h2>what you <span class="hl" style="--hc:var(--pink)">get</span></h2>
+        <div class="vault"><b>$300+</b><span>in digital goods, included. the designer's playbook, the marketing playbook, both font guides, both tutorials, the planner and both content coaches.</span></div>
+      </div>
+      <div class="rcpt" aria-label="everything included">
+        <div class="rh"><b>booked &amp; branded</b>round 4 · winter '27</div>
+        <ul>{receipt.map(([a, b2]) => <li><span>{a}</span><span>{b2}</span></li>)}</ul>
+        <div class="tot"><span>total</span><span>$897</span></div>
+        <p class="thx">see you in class!</p>
+      </div>
     </div>
   </section>
 
-  <section class="of-cta" id="waitlist">
+  <section class="sem">
     <div class="wrap">
-      <div class="of-cta-in" style="--c:var(--pink-soft)">
-        <div>
-          <h2>get on the <span class="pop" style="--pc:var(--pink)">list</span></h2>
-          <p>the waitlist hears first when enrollment opens, before anyone else. spots go fast.</p>
-          <div class="ctas"><a href="/digital-goods" class="btn btn-green">start with the designer's playbook</a></div>
-        </div>
-        <div class="wait">
-          <h3>join the waitlist</h3>
-          <p>you'll get an email the second round 4 opens.</p>
-          <form data-signup data-list={WAITLIST} data-source="mentorship waitlist" data-done="you're on the waitlist! watch your inbox ✿" novalidate>
-            <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
-            <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
-            <button class="btn btn-ink" type="submit">add me to the waitlist</button>
-            <p class="kl-msg" aria-live="polite"></p>
-          </form>
-        </div>
+      <div class="head"><h2>this <span class="hl" style="--hc:var(--yellow)">semester</span></h2><p>the extras that make it feel less like a course and more like a class you actually want to show up for.</p></div>
+      <div class="stickies">{extras.map(([n, h, p, c, r]) => <div class="sticky" style={`--c:${c};--r:${r}`}><b>{n}</b><h3>{h}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="week">
+    <div class="wrap">
+      <div class="head"><h2>a week in the <span class="hl" style="--hc:var(--mint)">life</span></h2><p>how much time does it take? here's a normal week.</p></div>
+      <div class="planner">
+        {days.map(([d, h, p, c]) => h
+          ? <div class="day on" style={`--c:${c}`}><span class="dh">{d}</span><div class="dc"><h4>{h}</h4><p>{p}</p></div></div>
+          : <div class="day off"><span class="dh">{d}</span><div class="dc">free ♡</div></div>)}
+      </div>
+      <p class="foot">all semester long: text + voice access to me in between.</p>
+    </div>
+  </section>
+
+  <section class="quiz">
+    <div class="wrap">
+      <div class="quiz-card" data-quiz>
+        <h2>are you <span class="hl" style="--hc:var(--green)">ready?</span></h2>
+        <p class="sub">four quick questions. be honest, nobody's watching.</p>
+        {quiz.map(([q, y, n], i) => <div class="q" data-q={i}><p>{q}</p><div class="opts2"><button type="button" data-a="y">{y}</button><button type="button" data-a="n">{n}</button></div></div>)}
+        <div class="result" data-result aria-live="polite"><b>your result</b><p>answer all four to find out.</p></div>
       </div>
     </div>
   </section>
+
+  <section class="ment">
+    <div class="wrap ment-in">
+      <figure class="pola2" style="margin:0"><img src="https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main/blair-about-01.webp" alt="Hannah Blair" loading="lazy" /><span>your mentor ♡</span></figure>
+      <div class="ment-copy">
+        <h2>meet your <span class="hl" style="--hc:var(--pink)">mentor</span></h2>
+        <p>hi, i'm hannah. i started with a laptop, an adobe account and nobody to show me how to turn design into a business. this mentorship is everything i wish i had back then.</p>
+        <ul class="creds">{creds.map(([t, c]) => <li style={`--c:${c}`}>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="inv">
+    <div class="wrap">
+      <div class="head"><h2>the <span class="hl" style="--hc:var(--yellow)">investment</span></h2><p>everything above, for one price. pick how you want to pay.</p></div>
+      <div class="tix">{pay.map(([a, b2, p, c]) => <div class="tk" style={`--c:${c}`}><small>{a}</small><b>{b2}</b><p>{p}</p></div>)}</div>
+      <p class="perk">waitlist perk: first access to spots before they open to the public</p>
+      <div class="ctas">{STATE === 'open' ? <button class="btn btn-pink" data-enroll>enroll now →</button> : <a href="#join" class="btn btn-pink">join the waitlist</a>}<a href="/book-a-call" class="btn btn-green">book a call first</a></div>
+    </div>
+  </section>
+
+  <section class="faq2">
+    <div class="wrap">
+      <div class="head"><h2><span class="hl" style="--hc:var(--cyan)">questions</span></h2></div>
+      <div class="faqs">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="fin" id="join">
+    <div class="wrap">
+      <span class="note" style="color:var(--green)">first dibs</span>
+      <h2>{STATE === 'open' ? 'grab your spot' : 'get on the list'}</h2>
+      <p class="lead">{finLead}</p>
+      <div class="seats">{Array.from({ length: 10 }, () => <i></i>)}<span>10 spots</span></div>
+      {STATE === 'open' && <div class="ctas" style="justify-content:center;margin-top:30px"><button class="btn btn-pink" data-enroll>enroll now →</button><a href="/book-a-call" class="btn btn-green">book a call first</a></div>}
+      <form data-signup data-list={WAITLIST} data-source="mentorship page" data-done="you're on the list! watch your inbox ✿" novalidate>
+        <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
+        <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
+        <button class="btn btn-pink" type="submit">add me to the waitlist</button>
+        <p class="kl-msg" aria-live="polite"></p>
+      </form>
+      <p class="alt kl-err" data-enroll-err></p>
+    </div>
+  </section>
+</div>
 </Base>
 <script>
   import { initSignups } from '../lib/signup.js';
-  import { hydratePrices, getProduct, buyNow } from '../lib/wix.js';
+  import { getProduct, buyNow } from '../lib/wix.js';
   initSignups();
-  hydratePrices();
-  const b = document.querySelector('[data-enroll]'), err = document.querySelector('[data-enroll-err]');
-  b?.addEventListener('click', async () => {
-    const o = b.innerHTML; b.disabled = true; b.textContent = 'opening checkout…'; err.textContent = '';
+  // rotating struck word
+  const sw = document.querySelector('[data-swap]'), words = ['busy', 'liked', 'cute'];
+  let wi = 0;
+  if (sw && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { wi = (wi + 1) % words.length; sw.textContent = words[wi]; }, 3600);
+  // is this you checkboxes
+  const cnt = document.querySelector('[data-count]');
+  document.querySelectorAll('.chk').forEach((b) => b.addEventListener('click', () => {
+    b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on'));
+    const n = document.querySelectorAll('.chk.on').length;
+    cnt.textContent = n === 0 ? 'tap the ones that sound like you' : n < 3 ? `${n} out of 5. keep going...` : n < 5 ? `${n} out of 5. yeah, you need this.` : '5 out of 5. see you in class, bestie.';
+  }));
+  // group chat bubbles pop in on scroll
+  const bubs = document.querySelectorAll('.bub');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const i = [...bubs].indexOf(e.target); setTimeout(() => e.target.classList.add('in'), i * 260); io.unobserve(e.target); } }), { threshold: .4 });
+    bubs.forEach((b) => io.observe(b));
+  } else bubs.forEach((b) => b.classList.add('in'));
+  // syllabus tabs
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  tabs.forEach((t, i) => t.addEventListener('click', () => {
+    tabs.forEach((x, k) => { x.setAttribute('aria-selected', k === i); document.getElementById(`l${k}`).hidden = k !== i; });
+  }));
+  // quiz
+  const ans = {}, res = document.querySelector('[data-result]');
+  document.querySelectorAll('[data-q]').forEach((q) => q.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    q.querySelectorAll('button').forEach((x) => x.classList.remove('sel', 'n'));
+    b.classList.add('sel'); if (b.dataset.a === 'n') b.classList.add('n');
+    ans[q.dataset.q] = b.dataset.a;
+    if (Object.keys(ans).length < 4) return;
+    const ys = Object.values(ans).filter((a) => a === 'y').length;
+    res.innerHTML = ys === 4
+      ? '<b>you\'re ready, bestie.</b><p>you check every box. the only thing left is grabbing a spot before they\'re gone.</p><a href="#join" class="btn btn-pink">save my spot</a>'
+      : ans[0] === 'n'
+        ? '<b>not yet, and that\'s okay.</b><p>this mentorship is for designers who already create on their own. start with my tutorials and come back next round.</p><a href="/digital-goods" class="btn btn-ink">see the tutorials</a>'
+        : '<b>almost there.</b><p>you\'ve got the skills. make sure you can commit the time and you\'re open to feedback, then join the waitlist so you hear first.</p><a href="#join" class="btn btn-ink">join the waitlist</a>';
+  })));
+  // enroll (only shown when STATE is 'open')
+  const err = document.querySelector('[data-enroll-err]');
+  document.querySelectorAll('[data-enroll]').forEach((b) => b.addEventListener('click', async () => {
+    const o = b.innerHTML; b.disabled = true; b.textContent = 'opening checkout…';
     try { const p = await getProduct('booked-branded-mentorship'); await buyNow(p.id); }
-    catch { b.disabled = false; b.innerHTML = o; err.textContent = 'checkout didn\'t open. join the waitlist or email info@brandedbyblair.com.'; }
-  });
+    catch { b.disabled = false; b.innerHTML = o; err.textContent = "checkout didn't open. join the waitlist or email info@brandedbyblair.com."; }
+  }));
 </script>
