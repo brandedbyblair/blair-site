@@ -1,0 +1,44 @@
+---
+import HelpPage from '../components/HelpPage.astro';
+const secs = [['booking', 'booking + payment'], ['turnaround', 'turnaround + rush'], ['refunds', 'cancellations + refunds'], ['communication', 'communication + hours'], ['files', 'revisions, files + rights'], ['services', 'service policies'], ['promos', 'promos, disputes + emergencies']];
+const rush = [['single design services', '2 to 14 business days', '+$50 for 3 business days or +$100 for 24 hours'], ['logo suites', '2 to 14 business days', '3 business days only (+$250, or +$500 with brand guidelines)'], ['content kits', '2 to 14 business days', '3 business days only'], ['e-books', '2 to 14 business days', 'no rush'], ['websites', 'quoted at booking', 'no rush'], ['packages', '4 to 6 weeks', 'no rush'], ["the girls' trip", '12 weeks', 'no rush']];
+---
+<HelpPage title="policies" h1="policies" lead="the fine print, in plain words. booking any service means you've read and agree to these." sections={secs}>
+  <section class="hp-sec" id="booking"><h2>booking + payment</h2>
+    <p>All services are paid in full before any work begins. You can pay through my website or an official invoice using a major debit or credit card, Klarna or Afterpay. Klarna and Afterpay are third-party payment plans, so any approval, fees or payment schedule are between you and them.</p>
+    <p>Deposits and partial payments aren't accepted, with one exception: the girls' trip (see below).</p>
+    <p>Booking a service means you've read and agree to these policies.</p>
+  </section>
+  <section class="hp-sec" id="turnaround"><h2>turnaround + rush</h2>
+    <p>Timelines start once your intake form and all required content are submitted through the client portal, not at booking or payment. Only business days count, so weekends and U.S. + Bahamas holidays are excluded.</p>
+    <table class="tbl"><thead><tr><th>service</th><th>turnaround</th><th>rush</th></tr></thead><tbody>{rush.map(([a, b, c]) => <tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>)}</tbody></table>
+    <p>If your content is late, your project is paused and moved to the next open spot in my schedule.</p>
+  </section>
+  <section class="hp-sec" id="refunds"><h2>cancellations + refunds</h2>
+    <p>Creative work takes time and intellectual property, so all sales are final once payment goes through.</p>
+    <ul><li><b>If you cancel:</b> no refund is issued, and rebooking requires a new payment.</li><li><b>If I cancel:</b> you'll get a full or partial refund, based on how much work is done.</li><li><b>Ending a project:</b> I can end a project if a client becomes disrespectful or difficult to work with. Refunds aren't guaranteed in that case.</li><li>Rush fees are non-refundable once your project has started.</li></ul>
+  </section>
+  <section class="hp-sec" id="communication"><h2>communication + studio hours</h2>
+    <p>Studio hours are Monday to Friday, 11am to 6pm. I'm offline on weekends and U.S. + Bahamas holidays, and I reply to messages within 1 to 2 business days.</p>
+    <ul><li><b>Intake:</b> your forms and content are due within 7 days of booking. After that, a $50 late fee may apply or the project may be cancelled.</li><li><b>Going quiet:</b> if you're unresponsive for 14 to 21 days during an active project, a $100 restart fee applies.</li><li><b>30 days of silence:</b> the project closes with no refund, and future bookings may be limited.</li><li><b>Where we talk:</b> project updates happen through the client portal and email. First class girls' trip clients also get text + voice note access.</li></ul>
+  </section>
+  <section class="hp-sec" id="files"><h2>revisions, files + creative rights</h2>
+    <h3>revisions</h3><p>Every service includes up to 3 rounds of minor revisions, like color changes, font swaps or small text edits. Extra revisions are $15 each. Changing the layout or concept counts as a redesign, which is $50. Once final files are delivered, any new edits are billed as a redesign.</p>
+    <h3>proofs</h3><p>Proofs are watermarked until you approve them and payment is complete.</p>
+    <h3>files</h3><ul><li><b>Most services:</b> JPG and PNG, with PDF on request.</li><li><b>Logo suites:</b> PNG, JPG, PDF and SVG, plus a one-page logo usage guide.</li><li><b>Not included:</b> editable source files (PSD, AI or Canva), unless your service says otherwise.</li></ul>
+    <h3>creative rights</h3><p>Once you've paid in full, you can use your final designs for your brand however you like. I keep the right to share finished work in my portfolio, on social media and in promotions, unless we sign a separate copyright transfer agreement. Concepts you didn't pick stay mine.</p>
+  </section>
+  <section class="hp-sec" id="services"><h2>service policies</h2>
+    <h3>websites</h3><ul><li><b>Your accounts:</b> you own your Shopify or Acuity account, plan, domain and any apps, and you pay for them directly.</li><li><b>How I get in:</b> you add me as a collaborator or staff member. I'll never ask for your password or payment details.</li><li><b>Third-party changes:</b> I'm not responsible for apps, themes or platform updates that change after launch.</li><li><b>After launch:</b> you get a walkthrough video. Edits after launch are billed separately.</li></ul>
+    <h3>creative direction</h3><ul><li><b>Book ahead:</b> book at least 1 month before your shoot date.</li><li><b>Shoot costs are separate:</b> photographer, models, outfits, glam and studio costs are paid by you.</li><li><b>What it covers:</b> creative direction is planning only. Branding and graphic design are separate services.</li><li><b>Changes:</b> you can request adjustments after reviewing outfit options or direction, before the plan is final.</li><li><b>On-set direction:</b> available as an add-on.</li></ul>
+    <h3>the girls' trip</h3><ul><li><b>Application only:</b> 2 seats per quarter.</li><li><b>Payment:</b> a 50% non-refundable deposit holds your seat. The remaining 50% is due before day 1 (week 6). Klarna or Afterpay can be used if you're approved for the amount.</li><li><b>Delivery:</b> final files, your site launch and any live email or SMS flows are released once you've paid in full.</li><li><b>Travel:</b> first class includes my travel. Your photographer, models, glam and location are booked and paid by you.</li></ul>
+    <h3>the clique (retainers)</h3><ul><li><b>Tiers:</b> 5, 10, 15 or 20 graphics a month.</li><li><b>Commitment:</b> 3-month minimum, approval required.</li><li><b>Billing:</b> retainers renew on the 1st of each month, with payment due by the 3rd. After your first 3 months, cancel with at least 7 days' notice before the next billing date.</li><li><b>Graphics:</b> you choose your graphics each month through your content brief. Unused graphics don't roll over.</li><li><b>Skips:</b> 1 skip is allowed per term with notice. A second skip ends the retainer and releases your spot.</li><li><b>Perks:</b> priority service, free rush and up to 5 free revisions a month. The ride or die and the day one also get a 15-minute monthly planning call.</li></ul>
+    <h3>digital goods</h3><p>Digital products are delivered instantly, so every sale is final and non-refundable. They're licensed for your own personal or business use. Sharing or reselling them isn't allowed, unless the product says it includes resell rights (like the i'm just a girl planner).</p>
+  </section>
+  <section class="hp-sec" id="promos"><h2>promos, disputes + emergencies</h2>
+    <p><b>Discount codes.</b> One code per order. Codes can't be applied after checkout, combined with other offers, or used on the girls' trip or the clique unless the promo says so.</p>
+    <p><b>Chargebacks.</b> Please reach out to me before filing a dispute with your bank, Klarna or Afterpay so we can fix it together. Filing a chargeback on completed or in-progress work pauses your project and ends future booking privileges, and I'll share our records with the payment provider.</p>
+    <p><b>Printing.</b> All services are design only. Printing, production and shipping aren't included, and I'm not responsible for printer errors or color differences.</p>
+    <p><b>Emergencies + health delays.</b> If an emergency or health issue comes up, I may pause or reschedule your project. You'll get an updated timeline right away, and I'll do everything I can to keep things on track.</p>
+  </section>
+</HelpPage>

@@ -1,0 +1,37 @@
+---
+import HelpPage from '../components/HelpPage.astro';
+const secs = [['about', 'the basics'], ['purchases', 'purchases'], ['use', 'using the site'], ['content', 'my content'], ['links', 'other sites'], ['liability', 'the legal bits'], ['changes', 'changes + contact']];
+---
+<HelpPage title="terms + conditions" h1="terms" lead="the rules for using this site and buying from the studio, kept as short as i could make them." updated="effective jan 1, 2027" sections={secs}>
+  <section class="hp-sec" id="about"><h2>the basics</h2>
+    <p>This site is run by Hannah Carroll, doing business as Branded by Blair ("i," "me," "the studio"). By using brandedbyblair.com or buying anything here, you agree to these terms and to my <a href="/policies">policies</a> and <a href="/privacy">privacy policy</a>.</p>
+    <p>If you don't agree, please don't use the site or book a service.</p>
+  </section>
+  <section class="hp-sec" id="purchases"><h2>purchases</h2>
+    <ul><li>Prices are listed in U.S. dollars and can change at any time. You pay the price shown when you check out.</li>
+    <li>Checkout is handled by Wix and its payment partners. Klarna and Afterpay are third-party services with their own terms.</li>
+    <li>Every design service, retainer, mentorship and digital product follows the rules on my <a href="/policies">policies</a> page, including turnaround, revisions, files, refunds and creative rights.</li>
+    <li>I can refuse or cancel any order, for example if a listing has a pricing error. If I cancel, you'll get a refund for that order.</li></ul>
+  </section>
+  <section class="hp-sec" id="use"><h2>using the site</h2>
+    <p>Please don't:</p>
+    <ul><li>copy, resell or redistribute my designs, templates, digital goods or site content</li><li>try to break, overload or get around the security of the site</li><li>use the site for anything illegal, or to send spam</li><li>pretend to be someone else when you contact me or book</li></ul>
+  </section>
+  <section class="hp-sec" id="content"><h2>my content</h2>
+    <p>Everything on this site, including my designs, case studies, photos, copy, logos, graphics and the site design itself, belongs to Branded by Blair or is used with permission. Client work is shown with my clients' brands, which belong to them.</p>
+    <p>You can share links to my pages. You can't reuse my content, my style or my brand assets as your own.</p>
+  </section>
+  <section class="hp-sec" id="links"><h2>other sites</h2>
+    <p>The site links to and embeds other services, like Instagram, Apple Music, HoneyBook, Wix checkout and my clients' websites. I'm not responsible for their content or how they handle your info, so check their terms too.</p>
+  </section>
+  <section class="hp-sec" id="liability"><h2>the legal bits</h2>
+    <p><b>As is.</b> The site is provided as is. I work hard to keep everything accurate and running, but I can't promise it will always be error-free or available.</p>
+    <p><b>Results.</b> My services, mentorship and digital goods aren't a guarantee of sales, followers, clients or income. Results depend on a lot of things outside my control.</p>
+    <p><b>Limit of liability.</b> To the fullest extent the law allows, Branded by Blair isn't liable for indirect or consequential damages from using the site or my services, and my total liability for any claim is limited to the amount you paid for the service involved.</p>
+    <p><b>Governing law.</b> These terms are governed by the laws of the State of Texas.</p>
+  </section>
+  <section class="hp-sec" id="changes"><h2>changes + contact</h2>
+    <p>I may update these terms from time to time. The date at the top shows when they last changed, and using the site after an update means you accept the new version.</p>
+    <p>Questions? Email <a href="mailto:info@brandedbyblair.com">info@brandedbyblair.com</a>.</p>
+  </section>
+</HelpPage>

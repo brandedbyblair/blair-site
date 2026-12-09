@@ -1,0 +1,74 @@
+---
+import HelpPage from '../components/HelpPage.astro';
+const cats = [
+  ['booking', 'booking + payment', [
+    ['how do i pay?', 'All services are paid in full before any work starts, either through my website or an official invoice. I take major debit and credit cards, Klarna and Afterpay. Klarna and Afterpay are third-party payment plans, so approval and payment schedules are between you and them.'],
+    ['do you take deposits or payment plans?', "Not for design services. The girls' trip is the one exception (50% to book, 50% before day 1). Payment plans are also available for the Booked & Branded mentorship."],
+    ['are refunds available?', "All sales are final once payment goes through. If you cancel, no refund is issued. If I cancel, you'll get a full or partial refund based on how much work is done."],
+    ['can i use a discount code?', "One code per order, applied at checkout. Codes can't be combined, added after checkout, or used on the girls' trip or the clique unless the promo says so."],
+  ]],
+  ['timelines', 'timelines + rush', [
+    ["what's the turnaround time?", "Most single design services take 2 to 14 business days. Packages take 4 to 6 weeks, the girls' trip runs 12 weeks, and websites are quoted at booking. Your timeline starts once your intake form and content are in the client portal, not when you pay. Weekends and U.S. + Bahamas holidays don't count."],
+    ['can i rush my order?', "Yes, for most single services: +$50 for 3 business days or +$100 for 24 hours. Logo suites and content kits can only rush to 3 business days (logo suites are +$250, or +$500 with brand guidelines). Websites, packages, e-books and the girls' trip can't be rushed. Rush fees are non-refundable once your project starts."],
+    ['what if my content is late?', 'Your forms and content are due within 7 days of booking. After that, a $50 late fee may apply or your project may be cancelled. If your content comes in late, your project moves to the next open spot in my schedule.'],
+  ]],
+  ['communication', 'communication', [
+    ['how do i reach you?', "Email is best: info@brandedbyblair.com. Studio hours are Monday to Friday, 11am to 6pm, and I reply within 1 to 2 business days. I'm offline on weekends and U.S. + Bahamas holidays."],
+    ['how will i get updates?', "Through your client portal and email. If anything shifts, like a high volume of orders, I'll reach out to you first. Unless your turnaround window has passed, there's no need to check in. That time goes right back into your design."],
+    ['what if i go quiet?', "If you're unresponsive for 14 to 21 days during an active project, a $100 restart fee applies. After 30 days of silence, your project closes with no refund and future bookings may be limited."],
+  ]],
+  ['files', 'revisions + files', [
+    ['how many revisions do i get?', 'Up to 3 rounds of small revisions per service, like colors, fonts or wording. Extra revisions are $15 each. Changing the layout or concept counts as a redesign, which is $50. Once final files are delivered, any new edits are billed as a redesign.'],
+    ['what files do i get?', "JPG and PNG for most services, with PDF on request. Logo suites come in PNG, JPG, PDF and SVG, plus a one-page logo usage guide. Editable source files (PSD, AI or Canva) aren't included unless your service says so. Proofs are watermarked until you approve them and pay in full."],
+    ['can i use my designs however i want?', "Once you've paid in full, yes, for your brand. I can share finished work in my portfolio and on social media unless we sign a separate copyright transfer agreement. Concepts you didn't pick stay mine."],
+    ['do you print my designs?', "No, every service is design only. Printing, production and shipping are on you, and I'm not responsible for printer errors or color differences."],
+  ]],
+  ['websites', 'websites', [
+    ['which platforms do you build on?', 'Shopify for online stores and Acuity for booking sites.'],
+    ['do i need my own account?', "Yes. You own your Shopify or Acuity account, plan, domain and apps, and you pay for them directly. You'll add me as a collaborator or staff member, and I'll never ask for your password or payment info."],
+    ['what happens after launch?', "You get a walkthrough video so you can run things on your own. Edits after launch are billed separately, and I'm not responsible for apps, themes or platform updates that change after launch."],
+  ]],
+  ['creative-direction', 'creative direction', [
+    ['what is creative direction, and who is it for?', "It's the plan behind your shoot. I map out the concept, styling, poses and shot flow so your photos come out cohesive and on brand. It's made for beauty, hair and lash brands who want elevated visuals without guessing their way through a shoot."],
+    ["what's included?", "Creative planning, moodboards, pose direction, styling coordination and a shoot outline. The number of outfit options and final looks depends on your package, and any add-ons are listed before you book. It's all about your shoot, so branding and graphic design are separate services."],
+    ['do you book the photographer, models or glam?', "No. Your photographer, models, glam and studio are booked and paid by you, and the creative direction fee covers the planning only. I'll help you find the right people, and I can recommend photographers if you don't have one yet."],
+    ['can i make changes?', 'Yes. After you review the outfit options and direction, we can adjust before the plan is final.'],
+    ['do you come on set?', 'On-set direction is available as an add-on if you want me there in real time.'],
+    ['how do i book?', "Fill out the creative direction inquiry form at least 1 month before your shoot date. Once you're approved, you'll pick your package and we'll get started. Not sure which package fits? Book a call and I'll point you to the right one."],
+  ]],
+  ['girls-trip', "the girls' trip", [
+    ["what is the girls' trip?", "My 12-week brand experience, and the most hands-on way to work with me. The full breakdown lives on the girls' trip page."],
+    ['how do i get a seat?', "It's application only, with 2 seats a quarter."],
+    ['how does payment work?', "A 50% non-refundable deposit holds your seat, and the other 50% is due before day 1. Klarna or Afterpay work if you're approved for the amount. Final files, your site launch and any live email or SMS flows are released once you've paid in full."],
+    ['is travel included?', 'First class includes my travel. Your photographer, models, glam and location are booked and paid by you.'],
+  ]],
+  ['clique', 'the clique', [
+    ['how does the clique work?', "It's a monthly design retainer with 5, 10, 15 or 20 graphics a month. There's a 3-month minimum, and approval is required. Every tier gets priority service, free rush and a monthly content brief, and the ride or die and the day one also get a 15-minute monthly planning call."],
+    ['what can i request?', 'Mix and match from email campaign design, mailer and thank you cards, website banners, Instagram reel covers, social media flyers, and product labels and mockups. You pick your graphics each month through your content brief.'],
+    ['when are payments due?', 'Your retainer renews on the 1st of each month, and payment is due by the 3rd. Late payments may delay your graphics or release your spot.'],
+    ['can i skip a month or roll over graphics?', "You get 1 skip per term with at least 7 days' notice. A second skip ends your retainer and releases your spot, and you'd start a new 3-month term to come back. Unused graphics don't roll over, so send your brief on time to get everything you paid for."],
+    ['are revisions included?', 'Up to 5 free revisions a month. Extra revisions are $15 each, and redesigns are $50.'],
+    ['how do i cancel?', "After your first 3 months, cancel with at least 7 days' notice before your next billing date. Unused graphics aren't refunded."],
+  ]],
+  ['mentorship', 'mentorship', [
+    ['who is Booked & Branded for?', "Designers who are newer to the business side. You don't need clients, a big following or years in business, but it's not a design or software course, so you should already be comfortable creating on your own. Use whatever program you like, like Photoshop or Affinity. If you need hands-on software help during the mentorship, I can only support Photoshop."],
+    ['what do we cover in the 6 weeks?', 'Six core areas: business foundations and positioning, marketing, brand strategy, portfolio development, client acquisition, and systems and client experience. Each week builds on the last, with weekly assignments so you put every lesson into practice while we\'re still in it.'],
+    ['is it group or 1:1?', "It's a group mentorship with weekly live sessions and direct feedback from me. Classes are recorded if you miss one (you're still responsible for the material and assignments), and you can text and send voice messages throughout the program. You'll get response times and boundaries during onboarding."],
+    ['will i see results?', "The program is built around implementation, so you'll make real changes during the 6 weeks. It's not a guarantee for sales, followers or clients, and no mentor can promise that. What I can promise is that you'll learn how to market yourself, show up confidently, create content that converts and position yourself for real opportunities. Your consistency + my blueprint = results."],
+    ['what happens after the 6 weeks?', 'You keep the resources and materials, and you become Booked & Branded alumni, with access to alumni-only offers.'],
+    ['how many spots are there, and are payment plans available?', 'Spots are limited and first come, first served so I can give everyone hands-on support. Payment plans are available: Klarna and Afterpay at checkout, or half now and half later.'],
+  ]],
+  ['digital-goods', 'digital goods', [
+    ['are digital products refundable?', 'No. Digital products are delivered instantly, so every sale is final.'],
+    ['how do i get my files?', "You'll get an email with your download link right after checkout. Save your files right away, since links expire after 30 days."],
+    ['can i edit the templates?', 'Yes. Most templates are editable in Canva unless the listing says otherwise, and instructions come with your download.'],
+    ['can i share or resell them?', "They're licensed for your own personal or business use, so sharing and reselling aren't allowed. The exception is a product that comes with resell rights, like the i'm just a girl planner."],
+  ]],
+];
+---
+<HelpPage title="faqs" h1="faqs" lead="everything you want to know before you book, all in one place. still have a question? email me and i'll get back to you within 1 to 2 business days." sections={cats.map(([id, t]) => [id, t])}>
+  {cats.map(([id, t, qs]) => (
+    <section class="hp-sec" id={id}><h2>{t}</h2><div class="qa">{qs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  ))}
+  <div class="hp-end"><div><h3>still wondering?</h3><p>send me a message and i'll point you in the right direction.</p></div><div class="ctas"><a href="/contact" class="btn btn-pink">contact me</a><a href="/book-a-call" class="btn btn-green">book a call</a></div></div>
+</HelpPage>

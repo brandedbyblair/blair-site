@@ -1,0 +1,34 @@
+---
+import HelpPage from '../components/HelpPage.astro';
+const secs = [['collect', 'what i collect'], ['use', 'how i use it'], ['share', 'who helps me run things'], ['storage', 'cookies + storage'], ['choices', 'your choices'], ['other', 'kids, safety + changes']];
+---
+<HelpPage title="privacy policy" h1="privacy" lead="what info i collect, why, and what you can do about it. no fine print games." updated="effective jan 1, 2027" sections={secs}>
+  <section class="hp-sec" id="collect"><h2>what i collect</h2>
+    <ul><li><b>When you join a list</b> (the group chat, waitlists or boarding lists): your email and, if you share it, your first name.</li>
+    <li><b>When you buy something:</b> your name, email, billing details and order info. Card and payment details go straight to the payment provider. I never see or store your full card number.</li>
+    <li><b>When you fill out an inquiry, application or intake form:</b> whatever you share about you and your brand.</li>
+    <li><b>When you browse:</b> basic technical info, like your browser, device and pages visited, which my hosting provider logs to keep the site running and secure.</li></ul>
+  </section>
+  <section class="hp-sec" id="use"><h2>how i use it</h2>
+    <ul><li>to deliver what you bought and run your project</li><li>to reply to your messages and applications</li><li>to send emails you signed up for, like studio updates, new spots and offers</li><li>to keep the site working, secure and improving</li><li>to meet tax, accounting and legal obligations</li></ul>
+    <p>I don't sell your personal info.</p>
+  </section>
+  <section class="hp-sec" id="share"><h2>who helps me run things</h2>
+    <p>I use trusted services that handle your info on my behalf:</p>
+    <ul><li><b>Wix:</b> store, checkout and order records</li><li><b>Klarna and Afterpay:</b> payment plans, if you choose them</li><li><b>Klaviyo:</b> email lists</li><li><b>HoneyBook:</b> inquiry forms, contracts, invoices and the client portal</li><li><b>Vercel:</b> website hosting</li><li><b>Instagram and Apple Music:</b> embedded posts and playlists, which may collect info under their own policies when they load</li></ul>
+    <p>I may also share info if the law requires it, or to protect my business, like during a payment dispute.</p>
+  </section>
+  <section class="hp-sec" id="storage"><h2>cookies + storage</h2>
+    <p>The site uses your browser's storage for small things, like remembering that you closed the quiz popup so it doesn't show again for 7 days, and keeping your checkout session working. Checkout and embedded content (Wix, Instagram, Apple Music) may set their own cookies.</p>
+    <p>You can clear or block cookies and site storage in your browser settings. Some parts of the site, like checkout, may not work without them.</p>
+  </section>
+  <section class="hp-sec" id="choices"><h2>your choices</h2>
+    <ul><li><b>Emails:</b> unsubscribe anytime with the link at the bottom of any email.</li><li><b>Your info:</b> email me to ask what I have on file, or to correct or delete it. Some records, like orders and invoices, have to be kept for tax and legal reasons.</li></ul>
+  </section>
+  <section class="hp-sec" id="other"><h2>kids, safety + changes</h2>
+    <p><b>Kids.</b> This site and my services are for adults. I don't knowingly collect info from anyone under 18.</p>
+    <p><b>Safety.</b> I use reputable providers and keep access limited, but no website or service can promise perfect security.</p>
+    <p><b>Changes.</b> I may update this policy. The date at the top shows when it last changed.</p>
+    <p>Questions? Email <a href="mailto:info@brandedbyblair.com">info@brandedbyblair.com</a>.</p>
+  </section>
+</HelpPage>

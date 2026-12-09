@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/help.css';
+const { title, h1, lead, updated = 'updated for 2027', sections = [], description } = Astro.props;
+---
+<Base title={`${title} | Branded by Blair`} description={description || lead}>
+  <section class="hp">
+    <div class="wrap">
+      <div class="hp-head"><h1>{h1}</h1><p>{lead}</p><span class="upd">{updated}</span></div>
+      <div class="hp-grid">
+        <nav class="toc" aria-label="on this page">{sections.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+        <div><slot /></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const links = [...document.querySelectorAll('.toc a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+    secs.forEach((s) => io.observe(s));
+  }
+  document.querySelectorAll('.qa details').forEach((d, _, all) => d.addEventListener('toggle', () => { if (d.open) all.forEach((o) => o !== d && o.closest('.qa') === d.closest('.qa') && (o.open = false)); }));
+</script>
