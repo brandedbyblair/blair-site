@@ -75,7 +75,8 @@
 
 /* product page */
 .pp{padding:56px 0 110px}
-.pp-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.pp-in{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:56px;align-items:start}
+.pp-copy{max-width:600px}
 .pp-media{position:sticky;top:110px}
 .pp-frame{position:relative;border:2.5px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--c);box-shadow:8px 8px 0 var(--ink);aspect-ratio:4/5}
 .gal-arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--ink);display:grid;place-items:center;padding-bottom:3px;transition:transform .2s,background .2s}
@@ -84,7 +85,7 @@
 .gal-arr.prev{left:14px}.gal-arr.next{right:14px}
 .gal-n{position:absolute;bottom:14px;right:14px;font:400 12px var(--f-pixel);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 10px}
 .thumbs{display:flex;gap:10px;margin-top:20px;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:thin}
-.thumbs button{flex:0 0 72px;height:90px;padding:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--c);opacity:.55;transition:opacity .2s,transform .2s}
+.thumbs button{flex:0 0 60px;height:75px;padding:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--c);opacity:.55;transition:opacity .2s,transform .2s}
 .thumbs button:hover{opacity:.85}
 .thumbs button.on{opacity:1;box-shadow:3px 3px 0 var(--ink);transform:translateY(-2px)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
@@ -177,8 +178,8 @@
   .pcard .go{display:none}
   .cta-band{padding:70px 0}
   .pp{padding:30px 0 120px}
-  .pp-in{grid-template-columns:1fr;gap:40px}
-  .pp-media{position:relative;top:0;width:100%;max-width:420px;margin:0 auto}
+  .pp-in{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pp-media{position:relative;top:0;width:100%;max-width:280px;margin:0 auto}
   .thumbs button{flex-basis:58px;height:72px}
   .gal-arr{width:36px;height:36px;font-size:20px}
   .pp-media .stk-pp{width:78px;right:-18px;top:-22px}
