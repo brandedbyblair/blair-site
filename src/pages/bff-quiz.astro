@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/quiz.css';
+---
+<Base title="the bff test | Branded by Blair" description="6 questions, 1 minute tops. find out where your brand should start.">
+  <section class="qz-page">
+    <div class="wrap">
+      <div class="qz-side l" aria-hidden="true"><span>no wrong answers</span><span>♡ bestie approved</span></div>
+      <div class="qz" id="quiz" data-focus="1"></div>
+      <div class="qz-side r" aria-hidden="true"><span>6 questions</span><span>1 min, tops</span></div>
+    </div>
+  </section>
+</Base>
+<style>
+.qz-page{padding:60px 0 120px;background:radial-gradient(circle,rgba(255,72,186,.18) 2px,transparent 2.5px) 0 0/26px 26px}
+.qz-page .wrap{display:grid;grid-template-columns:1fr minmax(0,680px) 1fr;gap:30px;align-items:center}
+.qz-page .qz{padding:10px 14px 20px}
+.qz-side{display:flex;flex-direction:column;gap:18px}
+.qz-side.l{align-items:flex-end}.qz-side.r{align-items:flex-start}
+.qz-side span{font:400 24px var(--f-hand);background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:8px 16px;box-shadow:4px 4px 0 var(--ink)}
+.qz-side.l span:nth-child(1){transform:rotate(-6deg)}.qz-side.l span:nth-child(2){transform:rotate(4deg);background:var(--pink-soft)}
+.qz-side.r span:nth-child(1){transform:rotate(5deg);background:var(--mint)}.qz-side.r span:nth-child(2){transform:rotate(-4deg);background:var(--yellow)}
+@media (max-width:1000px){.qz-page .wrap{grid-template-columns:1fr}.qz-side{display:none}.qz-page{padding:30px 0 80px}}
+</style>
+<script>
+  import { mountQuiz } from '../lib/quiz.js';
+  mountQuiz(document.getElementById('quiz'));
+</script>

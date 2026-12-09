@@ -1,0 +1,45 @@
+---
+import '../styles/quiz.css';
+---
+<dialog class="qpop" aria-label="the bff test" data-qpop>
+  <button class="qpop-x" type="button" aria-label="close" data-close>✕</button>
+  <div class="qz" data-qz></div>
+</dialog>
+<style>
+.qpop{border:0;padding:0;background:transparent;max-width:620px;width:calc(100% - 28px);max-height:calc(100dvh - 28px);overflow:visible}
+.qpop::backdrop{background:rgba(17,17,17,.55);backdrop-filter:blur(4px)}
+.qpop[open]{animation:qpopin .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes qpopin{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.qpop .qz{padding:6px 12px 16px;overflow-y:auto;max-height:calc(100dvh - 40px)}
+.qpop-x{position:absolute;top:-6px;right:0;z-index:5;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:var(--pink);color:#fff;font-size:18px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .25s}
+.qpop-x:hover{transform:rotate(90deg)}
+</style>
+<script>
+  import { mountQuiz } from '../lib/quiz.js';
+  const KEY = 'bbb-quiz-snooze', DAY = 864e5;
+  const d = document.querySelector('[data-qpop]');
+  const get = () => { try { return +localStorage.getItem(KEY) || 0; } catch { return 0; } };
+  const snooze = (days) => { try { localStorage.setItem(KEY, String(Date.now() + days * DAY)); } catch {} };
+  let mounted = false, shown = false;
+  const open = () => {
+    if (shown || !d || typeof d.showModal !== 'function' || get() > Date.now()) return;
+    shown = true;
+    if (!mounted) { mountQuiz(d.querySelector('[data-qz]'), { onDone: () => snooze(30) }); mounted = true; }
+    d.showModal();
+  };
+  const close = () => { if (d.open) { d.close(); } };
+  d?.addEventListener('close', () => { if (get() < Date.now()) snooze(7); });
+  d?.querySelector('[data-close]').addEventListener('click', close);
+  d?.addEventListener('click', (e) => { if (e.target === d) close(); });
+  // show after 10s, or once they've scrolled ~40% of the page, whichever comes first
+  if (get() <= Date.now()) {
+    const t = setTimeout(open, 10000);
+    const onScroll = () => { if (scrollY > (document.body.scrollHeight - innerHeight) * .4) { open(); removeEventListener('scroll', onScroll); clearTimeout(t); } };
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+  // any "take the bff quiz" link on the homepage opens the popup instead
+  document.querySelectorAll('a[href="/bff-quiz"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!d || typeof d.showModal !== 'function') return;
+    e.preventDefault(); shown = false; try { localStorage.removeItem(KEY); } catch {} open();
+  }));
+</script>
