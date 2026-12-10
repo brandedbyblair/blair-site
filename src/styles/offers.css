@@ -49,6 +49,13 @@
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:22px;position:relative}
 .steps::before{content:"";position:absolute;left:30px;right:calc((100% - (var(--n,5) - 1) * 22px) / var(--n,5) - 30px);top:29px;border-top:3px dashed var(--ink);z-index:0}
 .step{position:relative;z-index:1}
+.sec-h.center{justify-content:center;text-align:center}
+.steps.center{text-align:center}
+.steps.center::before{left:calc((100% - (var(--n,5) - 1) * 22px) / var(--n,5) / 2);right:calc((100% - (var(--n,5) - 1) * 22px) / var(--n,5) / 2)}
+.steps.center .num{margin:0 auto 20px}
+.of-cta-in.center{text-align:center}
+.of-cta-in.center p{margin-left:auto;margin-right:auto}
+.of-cta-in.center .ctas{justify-content:center}
 .step .num{width:60px;height:60px;border-radius:50%;border:2.5px solid var(--ink);background:var(--c,var(--pink));display:grid;place-items:center;font:400 22px var(--f-pixel);box-shadow:3px 3px 0 var(--ink);margin-bottom:20px;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .step:hover .num{transform:rotate(-12deg) scale(1.08)}
 .step h3{font-size:26px;margin-bottom:8px}
@@ -209,6 +216,9 @@
   .steps{grid-template-columns:1fr;gap:24px}
   .steps::before{left:29px;right:auto;top:30px;bottom:30px;border-top:0;border-left:3px dashed var(--ink)}
   .step{display:grid;grid-template-columns:60px 1fr;gap:0 18px}
+  .steps.center{text-align:left}
+  .steps.center::before{left:29px;right:auto}
+  .steps.center .num{margin:0 0 20px}
   .step .num{margin:0;grid-row:span 2}
   .step h3{font-size:22px;margin:6px 0 4px}
   .shoots{grid-template-columns:1fr 1fr;gap:14px}
