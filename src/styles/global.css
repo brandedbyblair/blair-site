@@ -88,3 +88,5 @@ section{position:relative}
 
 /* shared headline accent (outlined pop word) */
 .pop{display:inline-block;color:var(--pc,var(--pink));text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink);transform:rotate(-2deg)}
+
+button{color:inherit}
