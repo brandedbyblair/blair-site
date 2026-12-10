@@ -33,15 +33,24 @@ const marquee = Array(10).fill('allergic to boring');
           <a href="/book-a-call" class="btn btn-green">book a call</a>
         </div>
       </div>
-      <div class="hero-photo">
-        <div class="strip">
-          <div class="strip-photo"><img src={`${IMG}/blair-home-01.webp`} alt="Hannah, founder of Branded by Blair" width="560" height="700" /></div>
-          <div class="strip-side">
-            <span class="strip-title">hiii, i'm hannah!</span>
-            <span class="strip-heart" aria-hidden="true">♡</span>
-          </div>
-        </div>
-        <img class="pfp" src="/img/pfp-pink.webp" alt="" />
+      <div class="hero-art" data-art style="--c:var(--pink)">
+        <div class="art-blob" aria-hidden="true"></div>
+        <button class="head" type="button" data-head aria-label="tap to change hannah's colorway">
+          <img src="/img/char-pink.webp" alt="illustrated hannah, curly hair and cat-eye glasses" class="on" width="720" height="647" />
+          <img src="/img/char-cyan.webp" alt="" width="720" height="647" />
+          <img src="/img/char-green.webp" alt="" width="720" height="647" />
+          <img src="/img/char-yellow.webp" alt="" width="720" height="647" />
+        </button>
+        <span class="art-bubble">hiii, i'm hannah! <i>♡</i></span>
+        <a class="fold" href="/branding" style="--fc:var(--pink);--x:2%;--y:6%;--d:0s"><span class="fic"></span><span class="flab">branding</span></a>
+        <a class="fold" href="/websites" style="--fc:var(--cyan);--x:80%;--y:2%;--d:-1.2s"><span class="fic"></span><span class="flab">websites</span></a>
+        <a class="fold" href="/logo-design" style="--fc:var(--yellow);--x:0%;--y:62%;--d:-2.1s"><span class="fic"></span><span class="flab">logos</span></a>
+        <a class="fold" href="/packages" style="--fc:var(--green);--x:82%;--y:60%;--d:-.6s"><span class="fic"></span><span class="flab">packages</span></a>
+        <svg class="spark s1" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z" fill="#ff48ba"/></svg>
+        <svg class="spark s2" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z" fill="#96ff42"/></svg>
+        <svg class="spark s3" viewBox="0 0 7 6" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#00cdde"/></svg>
+        <svg class="spark s4" viewBox="0 0 7 6" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#ff48ba"/></svg>
+        <span class="tapme" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 1h2v6h1V5h2v2h1V6h2v2h1v5h-1v2H6v-1H5v-1H4v-1H3v-1H2V9h1V8h2z" fill="#fff" stroke="#111" stroke-width="1"/></svg><em>tap me</em></span>
       </div>
     </div>
   </section>
@@ -210,7 +219,7 @@ const marquee = Array(10).fill('allergic to boring');
 /* hero */
 .hero{padding:72px 0 100px;overflow:hidden;background:#fff}
 .hero-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
-.hero-photo{order:-1}
+.hero-art{order:-1}
 .hero h1{font-size:clamp(52px,6.8vw,104px)}
 .typed-wrap{white-space:nowrap}
 .typed{color:var(--wc,#ff48ba);text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink);transition:color .2s}
@@ -224,15 +233,33 @@ const marquee = Array(10).fill('allergic to boring');
 .micro{margin-top:24px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
 .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--ink);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.4}}
-.hero-photo{position:relative;justify-self:center;width:min(360px,100%)}
-.strip{display:grid;grid-template-columns:1fr 46px;align-items:stretch;gap:14px;background:#fff;border:2.5px solid var(--ink);padding:16px 12px 16px 16px;transform:rotate(2.5deg);box-shadow:12px 12px 0 var(--cyan),12px 12px 0 2.5px var(--ink)}
-.strip-photo{border:2px solid var(--ink);overflow:hidden;background:var(--pink-soft)}
-.strip-photo img{width:100%;height:auto;aspect-ratio:1100/1399;object-fit:cover;object-position:top;display:block}
-.strip-side{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:4px 0;height:0;min-height:100%;overflow:hidden}
-.strip-title{font:700 28px/1 var(--f-head);letter-spacing:-.04em;white-space:nowrap}
-.strip-heart{font-size:24px;color:var(--pink);writing-mode:horizontal-tb;line-height:1}
-.strip-cap{font:400 11px/1.2 var(--f-pixel);white-space:nowrap}
-.pfp{position:absolute;right:-48px;bottom:-30px;width:112px;height:112px;border-radius:50%;border:2.5px solid var(--ink);box-shadow:4px 5px 0 var(--ink);background:#fff;z-index:5;animation:bob 5s ease-in-out infinite}
+.hero-art{position:relative;justify-self:center;width:min(520px,100%);aspect-ratio:1/1}
+.art-blob{position:absolute;inset:12% 10% 8%;border-radius:50%;background-color:#fff;background-image:radial-gradient(var(--c) 24%,transparent 25%);background-size:30px 30px;border:2.5px solid var(--ink);box-shadow:10px 12px 0 var(--ink);transition:background-image .4s}
+.head{position:absolute;left:14%;top:12%;width:72%;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 88%;animation:tilt 3.4s ease-in-out infinite;filter:drop-shadow(6px 8px 0 rgba(17,17,17,.18))}
+.head img{display:block;width:100%;height:auto;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.head img:not(:first-child){position:absolute;inset:0}
+.head img:not(.on){opacity:0;transform:scale(.9) rotate(-6deg)}
+.head:hover{animation-duration:1.1s}
+.head.pop img.on{animation:headpop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes headpop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.art-bubble{position:absolute;right:-2%;top:30%;background:#fff;border:2.5px solid var(--ink);border-radius:22px 22px 22px 6px;padding:10px 18px;font:700 20px/1 var(--f-head);letter-spacing:-.03em;box-shadow:4px 5px 0 var(--ink);transform:rotate(4deg);z-index:3;white-space:nowrap}
+.art-bubble i{font-style:normal;color:var(--pink)}
+.fold{position:absolute;left:var(--x);top:var(--y);display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);z-index:4;animation:fbob 4.5s ease-in-out infinite;animation-delay:var(--d)}
+.fic{position:relative;width:74px;height:54px;margin-top:10px;background:var(--fc);border:2.5px solid var(--ink);border-radius:5px 12px 12px 12px;box-shadow:3px 4px 0 var(--ink);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.fic::before{content:"";position:absolute;left:-2.5px;top:-12px;width:34px;height:12px;background:var(--fc);border:2.5px solid var(--ink);border-bottom:0;border-radius:7px 7px 0 0}
+.flab{font:400 13px var(--f-pixel);background:#fff;border:2px solid var(--ink);border-radius:6px;padding:3px 8px}
+.fold:hover .fic{transform:translateY(-6px) rotate(-6deg)}
+.fold:hover .flab{background:var(--fc)}
+@keyframes fbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.spark{position:absolute;width:26px;image-rendering:pixelated;animation:twinkle 2.4s steps(2) infinite;z-index:2}
+.s1{left:30%;top:4%}.s2{right:10%;top:40%;width:20px;animation-delay:-.8s}.s3{left:6%;top:44%;width:22px;animation-delay:-1.4s}.s4{right:26%;bottom:6%;width:18px;animation-delay:-.4s}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.8)}}
+.tapme{position:absolute;right:18%;bottom:10%;display:flex;align-items:flex-end;gap:4px;z-index:5;pointer-events:none}
+.tapme svg{width:40px;animation:tap 1.2s ease-in-out infinite}
+.tapme em{font:400 15px var(--f-hand,cursive);font-style:normal;background:var(--yellow);border:2px solid var(--ink);padding:2px 8px;border-radius:8px;transform:rotate(-5deg)}
+@keyframes tap{50%{transform:translate(-4px,-6px)}}
+@media (prefers-reduced-motion:reduce){.head,.fold,.spark,.tapme svg{animation:none}}
 .photo-card{background:var(--pink);border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);max-width:500px}
 .photo-card.blue{background:var(--cyan);transform:rotate(-2deg)}
 .photo-card img{width:100%;height:auto}
@@ -391,11 +418,12 @@ const marquee = Array(10).fill('allergic to boring');
   .st-count b{font-size:1.35em}
   .st-book{order:1}.st-trip{order:3}
   .status-bar{gap:10px 26px}
-  .hero-photo{width:min(300px,82vw);margin-bottom:8px}
+  .hero-art{width:min(360px,92vw);margin-bottom:4px}
+  .fic{width:52px;height:38px}.fic::before{width:24px;height:9px;top:-9px}.flab{font-size:11px}
+  .art-bubble{font-size:15px;padding:8px 12px;right:-4%}
+  .tapme svg{width:30px}.tapme em{font-size:13px}
   .about-photo{width:min(270px,76vw)}
   .about-copy,.trip-copy{padding:28px 22px}
-  .pfp{left:-10px;width:96px;height:96px}
-  .strip-title{font-size:26px}
   .typed-wrap{white-space:normal}
   .hero h1{font-size:44px}
   .hero{padding:44px 0 80px}
@@ -403,6 +431,19 @@ const marquee = Array(10).fill('allergic to boring');
 </style>
 
 <script>
+  // hero character: tap to cycle colorways
+  {
+    const head = document.querySelector('[data-head]'), art = document.querySelector('[data-art]');
+    const tints = ['var(--pink)', 'var(--cyan)', 'var(--green)', 'var(--yellow)'];
+    let i = 0;
+    head?.addEventListener('click', () => {
+      const imgs = head.querySelectorAll('img');
+      imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on');
+      art.style.setProperty('--c', tints[i]);
+      head.classList.remove('pop'); void head.offsetWidth; head.classList.add('pop');
+      art.querySelector('.tapme')?.remove();
+    });
+  }
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
