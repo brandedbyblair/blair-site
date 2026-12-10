@@ -117,10 +117,14 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
   const nEl = gal.querySelector('[data-n]'), prev = gal.querySelector('[data-prev]'), next = gal.querySelector('[data-next]');
   const size = (u, w) => { if (!u.includes('static.wixstatic.com/media/')) return u; const base = u.split('/v1/')[0]; return `${base}/v1/fill/w_${w},h_${Math.round(w * 1.25)},al_c,q_85/${base.split('/').pop()}`; };
   let imgs = [], cur = 0;
+  const cache = new Map();
+  const preload = (u) => { if (!u || cache.has(u)) return cache.get(u); const im = new Image(); im.decoding = 'async'; im.src = u; const pr = im.decode().catch(() => {}); cache.set(u, pr); return pr; };
+  const near = (i, n, w) => { for (let d = 1; d <= n; d++) [i + d, i - d].forEach((k) => imgs.length > 1 && preload(size(imgs[(k + imgs.length) % imgs.length].url, w))); };
   const show = (i) => {
     if (!imgs.length) return;
     cur = (i + imgs.length) % imgs.length;
     main.src = size(imgs[cur].url, 1000);
+    near(cur, 1, 1000);
     nEl.textContent = `${cur + 1} / ${imgs.length}`;
     thumbs.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur));
     thumbs.children[cur]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
@@ -145,10 +149,14 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
   const lb = document.querySelector('[data-lb]'), lbImg = lb.querySelector('[data-lbimg]'), lbDots = lb.querySelector('[data-lbdots]');
   const lbP = lb.querySelector('[data-lbp]'), lbN = lb.querySelector('[data-lbn]');
   let li = 0;
-  const lbList = () => (imgs.length ? imgs.map((m) => size(m.url, 1600)) : [main.src]);
+  const LBW = innerWidth <= 760 ? 1000 : 1600;
+  const lbList = () => (imgs.length ? imgs.map((m) => size(m.url, LBW)) : [main.src]);
   const lbShow = (i) => {
     const list = lbList(); li = (i + list.length) % list.length;
-    lbImg.src = list[li]; lbImg.alt = `${main.alt} ${li + 1} of ${list.length}`;
+    const want = li, u = list[li];
+    Promise.race([preload(u), new Promise((r) => setTimeout(r, 250))]).then(() => { if (li === want) lbImg.src = u; });
+    lbImg.alt = `${main.alt} ${li + 1} of ${list.length}`;
+    if (imgs.length) near(li, 2, LBW);
     lbDots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('on', k === li));
   };
   const lbOpen = () => {
