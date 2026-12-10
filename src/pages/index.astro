@@ -42,14 +42,10 @@ const marquee = Array(10).fill('allergic to boring');
           <img src="/img/char-yellow.webp" alt="" width="720" height="647" />
         </button>
         <span class="art-bubble">hiii, i'm hannah! <i>♡</i></span>
-        <a class="fold" href="/branding" style="--fc:var(--pink);--x:2%;--y:6%;--d:0s"><span class="fic"></span><span class="flab">branding</span></a>
-        <a class="fold" href="/websites" style="--fc:var(--cyan);--x:80%;--y:2%;--d:-1.2s"><span class="fic"></span><span class="flab">websites</span></a>
-        <a class="fold" href="/logo-design" style="--fc:var(--yellow);--x:0%;--y:62%;--d:-2.1s"><span class="fic"></span><span class="flab">logos</span></a>
-        <a class="fold" href="/packages" style="--fc:var(--green);--x:82%;--y:60%;--d:-.6s"><span class="fic"></span><span class="flab">packages</span></a>
         <svg class="spark s1" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z" fill="#ff48ba"/></svg>
-        <svg class="spark s2" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z" fill="#96ff42"/></svg>
+        <img class="hstk hs1" src="/brand/cloud.svg" alt="" />
+        <img class="hstk hs2" src="/brand/smiley.svg" alt="" />
         <svg class="spark s3" viewBox="0 0 7 6" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#00cdde"/></svg>
-        <svg class="spark s4" viewBox="0 0 7 6" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#ff48ba"/></svg>
         <span class="tapme" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 1h2v6h1V5h2v2h1V6h2v2h1v5h-1v2H6v-1H5v-1H4v-1H3v-1H2V9h1V8h2z" fill="#fff" stroke="#111" stroke-width="1"/></svg><em>tap me</em></span>
       </div>
     </div>
@@ -255,11 +251,15 @@ const marquee = Array(10).fill('allergic to boring');
 .spark{position:absolute;width:26px;image-rendering:pixelated;animation:twinkle 2.4s steps(2) infinite;z-index:2}
 .s1{left:30%;top:4%}.s2{right:10%;top:40%;width:20px;animation-delay:-.8s}.s3{left:6%;top:44%;width:22px;animation-delay:-1.4s}.s4{right:26%;bottom:6%;width:18px;animation-delay:-.4s}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.8)}}
+.hstk{position:absolute;z-index:4;height:auto;filter:drop-shadow(3px 4px 0 rgba(17,17,17,.9));animation:hstk 4.5s ease-in-out infinite}
+.hs1{width:32%;left:-6%;bottom:6%;--r:-8deg}
+.hs2{width:18%;right:4%;top:2%;--r:12deg;animation-delay:-2s}
+@keyframes hstk{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(calc(var(--r) + 4deg)) translateY(-8px)}}
 .tapme{position:absolute;right:18%;bottom:10%;display:flex;align-items:flex-end;gap:4px;z-index:5;pointer-events:none}
 .tapme svg{width:40px;animation:tap 1.2s ease-in-out infinite}
 .tapme em{font:400 15px var(--f-hand,cursive);font-style:normal;background:var(--yellow);border:2px solid var(--ink);padding:2px 8px;border-radius:8px;transform:rotate(-5deg)}
 @keyframes tap{50%{transform:translate(-4px,-6px)}}
-@media (prefers-reduced-motion:reduce){.head,.fold,.spark,.tapme svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.head,.hstk,.spark,.tapme svg{animation:none}}
 .photo-card{background:var(--pink);border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);max-width:500px}
 .photo-card.blue{background:var(--cyan);transform:rotate(-2deg)}
 .photo-card img{width:100%;height:auto}
@@ -420,7 +420,6 @@ const marquee = Array(10).fill('allergic to boring');
   .status-bar{gap:10px 26px}
   .hero-art{width:min(310px,84vw);margin:-6px auto 2px}
   .hero-in{gap:0}
-  .fic{width:52px;height:38px}.fic::before{width:24px;height:9px;top:-9px}.flab{font-size:11px}
   .art-bubble{font-size:15px;padding:8px 12px;right:-4%}
   .tapme svg{width:30px}.tapme em{font-size:13px}
   .about-photo{width:min(270px,76vw)}
