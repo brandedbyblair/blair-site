@@ -31,6 +31,13 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
           </div>
           <div class="thumbs" data-thumbs></div>
         </div>
+        <dialog class="lb" data-lb aria-label="product photos">
+          <button class="lb-x" type="button" data-lbx aria-label="close">×</button>
+          <div class="lb-stage" data-lbstage><img data-lbimg alt="" /></div>
+          <button class="lb-arr prev" type="button" data-lbp aria-label="previous image">‹</button>
+          <button class="lb-arr next" type="button" data-lbn aria-label="next image">›</button>
+          <div class="lb-dots" data-lbdots></div>
+        </dialog>
 
         <div class="pp-copy">
           <h1>{s.name}</h1>
@@ -133,6 +140,37 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
   let sx = null;
   main.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
   main.addEventListener('touchend', (e) => { if (sx == null || imgs.length < 2) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+
+  // ---- lightbox ----
+  const lb = document.querySelector('[data-lb]'), lbImg = lb.querySelector('[data-lbimg]'), lbDots = lb.querySelector('[data-lbdots]');
+  const lbP = lb.querySelector('[data-lbp]'), lbN = lb.querySelector('[data-lbn]');
+  let li = 0;
+  const lbList = () => (imgs.length ? imgs.map((m) => size(m.url, 1600)) : [main.src]);
+  const lbShow = (i) => {
+    const list = lbList(); li = (i + list.length) % list.length;
+    lbImg.src = list[li]; lbImg.alt = `${main.alt} ${li + 1} of ${list.length}`;
+    lbDots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('on', k === li));
+  };
+  const lbOpen = () => {
+    const list = lbList(), many = list.length > 1;
+    lbDots.innerHTML = many ? list.map((_, k) => `<button type="button" aria-label="image ${k + 1}"></button>`).join('') : '';
+    lbDots.querySelectorAll('button').forEach((d, k) => d.addEventListener('click', () => lbShow(k)));
+    [lbP, lbN].forEach((b) => (b.hidden = !many));
+    lbShow(imgs.length ? cur : 0);
+    lb.showModal(); document.documentElement.style.overflow = 'hidden';
+  };
+  const lbClose = () => { lb.close(); };
+  lb.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (imgs.length) show(li); });
+  main.style.cursor = 'zoom-in';
+  main.addEventListener('click', lbOpen);
+  lb.querySelector('[data-lbx]').addEventListener('click', lbClose);
+  lbP.addEventListener('click', () => lbShow(li - 1));
+  lbN.addEventListener('click', () => lbShow(li + 1));
+  lb.querySelector('[data-lbstage]').addEventListener('click', (e) => { if (e.target !== lbImg) lbClose(); });
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') lbShow(li - 1); if (e.key === 'ArrowRight') lbShow(li + 1); });
+  let lx = null;
+  lb.addEventListener('touchstart', (e) => (lx = e.touches[0].clientX), { passive: true });
+  lb.addEventListener('touchend', (e) => { if (lx == null) return; const dx = e.changedTouches[0].clientX - lx; if (Math.abs(dx) > 40 && lbList().length > 1) lbShow(li + (dx < 0 ? 1 : -1)); lx = null; });
 
   // ---- options ----
   const pretty = (t) => t.replace(/\?$/, '').toLowerCase();
