@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { cover } from '../data/media.js';
 const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
 const logos = ['monaleo','kash-hair-collective','mariah-the-scientist','allure','kluxeallure','playhouse-hair','sew-vain-beauty','shevault','velisse-hair','vanity-strands','her-haus-of-hair'];
 const vibs = [
@@ -18,6 +19,17 @@ const facts = [
   ['2000s barbie girl at heart (bratz still eats tho)','💅'],
   ['me + anything pink = meant to be','🎀'],
   ['pretty little liars is my comfort show','📺'],
+];
+const stages = [
+  { n:'01', title:'just getting started', meta:'packages from $500', bg:'var(--pink)', href:'/packages', cta:'see the packages',
+    line:'new brand, big plans, zero visuals.', text:"a package gets you the whole look at once, so your logo, socials, packaging and site all match from day one.",
+    gets:['logo suite','brand board','launch flyers','packaging pieces','website'], imgs:['beauty-bae-package','lash-bae-package','hair-bae-package'] },
+  { n:'02', title:'ready for an upgrade', meta:'logos from $900 · sites from $950', bg:'var(--cyan)', href:'/services', cta:'see all services',
+    line:"the brand works. the look hasn't caught up.", text:'websites, logo suites and à la carte pieces to close the gap, without starting over from scratch.',
+    gets:['shopify sites','logo suites','labels + boxes','mailers','email campaigns'], imgs:['logo-branding-suite','shopify-website-revamp','mailer-box-design'] },
+  { n:'03', title:'ready to relaunch', meta:'application only', bg:'var(--green)', href:'/the-girls-trip', cta:"apply for the girls' trip",
+    line:'a whole new look, and a launch to match.', text:'a full rebrand, a creative direction plan and the option to spend 48 hours with me bringing it all to life. my flagship.',
+    gets:['full rebrand','creative direction','shoot day','launch plan','48 hours with me'], imgs:['branded-bae-package','content-kit','shopify-website-design-new-build'] },
 ];
 const marquee = Array(10).fill('allergic to boring');
 ---
@@ -61,37 +73,39 @@ const marquee = Array(10).fill('allergic to boring');
     <div class="mq-band"><div class="track">{[...marquee,...marquee].map(t => <span>{t}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.1 1.6-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#111"/></svg></span>)}</div></div>
   </section>
 
-  <!-- which girl -->
+  <!-- which girl: stacking stages -->
   <section class="girls">
     <img src="/brand/squiggle.svg" alt="" class="stk stk-squig" loading="lazy" />
     <div class="wrap">
       <div class="girls-head">
-        <h2>which girl<br/><span class="pop" style="--pc:var(--green)">are you?</span></h2>
-        <p>every brand is at a different stage. find yours and i'll show you where to start.</p>
+        <h2>which girl <span class="pop" style="--pc:var(--green)">are you?</span></h2>
+        <p>every brand is at a different stage. scroll to find yours.</p>
       </div>
-      <div class="cards3">
-        <a href="/packages" class="gcard" style="--bg:var(--pink)">
-          <span class="num">01</span><h3>just getting started</h3>
-          <p>new brand, big plans, zero visuals? a package gets you the whole look at once: logo, brand board and the pieces you'll actually use.</p>
-          <span class="go">see the packages →</span>
-        </a>
-        <a href="/services" class="gcard" style="--bg:var(--cyan)">
-          <span class="num">02</span><h3>ready for an upgrade</h3>
-          <p>the brand works, but the look hasn't caught up to where you are. websites, logo suites and à la carte pieces to close the gap.</p>
-          <span class="go">see all services →</span>
-        </a>
-        <a href="/the-girls-trip" class="gcard" style="--bg:var(--green)">
-          <span class="num">03</span><h3>ready to relaunch</h3>
-          <p>a whole new look, a creative direction plan and the option to spend 48 hours with me bringing it to life. my flagship, application only.</p>
-          <span class="go">apply for the girls' trip →</span>
-        </a>
+      <div class="stack">
+        {stages.map((st, i) => (
+          <article class="stage" style={`--i:${i};--bg:${st.bg}`}>
+            <a href={st.href} class="stg-bar">
+              <span class="stg-n">{st.n}</span><h3>{st.title}</h3><span class="stg-meta px">{st.meta}</span>
+            </a>
+            <div class="stg-body">
+              <div class="fan" aria-hidden="true">
+                {st.imgs.map((m) => <img src={cover(m, 520)} alt="" loading="lazy" />)}
+              </div>
+              <div class="stg-copy">
+                <p class="stg-line">{st.line}</p>
+                <p>{st.text}</p>
+                <ul class="gets">{st.gets.map((g) => <li>{g}</li>)}</ul>
+                <a href={st.href} class="btn btn-ink">{st.cta} <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- logos -->
   <section class="logos">
-    <p class="logos-lbl px">brands i've designed for</p>
     <div class="logo-row"><div class="logo-track">{[...logos,...logos].map(l => <img src={`${IMG}/blair-logo-${l}.png`} alt="" loading="lazy" />)}</div></div>
   </section>
 
@@ -283,21 +297,44 @@ const marquee = Array(10).fill('allergic to boring');
 .stk{position:absolute;pointer-events:none;z-index:4;height:auto;--rot:0deg;transform:rotate(var(--rot));animation:stkfloat 4.5s ease-in-out infinite}
 @keyframes stkfloat{0%,100%{transform:rotate(var(--rot)) translateY(0)}50%{transform:rotate(calc(var(--rot) + 3deg)) translateY(-8px)}}
 .stk-allergic{width:190px;top:-62px;right:5vw;--rot:8deg}
-.stk-squig{width:96px;top:120px;left:6vw;--rot:-12deg;animation-delay:-1.5s}
+.stk-squig{width:84px;top:34px;right:4vw;left:auto;--rot:-12deg;animation-delay:-1.5s}
 .stk-cloud{width:210px;top:-70px;left:4vw;--rot:-6deg;animation-delay:-2s}
 .stk-keys{width:210px;bottom:-56px;right:-28px;--rot:-7deg;animation-delay:-.8s}
 .stk-inline{display:inline-block;width:.7em;height:auto;vertical-align:middle;transform:rotate(12deg);margin-left:.08em}
 @media (prefers-reduced-motion:reduce){.stk{animation:none}}
-.girls-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:48px}
-.girls-head h2{font-size:clamp(48px,6vw,88px)}
-.girls-head p{max-width:420px;font-size:18px}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.gcard{background:var(--bg);border:2px solid var(--ink);border-radius:var(--radius);padding:30px 28px 28px;text-decoration:none;display:flex;flex-direction:column;gap:14px;min-height:340px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;box-shadow:0 8px 0 var(--ink)}
-.gcard:nth-child(2){transform:translateY(28px)}
-.gcard:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:8px 16px 0 var(--ink)}
-.gcard:nth-child(2):hover{transform:translateY(18px) rotate(1.5deg)}
-.gcard h3{font-size:34px}
-.num{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;font-weight:700;font-size:15px}
+.girls-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.girls-head h2{font-size:clamp(48px,6vw,88px);line-height:.95}
+.girls-head p{max-width:280px;font-size:17px;margin:0 0 8px}
+.stack{display:flex;flex-direction:column;gap:16vh}
+.stage{position:sticky;top:calc(96px + var(--i) * 66px);background:#fff;border:2px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 10px 0 var(--ink),0 24px 50px rgba(0,0,0,.12)}
+.stg-bar{display:flex;align-items:center;gap:16px;height:66px;padding:0 24px;background:var(--bg);border-bottom:2px solid var(--ink);text-decoration:none;color:var(--ink)}
+.stg-bar h3{font-size:clamp(22px,2.3vw,30px);flex:1;margin:0}
+.stg-n{width:38px;height:38px;flex:none;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;font-weight:700;font-size:14px}
+.stg-meta{font-size:13px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.stg-body{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:40px 48px 46px;min-height:min(440px,60vh);background:radial-gradient(circle at 18% 50%,color-mix(in srgb,var(--bg) 35%,#fff) 0 38%,#fff 39%)}
+.fan{position:relative;height:340px}
+.fan img{position:absolute;top:50%;left:50%;width:46%;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--ink);border-radius:16px;background:#fff;box-shadow:6px 8px 0 var(--ink);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.fan img:nth-child(1){transform:translate(-112%,-46%) rotate(-10deg)}
+.fan img:nth-child(2){transform:translate(-50%,-54%) rotate(2deg);z-index:2}
+.fan img:nth-child(3){transform:translate(12%,-44%) rotate(11deg)}
+.stage:hover .fan img:nth-child(1){transform:translate(-122%,-48%) rotate(-14deg)}
+.stage:hover .fan img:nth-child(2){transform:translate(-50%,-60%) rotate(0deg)}
+.stage:hover .fan img:nth-child(3){transform:translate(22%,-46%) rotate(15deg)}
+.stg-line{font-family:'Helvetica Neue',Inter,Arial,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(26px,2.6vw,36px);line-height:1.05;margin:0 0 14px}
+.stg-copy>p:not(.stg-line){font-size:17px;margin:0 0 18px;max-width:440px}
+.gets{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:8px}
+.gets li{font-size:13.5px;font-weight:600;border:2px solid var(--ink);border-radius:99px;padding:6px 13px;background:color-mix(in srgb,var(--bg) 30%,#fff)}
+@media (max-width:860px){
+  .stack{gap:12vh}
+  .stage{top:calc(84px + var(--i) * 56px)}
+  .stg-bar{height:56px;padding:0 14px;gap:10px}
+  .stg-n{width:30px;height:30px;font-size:12px}
+  .stg-meta{display:none}
+  .stg-body{grid-template-columns:1fr;gap:18px;padding:22px 20px 26px;min-height:0;background:#fff}
+  .fan{height:170px}
+  .fan img{width:36%;box-shadow:4px 5px 0 var(--ink)}
+  .stg-copy>p:not(.stg-line){font-size:15.5px}
+}
 .go{margin-top:auto;font-weight:600;font-size:15px}
 
 /* logos */
