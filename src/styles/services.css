@@ -23,12 +23,6 @@
 .price-pill{color:var(--ink);font:400 16px var(--f-pixel);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
 .arrow{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:24px;flex-shrink:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .2s}
 .mrow:hover .arrow{transform:rotate(-45deg);background:var(--ink);color:#fff}
-.fan{position:absolute;right:calc(max(4vw,(100vw - 1240px)/2) + 330px);top:50%;width:120px;height:150px;pointer-events:none;z-index:1}
-.fan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);opacity:0;transform:translateY(-30%) rotate(0) scale(.6);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s;background:#fff}
-.mrow:hover .fan img{opacity:1}
-.mrow:hover .fan img:nth-child(1){transform:translate(-70%,-50%) rotate(-12deg)}
-.mrow:hover .fan img:nth-child(2){transform:translate(0,-58%) rotate(2deg)}
-.mrow:hover .fan img:nth-child(3){transform:translate(70%,-48%) rotate(14deg)}
 .mrow.trip{background:var(--ink);color:#fff}
 .mrow.trip::before{background:var(--pink)}
 .mrow.trip .arrow{color:var(--ink)}
@@ -54,14 +48,12 @@
 .group-h .count{font:400 14px var(--f-pixel);border:2px solid var(--ink);border-radius:999px;padding:5px 12px;background:#fff}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px}
 .pcard{display:flex;flex-direction:column;text-decoration:none;position:relative}
-.pcard .cov{position:relative;aspect-ratio:4/5;border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--c,var(--pink-soft));box-shadow:0 8px 0 var(--ink);transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s}
-.pcard .cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
-.pcard:hover .cov{transform:translateY(-8px) rotate(var(--tilt,-1.5deg));box-shadow:8px 16px 0 var(--ink)}
-.pcard:nth-child(even):hover .cov{--tilt:1.5deg}
-.pcard:hover .cov img{transform:scale(1.05)}
-.pcard .tag{position:absolute;top:14px;left:14px;z-index:2;font:600 13px/1 var(--f-body);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 11px;box-shadow:2px 2px 0 var(--ink)}
-.pcard .meta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:20px}
-.pcard h3{font-size:26px;letter-spacing:-.03em}
+.pcard .cov{position:relative;aspect-ratio:4/5;overflow:hidden;background:#f4f4f4}
+.pcard .cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.pcard:hover .cov img{transform:scale(1.04)}
+.pcard .tag{position:absolute;top:12px;left:12px;z-index:2;font:600 12px/1 var(--f-body);background:#fff;border-radius:999px;padding:6px 10px}
+.pcard .meta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-top:16px}
+.pcard h3{font-size:21px;letter-spacing:-.02em}
 .pcard .from{font:400 15px var(--f-pixel);white-space:nowrap}
 .pcard .go{font-weight:600;font-size:15px;margin-top:8px;display:inline-flex;gap:6px;align-self:center}
 .pcard:hover .go{color:var(--pink-deep)}
@@ -78,16 +70,16 @@
 .pp-in{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:56px;align-items:start}
 .pp-copy{max-width:600px}
 .pp-media{position:sticky;top:110px}
-.pp-frame{position:relative;border:2.5px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--c);box-shadow:8px 8px 0 var(--ink);aspect-ratio:4/5}
-.gal-arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--ink);display:grid;place-items:center;padding-bottom:3px;transition:transform .2s,background .2s}
-.gal-arr:hover{background:var(--c);transform:translateY(-50%) scale(1.08)}
+.pp-frame{position:relative;overflow:hidden;background:#f4f4f4;aspect-ratio:4/5}
+.gal-arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:24px;line-height:1;cursor:pointer;color:var(--ink);display:grid;place-items:center;padding-bottom:3px;transition:transform .2s,background .2s}
+.gal-arr:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
 .gal-arr[hidden],.gal-n[hidden]{display:none}
 .gal-arr.prev{left:14px}.gal-arr.next{right:14px}
-.gal-n{position:absolute;bottom:14px;right:14px;font:400 12px var(--f-pixel);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 10px}
+.gal-n{position:absolute;bottom:12px;right:12px;font:400 12px var(--f-pixel);background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px}
 .thumbs{display:flex;gap:10px;margin-top:20px;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:thin}
-.thumbs button{flex:0 0 60px;height:75px;padding:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--c);opacity:.55;transition:opacity .2s,transform .2s}
+.thumbs button{flex:0 0 60px;height:75px;padding:0;border:0;border-radius:0;overflow:hidden;cursor:pointer;background:#f4f4f4;opacity:.5;transition:opacity .2s,transform .2s}
 .thumbs button:hover{opacity:.85}
-.thumbs button.on{opacity:1;box-shadow:3px 3px 0 var(--ink);transform:translateY(-2px)}
+.thumbs button.on{opacity:1;box-shadow:inset 0 -3px 0 var(--ink)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .pp-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .pp-media .stk-pp{position:absolute;width:110px;right:-34px;top:-34px;z-index:3;--rot:12deg}
@@ -151,7 +143,6 @@
 .mbar{display:none}
 
 @media (max-width:1100px){
-  .fan{display:none}
   .notes{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
@@ -170,7 +161,6 @@
   .gtk{padding:80px 0}
   .notes{grid-template-columns:1fr;gap:20px}
   .pgrid{grid-template-columns:1fr 1fr;gap:26px 14px}
-  .pcard .cov{border-radius:16px;box-shadow:0 5px 0 var(--ink)}
   .pcard .tag{font-size:11px;padding:5px 8px;top:9px;left:9px}
   .pcard h3{font-size:18px}
   .pcard .meta{gap:4px;margin-top:12px}

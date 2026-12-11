@@ -9,7 +9,6 @@ import '../styles/services.css';
 const shop = Object.entries(categories).filter(([, c]) => !c.hidden).map(([key, c]) => ({
   href: c.path, title: c.title, blurb: c.blurb, color: c.color,
   price: `from ${money(fromPrice(key))}`, ids: byCat(key).map((s) => s.id),
-  fan: byCat(key).slice(0, 3).map((s) => cover(s.slug, 240)),
 }));
 const rows = [
   ...shop,
@@ -40,7 +39,6 @@ const rows = [
           <span class="price-pill" data-min-ids={r.ids?.join(',')}>{r.price}</span>
           <span class="arrow" aria-hidden="true">→</span>
         </span>
-        {r.fan && <span class="fan" aria-hidden="true">{r.fan.map((src) => <img src={src} alt="" loading="lazy" />)}</span>}
       </a>
     ))}
   </nav>
