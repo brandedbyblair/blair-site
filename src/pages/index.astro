@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { cover } from '../data/media.js';
 const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
 const logos = ['monaleo','kash-hair-collective','mariah-the-scientist','allure','kluxeallure','playhouse-hair','sew-vain-beauty','shevault','velisse-hair','vanity-strands','her-haus-of-hair'];
 const vibs = [
@@ -21,15 +20,15 @@ const facts = [
   ['pretty little liars is my comfort show','📺'],
 ];
 const stages = [
-  { n:'01', title:'just getting started', meta:'packages from $500', bg:'var(--pink)', href:'/packages', cta:'see the packages',
+  { n:'01', title:'just getting started', meta:'from $500', bg:'var(--pink)', href:'/packages', cta:'see the packages',
     line:'new brand, big plans, zero visuals.', text:"a package gets you the whole look at once, so your logo, socials, packaging and site all match from day one.",
-    gets:['logo suite','brand board','launch flyers','packaging pieces','website'], imgs:['beauty-bae-package','lash-bae-package','hair-bae-package'] },
-  { n:'02', title:'ready for an upgrade', meta:'logos from $900 · sites from $950', bg:'var(--cyan)', href:'/services', cta:'see all services',
+    gets:['logo suite','brand board','launch flyers','packaging pieces','website'] },
+  { n:'02', title:'ready for an upgrade', meta:'from $60', bg:'var(--cyan)', href:'/services', cta:'see all services',
     line:"the brand works. the look hasn't caught up.", text:'websites, logo suites and à la carte pieces to close the gap, without starting over from scratch.',
-    gets:['shopify sites','logo suites','labels + boxes','mailers','email campaigns'], imgs:['logo-branding-suite','shopify-website-revamp','mailer-box-design'] },
-  { n:'03', title:'ready to relaunch', meta:'application only', bg:'var(--green)', href:'/the-girls-trip', cta:"apply for the girls' trip",
+    gets:['shopify sites','logo suites','labels + boxes','mailers','email campaigns'] },
+  { n:'03', title:'ready to relaunch', meta:'apply', bg:'var(--green)', href:'/the-girls-trip', cta:"apply for the girls' trip",
     line:'a whole new look, and a launch to match.', text:'a full rebrand, a creative direction plan and the option to spend 48 hours with me bringing it all to life. my flagship.',
-    gets:['full rebrand','creative direction','shoot day','launch plan','48 hours with me'], imgs:['branded-bae-package','content-kit','shopify-website-design-new-build'] },
+    gets:['full rebrand','creative direction','shoot day','launch plan','48 hours with me'] },
 ];
 const marquee = Array(10).fill('allergic to boring');
 ---
@@ -84,20 +83,12 @@ const marquee = Array(10).fill('allergic to boring');
       <div class="stack">
         {stages.map((st, i) => (
           <article class="stage" style={`--i:${i};--bg:${st.bg}`}>
-            <a href={st.href} class="stg-bar">
-              <span class="stg-n">{st.n}</span><h3>{st.title}</h3><span class="stg-meta px">{st.meta}</span>
-            </a>
-            <div class="stg-body">
-              <div class="fan" aria-hidden="true">
-                {st.imgs.map((m) => <img src={cover(m, 520)} alt="" loading="lazy" />)}
-              </div>
-              <div class="stg-copy">
-                <p class="stg-line">{st.line}</p>
-                <p>{st.text}</p>
-                <ul class="gets">{st.gets.map((g) => <li>{g}</li>)}</ul>
-                <a href={st.href} class="btn btn-ink">{st.cta} <span aria-hidden="true">→</span></a>
-              </div>
-            </div>
+            <div class="stg-stamp" aria-hidden="true"><b>{st.n}</b><span>{st.meta}</span></div>
+            <h3>{st.title}</h3>
+            <p class="stg-line">{st.line}</p>
+            <p class="stg-text">{st.text}</p>
+            <ul class="gets">{st.gets.map((g) => <li>{g}</li>)}</ul>
+            <a href={st.href} class="btn btn-ink">{st.cta} <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
@@ -303,38 +294,30 @@ const marquee = Array(10).fill('allergic to boring');
 .stk-keys{width:210px;bottom:-56px;right:-28px;--rot:-7deg;animation-delay:-.8s}
 .stk-inline{display:inline-block;width:.7em;height:auto;vertical-align:middle;transform:rotate(12deg);margin-left:.08em}
 @media (prefers-reduced-motion:reduce){.stk{animation:none}}
-.girls-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-.girls-head h2{font-size:clamp(48px,6vw,88px);line-height:.95}
-.girls-head p{max-width:280px;font-size:17px;margin:0 0 8px}
-.stack{display:flex;flex-direction:column;gap:16vh}
-.stage{position:sticky;top:calc(96px + var(--i) * 66px);background:#fff;border:2px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 10px 0 var(--ink),0 24px 50px rgba(0,0,0,.12)}
-.stg-bar{display:flex;align-items:center;gap:16px;height:66px;padding:0 24px;background:var(--bg);border-bottom:2px solid var(--ink);text-decoration:none;color:var(--ink)}
-.stg-bar h3{font-size:clamp(22px,2.3vw,30px);flex:1;margin:0}
-.stg-n{width:38px;height:38px;flex:none;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;font-weight:700;font-size:14px}
-.stg-meta{font-size:13px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:6px 12px;white-space:nowrap}
-.stg-body{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:40px 48px 46px;min-height:min(440px,60vh);background:radial-gradient(circle at 18% 50%,color-mix(in srgb,var(--bg) 35%,#fff) 0 38%,#fff 39%)}
-.fan{position:relative;height:340px}
-.fan img{position:absolute;top:50%;left:50%;width:46%;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--ink);border-radius:16px;background:#fff;box-shadow:6px 8px 0 var(--ink);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-.fan img:nth-child(1){transform:translate(-112%,-46%) rotate(-10deg)}
-.fan img:nth-child(2){transform:translate(-50%,-54%) rotate(2deg);z-index:2}
-.fan img:nth-child(3){transform:translate(12%,-44%) rotate(11deg)}
-.stage:hover .fan img:nth-child(1){transform:translate(-122%,-48%) rotate(-14deg)}
-.stage:hover .fan img:nth-child(2){transform:translate(-50%,-60%) rotate(0deg)}
-.stage:hover .fan img:nth-child(3){transform:translate(22%,-46%) rotate(15deg)}
-.stg-line{font-family:'Helvetica Neue',Inter,Arial,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(26px,2.6vw,36px);line-height:1.05;margin:0 0 14px}
-.stg-copy>p:not(.stg-line){font-size:17px;margin:0 0 18px;max-width:440px}
-.gets{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:8px}
-.gets li{font-size:13.5px;font-weight:600;border:2px solid var(--ink);border-radius:99px;padding:6px 13px;background:color-mix(in srgb,var(--bg) 30%,#fff)}
+.girls-head{text-align:center;margin:0 auto 56px;max-width:760px}
+.girls-head h2{font-size:clamp(48px,6vw,88px);line-height:.95;margin:0 0 16px}
+.girls-head p{font-size:18px;margin:0}
+.stack{display:flex;flex-direction:column;gap:20vh;max-width:980px;margin:0 auto;padding-bottom:4vh}
+.stage{position:sticky;top:calc(118px + var(--i) * 24px);background:var(--bg);border:2.5px solid var(--ink);border-radius:0;box-shadow:10px 10px 0 var(--ink);min-height:min(520px,66vh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 56px 58px;transform:rotate(var(--r,0deg));
+  background-image:radial-gradient(rgba(255,255,255,.35) 1.6px,transparent 1.8px);background-size:18px 18px}
+.stage:nth-child(1){--r:-1.2deg}.stage:nth-child(2){--r:1deg}.stage:nth-child(3){--r:-.6deg}
+.stage h3{font-size:clamp(44px,6vw,84px);line-height:.92;letter-spacing:-.045em;margin:0 0 18px;max-width:12ch}
+.stg-line{font-weight:700;font-size:clamp(19px,1.8vw,24px);margin:0 0 10px}
+.stg-text{font-size:17px;max-width:520px;margin:0 0 24px}
+.gets{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:620px}
+.gets li{font-size:13.5px;font-weight:600;border:2px solid var(--ink);padding:6px 13px;background:#fff}
+.stg-stamp{position:absolute;top:-34px;right:-26px;width:118px;height:118px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(12deg);box-shadow:4px 5px 0 var(--ink)}
+.stg-stamp b{font:400 40px/1 var(--f-pixel);}
+.stg-stamp span{font-size:12px;font-weight:700;margin-top:4px}
 @media (max-width:860px){
-  .stack{gap:12vh}
-  .stage{top:calc(84px + var(--i) * 56px)}
-  .stg-bar{height:56px;padding:0 14px;gap:10px}
-  .stg-n{width:30px;height:30px;font-size:12px}
-  .stg-meta{display:none}
-  .stg-body{grid-template-columns:1fr;gap:18px;padding:22px 20px 26px;min-height:0;background:#fff}
-  .fan{height:170px}
-  .fan img{width:36%;box-shadow:4px 5px 0 var(--ink)}
-  .stg-copy>p:not(.stg-line){font-size:15.5px}
+  .stack{gap:14vh}
+  .stage{top:calc(96px + var(--i) * 16px);padding:56px 22px 34px;min-height:0;box-shadow:6px 6px 0 var(--ink)}
+  .stage h3{font-size:42px}
+  .stg-text{font-size:15.5px}
+  .stg-stamp{width:84px;height:84px;top:-26px;right:-8px}
+  .stg-stamp b{font-size:28px}
+  .stg-stamp span{font-size:10px}
+}
 }
 .go{margin-top:auto;font-weight:600;font-size:15px}
 
