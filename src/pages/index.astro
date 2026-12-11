@@ -176,25 +176,21 @@ const marquee = Array(10).fill('allergic to boring');
 
   <!-- clique teaser + also in the studio -->
   <section class="also">
-    <div class="wrap also-grid">
-      <a href="/the-clique" class="acard clique">
-        <span class="px tag">from $400/mo</span>
-        <h3>the clique</h3>
-        <p class="sub2">your feed, handled every month.</p>
-        <p>flyers, emails, reel covers and banners every month, without booking a new project every time. 4 tiers to pick from.</p>
-        <span class="go">see the tiers →</span>
-      </a>
-      <a href="/mentorship" class="acard" style="--bg:var(--pink-soft)">
-        <h3>the mentorship</h3>
-        <p>for designers ready to build a booked-out design business. i'll show you exactly how i built mine.</p>
-        <span class="go">see the mentorship →</span>
-      </a>
-      <a href="/digital-goods" class="acard" style="--bg:var(--mint)">
-        <h3>digital goods</h3>
-        <p>playbooks, font guides, tutorials and a planner for designers learning the craft.</p>
-        <span class="go">shop digital goods →</span>
-      </a>
-    </div>
+    <a href="/the-clique" class="arow" style="--bg:var(--pink-soft)">
+      <span class="abadge">from $400/mo</span>
+      <h3>the clique</h3>
+      <p>your feed, handled every month. flyers, emails, reel covers and banners without booking a new project every time.</p>
+    </a>
+    <a href="/mentorship" class="arow" style="--bg:var(--yellow)">
+      <span class="abadge">waitlist open</span>
+      <h3>the mentorship</h3>
+      <p>for designers ready to build a booked-out design business. i'll show you exactly how i built mine.</p>
+    </a>
+    <a href="/digital-goods" class="arow" style="--bg:var(--mint)">
+      <span class="abadge">free checklist inside</span>
+      <h3>digital goods</h3>
+      <p>playbooks, font guides, tutorials and a planner for designers learning the craft.</p>
+    </a>
   </section>
 
   <!-- group chat -->
@@ -388,11 +384,24 @@ const marquee = Array(10).fill('allergic to boring');
 .stamp{position:absolute;right:30px;bottom:18px;font:800 22px var(--f-body);color:var(--pink-deep);border:3px solid var(--pink-deep);border-radius:10px;padding:4px 14px;transform:rotate(-14deg);opacity:.9}
 
 /* also */
-.also{padding:120px 0}
-.also-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
-.acard{background:var(--bg,#fff);border:2px solid var(--ink);border-radius:var(--radius);padding:32px 30px;text-decoration:none;display:flex;flex-direction:column;gap:12px;min-height:300px;box-shadow:0 8px 0 var(--ink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
-.acard:hover{transform:translateY(-6px) rotate(1deg);box-shadow:8px 14px 0 var(--ink)}
-.acard h3{font-size:40px}
+.also{border-top:2px solid var(--ink)}
+.arow{display:block;position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:52px 5vw 46px;border-bottom:2px solid var(--ink);text-decoration:none;color:var(--ink)}
+.arow::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--bg);background-image:radial-gradient(rgba(255,255,255,.45) 1.6px,transparent 1.8px);background-size:18px 18px;transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.arow h3{font-size:clamp(56px,9.5vw,150px);line-height:.88;letter-spacing:-.055em;margin:0;transition:letter-spacing .5s cubic-bezier(.7,0,.2,1)}
+.arow p{font-size:17px;max-width:540px;margin:16px auto 0}
+.abadge{position:absolute;top:50%;right:7vw;z-index:2;width:124px;height:124px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);box-shadow:4px 5px 0 var(--ink);display:grid;place-items:center;text-align:center;padding:14px;font-weight:700;font-size:14px;line-height:1.15;transform:translateY(-50%) rotate(-30deg) scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+@media (hover:hover){
+  .arow:hover::before,.arow:focus-visible::before{transform:scaleY(1)}
+  .arow:hover h3,.arow:focus-visible h3{letter-spacing:-.035em}
+  .arow:hover .abadge,.arow:focus-visible .abadge{transform:translateY(-50%) rotate(10deg) scale(1)}
+}
+@media (hover:none),(max-width:860px){
+  .arow{padding:40px 20px 36px}
+  .arow::before{transform:none;opacity:.55}
+  .abadge{position:static;display:inline-grid;width:auto;height:auto;border-radius:99px;padding:6px 14px;font-size:13px;margin-bottom:14px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+  .arow h3{font-size:clamp(46px,13vw,72px)}
+  .arow p{font-size:15.5px}
+}
 .clique{background:var(--ink);color:#fff}
 .clique .tag{align-self:flex-start;background:var(--green);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}
 .sub2{font-weight:600;font-size:20px;color:var(--pink)}
@@ -410,8 +419,6 @@ const marquee = Array(10).fill('allergic to boring');
 
 @media (max-width:900px){
   .hero-in,.about-in,.trip-in,.gc-in{grid-template-columns:1fr}
-  .cards3,.also-grid{grid-template-columns:1fr}
-  .gcard:nth-child(2){transform:none}
   .vibs-head{flex-direction:column;align-items:start}
   .stk-allergic{width:118px;top:-44px;right:3vw}
   .stk-squig{width:58px;top:70px;left:4vw}
