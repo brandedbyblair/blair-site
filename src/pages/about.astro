@@ -38,7 +38,7 @@ const press = [
 
   <section class="sec" style="padding-top:20px">
     <div class="wrap story">
-      <h2>how it <span class="pop" style="--pc:var(--yellow)">started</span></h2>
+      <h2>how it started</h2>
       <div class="story-copy">
         <p>at 10, i was dead set on being a fashion designer. it was so serious i dm'd Khloe Kardashian asking her to help me. by 12 i was making pretty little liars edits and ariana grande fan pages, and that's where the design bug really bit.</p>
         <p>i graduated high school in 2020, right in the middle of the pandemic. school wasn't an option right away, so i took a gap year. people kept asking me to make things for them, so i thought, why not make it a business?</p>
@@ -52,7 +52,7 @@ const press = [
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-h"><h2>fun <span class="pop" style="--pc:var(--cyan)">facts</span></h2><p>the stuff that doesn't fit in a bio.</p></div>
+      <div class="sec-h center"><h2>fun facts</h2><p>the stuff that doesn't fit in a bio.</p></div>
       <div class="facts2">{facts.map(([i, t, c], k) => <div class="f2" style={`--c:${c};--r:${['-1.5deg','1deg','-.5deg','1.5deg'][k % 4]}`}><i aria-hidden="true">{i}</i><span>{t}</span></div>)}</div>
     </div>
   </section>
@@ -64,14 +64,14 @@ const press = [
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-h"><h2>as seen <span class="pop" style="--pc:var(--green)">in</span></h2></div>
+      <div class="sec-h"><h2>as seen in</h2></div>
       <div class="press">{press.map(([n, s, h, c]) => <a href={h} target="_blank" rel="noopener" style={`--c:${c}`}><b>{n}</b><small><span>{s}</span><span aria-hidden="true">↗</span></small></a>)}</div>
     </div>
   </section>
 
   <section class="verse2">
     <div class="wrap">
-      <h2>before you go, <span class="pop" style="--pc:var(--pink)">bestie</span></h2>
+      <h2>before you go, bestie</h2>
       <p>Jesus loves you more than i ever could, and that's saying a lot.</p>
       <blockquote>"But God demonstrates His own love for us in this: While we were still sinners, Christ died for us." romans 5:8</blockquote>
       <div class="ctas"><a href="/services" class="btn btn-pink">browse services</a><a href="/bff-quiz" class="btn btn-cyan">take the bff quiz</a><a href="/book-a-call" class="btn btn-green">book a call</a></div>

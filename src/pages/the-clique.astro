@@ -42,7 +42,7 @@ const gtk = ['approval required, with a 3-month minimum', 'your retainer renews 
 
   <section class="sec" id="tiers" style="padding-top:40px">
     <div class="wrap">
-      <div class="sec-h"><h2>pick your <span class="pop" style="--pc:var(--green)">tier</span></h2><p>every tier is a 3-month minimum, billed monthly.</p></div>
+      <div class="sec-h center"><h2>pick your tier</h2><p>every tier is a 3-month minimum, billed monthly.</p></div>
       <div class="tiers">
         {tiers.map(([n, g, p, c, call], i) => (
           <article class="tier" style={`--c:${c}`}>
@@ -56,7 +56,7 @@ const gtk = ['approval required, with a 3-month minimum', 'your retainer renews 
         ))}
       </div>
       <div class="gets">
-        <h3>every tier <span class="pop" style="--pc:var(--cyan)">gets</span></h3>
+        <h3>every tier gets</h3>
         <ul class="hearts">{gets.map((t) => <li>{t}</li>)}</ul>
       </div>
     </div>
@@ -64,21 +64,21 @@ const gtk = ['approval required, with a 3-month minimum', 'your retainer renews 
 
   <section class="sec" style="padding-top:20px">
     <div class="wrap">
-      <div class="sec-h"><h2>mix + <span class="pop" style="--pc:var(--yellow)">match</span></h2><p>your monthly graphics can be any mix of these. use them all on one launch or spread them across the month.</p></div>
+      <div class="sec-h"><h2>mix + match</h2><p>your monthly graphics can be any mix of these. use them all on one launch or spread them across the month.</p></div>
       <div class="mix">{mix.map(([t, c], i) => <div class="mixc" style={`--c:${c}`}><b>{String(i + 1).padStart(2, '0')}</b><span>{t}</span></div>)}</div>
     </div>
   </section>
 
   <section class="sec" style="padding-top:20px">
     <div class="wrap">
-      <div class="sec-h"><h2>how it <span class="pop" style="--pc:var(--mint)">works</span></h2></div>
-      <ol class="steps" style="--n:4">{steps.map(([h, p, c], i) => <li class="step" style={`--c:${c}`}><span class="num">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
+      <div class="sec-h center"><h2>how it works</h2></div>
+      <ol class="steps center" style="--n:4">{steps.map(([h, p, c], i) => <li class="step" style={`--c:${c}`}><span class="num">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
     </div>
   </section>
 
   <section class="sec gtk2">
     <div class="wrap gtk2-in">
-      <h2>good to <span class="pop" style="--pc:var(--yellow)">know</span></h2>
+      <h2>good to know</h2>
       <ul class="hearts">{gtk.map((t) => <li>{t}</li>)}</ul>
     </div>
   </section>
@@ -87,7 +87,7 @@ const gtk = ['approval required, with a 3-month minimum', 'your retainer renews 
     <div class="wrap">
       <div class="of-cta-in" style="--c:var(--pink-soft)">
         <div>
-          <h2>join the <span class="pop" style="--pc:var(--pink)">clique</span></h2>
+          <h2>join the clique</h2>
           <p>tell me about your brand and how much content you need. if we're a fit, you'll hear from me.</p>
           <div class="ctas"><a href={HB} class="btn btn-pink">apply to join</a><a href="/book-a-call" class="btn btn-green">book a call first</a></div>
         </div>

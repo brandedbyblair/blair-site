@@ -86,7 +86,7 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
   {related.length > 0 && (
     <section class="related">
       <div class="wrap">
-        <h2>you might also <span class="pop" style={`--pc:${c}`}>like</span></h2>
+        <h2>you might also like</h2>
         <div class="pgrid">{related.map((r) => <ProductCard s={r} />)}</div>
       </div>
     </section>

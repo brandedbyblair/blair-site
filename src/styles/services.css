@@ -34,7 +34,7 @@
 .gtk{padding:110px 0 120px}
 .gtk h2{font-size:clamp(44px,5vw,72px);margin-bottom:46px}
 .notes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.notec{background:var(--bg);border:2px solid var(--ink);padding:24px 22px 26px;box-shadow:6px 6px 0 var(--ink);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.notec{background:var(--bg);border:2px solid var(--ink);padding:24px 22px 26px;box-shadow:6px 6px 0 var(--ink);transform:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .notec:hover{transform:rotate(0) translateY(-6px)}
 .notec h3{font:400 15px var(--f-pixel);letter-spacing:.02em;margin-bottom:12px}
 .notec p{font-size:16px}

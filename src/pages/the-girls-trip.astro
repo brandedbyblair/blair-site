@@ -50,14 +50,14 @@ const board = ['application only, with 2 seats a quarter', 'a 50% non-refundable
 
   <section class="statement">
     <div class="wrap">
-      <h2>not just a new <span class="pop" style="--pc:var(--cyan)">look.</span></h2>
+      <h2>not just a new look.</h2>
       <p>the girls' trip is your brand build + launch, all in one trip. it's for hair, lash and beauty brands ready for a whole new look and a relaunch people actually notice.</p>
     </div>
   </section>
 
   <section class="sec" id="seats" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-h"><h2>pick your <span class="pop" style="--pc:var(--pink)">seat</span></h2><p>same 12-week program, same core deliverables. first class adds 48 hours together in person.</p></div>
+      <div class="sec-h center"><h2>pick your seat</h2><p>same 12-week program, same core deliverables. first class adds 48 hours together in person.</p></div>
       <div class="seatsg">
         {seats.map(([n, p, c, col]) => (
           <article class:list={['seat', { first: col === 2 }]} style={`--c:${c}`}>
@@ -73,7 +73,7 @@ const board = ['application only, with 2 seats a quarter', 'a 50% non-refundable
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-h"><h2>what's <span class="pop" style="--pc:var(--yellow)">packed</span></h2></div>
+      <div class="sec-h"><h2>what's packed</h2></div>
       <div class="packed">
         <div class="bag" style="--c:#fff"><h3>in both seats</h3><ul class="hearts" style="grid-template-columns:1fr">{both.map((t) => <li>{t}</li>)}</ul></div>
         <div class="bag" style="--c:var(--mint)"><h3>quoted after your strategy call</h3><ul class="hearts" style="grid-template-columns:1fr">{quoted.map((t) => <li>{t}</li>)}</ul></div>
@@ -84,7 +84,7 @@ const board = ['application only, with 2 seats a quarter', 'a 50% non-refundable
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-h"><h2>the <span class="pop" style="--pc:var(--green)">itinerary</span></h2><p>your logo is approved by week 3, we meet in week 6 and you launch in week 10.</p></div>
+      <div class="sec-h center"><h2>the itinerary</h2><p>your logo is approved by week 3, we meet in week 6 and you launch in week 10.</p></div>
       <div class="itin">
         <div class="weeks">{Array.from({ length: 12 }, (_, i) => <span>wk {i + 1}</span>)}</div>
         <div class="phases">{phases.map(([t, s, w, c]) => <div class="phase" style={`--s:${s};--w:${w};--c:${c}`}><span class="wk px">{w > 1 ? `wk ${s}–${s + w - 1}` : `wk ${s}`}</span><span class="bar"></span><span class:list={['lab', { left: s + w > 9 }]}>{t}</span></div>)}</div>
@@ -98,7 +98,7 @@ const board = ['application only, with 2 seats a quarter', 'a 50% non-refundable
 
   <section class="sec gtk2">
     <div class="wrap gtk2-in">
-      <h2>before you <span class="pop" style="--pc:var(--pink)">board</span></h2>
+      <h2>before you board</h2>
       <ul class="hearts">{board.map((t) => <li>{t}</li>)}</ul>
     </div>
   </section>
@@ -107,7 +107,7 @@ const board = ['application only, with 2 seats a quarter', 'a 50% non-refundable
     <div class="wrap">
       <div class="of-cta-in">
         <div>
-          <h2>ready to <span class="pop" style="--pc:#fff">board?</span></h2>
+          <h2>ready to board?</h2>
           <p>tell me about your brand and your launch. if we're a fit, i'll send your boarding details.</p>
           <div class="ctas"><a href={HB} class="btn btn-ink">apply for a seat</a><a href="/book-a-call" class="btn btn-green">book a call first</a></div>
           <span class="seats-left"><i></i>seats left this quarter: 2</span>

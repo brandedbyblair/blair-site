@@ -47,7 +47,7 @@ const gtk = ['book at least 1 month before your shoot date', 'creative direction
 
   <section class="sec" id="packages">
     <div class="wrap">
-      <div class="sec-h"><h2>the <span class="pop" style="--pc:var(--pink)">packages</span></h2><p>pick by how many models and looks you need. every package comes with a moodboard, a pose plan and photographer recommendations.</p></div>
+      <div class="sec-h"><h2>the packages</h2><p>pick by how many models and looks you need. every package comes with a moodboard, a pose plan and photographer recommendations.</p></div>
       <div class="sheets">
         {pkgs.map(([n, p, c, d, list, flag], i) => (
           <article class="sheet" style={`--c:${c}`}>
@@ -62,14 +62,14 @@ const gtk = ['book at least 1 month before your shoot date', 'creative direction
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-h center"><h2>how it <span class="pop" style="--pc:var(--yellow)">works</span></h2></div>
+      <div class="sec-h center"><h2>how it works</h2></div>
       <ol class="steps center">{steps.map(([h, p, c], i) => <li class="step" style={`--c:${c}`}><span class="num">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>
     </div>
   </section>
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-h"><h2>shoots i've <span class="pop" style="--pc:var(--cyan)">planned</span></h2><p>a few of the shoots i planned for my girls. tap a VIB to see her full case study.</p></div>
+      <div class="sec-h center"><h2>shoots i've planned</h2><p>a few of the shoots i planned for my girls. tap a VIB to see her full case study.</p></div>
       <div class="shoots">
         {shoots.map(([n, img, href]) => {
           const Tag = href ? 'a' : 'div';
@@ -81,7 +81,7 @@ const gtk = ['book at least 1 month before your shoot date', 'creative direction
 
   <section class="sec gtk2">
     <div class="wrap gtk2-in">
-      <h2>good to <span class="pop" style="--pc:var(--yellow)">know</span></h2>
+      <h2>good to know</h2>
       <ul class="hearts">{gtk.map((t) => <li>{t}</li>)}</ul>
     </div>
   </section>
@@ -90,7 +90,7 @@ const gtk = ['book at least 1 month before your shoot date', 'creative direction
     <div class="wrap">
       <div class="of-cta-in center" style="--c:var(--pink-soft);grid-template-columns:1fr">
         <div>
-          <h2>ready to plan your <span class="pop" style="--pc:var(--mint)">shoot?</span></h2>
+          <h2>ready to plan your shoot?</h2>
           <p>send an inquiry with your shoot date and what you're dreaming up. if we're a fit, you'll pick your package and we'll get started.</p>
           <div class="ctas"><a href={HB} class="btn btn-pink">send an inquiry</a><a href="/book-a-call" class="btn btn-green">book a call first</a></div>
         </div>
