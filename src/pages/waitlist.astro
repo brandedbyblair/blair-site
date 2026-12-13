@@ -3,82 +3,122 @@ import Base from '../layouts/Base.astro';
 import '../styles/offers.css';
 import '../styles/mentor.css';
 const WAITLIST = 'Sgm6E2';
-const perks = [['first dibs', 'early access to every round before the public', 'var(--pink)', '-3deg'], ['6 weeks', 'live group calls, recorded', 'var(--cyan)', '2deg'], ['text + voice', 'direct access to me all semester', 'var(--green)', '-2deg'], ['10 spots', 'a round. first come, first served', 'var(--yellow)', '3deg']];
+const dates = [
+  ['jan', '01', 'the waitlist opens', "you're first in line the second you sign up.", 'var(--green)'],
+  ['jan', '15', 'enrollment opens', 'pricing goes to the waitlist first, then 10 spots, first come first served.', 'var(--cyan)'],
+  ['jan', '31', 'round 4 starts', '6 weeks of live group classes, sundays at 6pm et.', 'var(--pink)'],
+];
+const perks = [['first dibs', 'early access to every round before the public'], ['6 weeks', 'live group classes, recorded'], ['text + voice', 'direct access to me the whole round'], ['10 spots', 'per round, first come first served']];
 const ticker = ['get booked, not just busy', 'positioning', 'marketing', 'your portfolio', 'getting clients', 'systems'];
 ---
 <Base title="the waitlist | Booked & Branded" description="the year round waitlist for Booked & Branded. join once and hear first every time a round opens.">
 <div class="mb wl">
   <section class="wl-hero">
-    <div class="wrap">
-      <div class="pass">
-        <div class="pass-l">
-          <span class="note">booked &amp; branded mentorship</span>
-          <h1>get on<br />the <span class="hl" style="--hc:var(--pink)">list.</span></h1>
-          <p>the year round waitlist for designers who are ready to get booked, not just busy. join once and you'll hear first every time a round opens, with early access before the public.</p>
-          <form data-signup data-list={WAITLIST} data-source="waitlist page" data-done="you're on the list! watch your inbox ✿" novalidate>
-            <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
-            <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
-            <button class="btn btn-pink" type="submit">add me to the list</button>
-            <p class="kl-msg" aria-live="polite"></p>
-          </form>
-          <a href="/mentorship" class="wl-link">see what's inside the mentorship →</a>
-        </div>
-        <div class="pass-r">
-          <small>until round 4 starts</small>
-          <div class="cd" data-cd="2027-01-31T23:00:00Z">
-            <div><b data-d>00</b><span>days</span></div><div><b data-h>00</b><span>hours</span></div><div><b data-m>00</b><span>mins</span></div><div><b data-s>00</b><span>secs</span></div>
-          </div>
-          <small>sunday, jan 31</small>
-          <span class="admit">admit one</span>
-        </div>
+    <div class="wrap wl-grid">
+      <div class="wl-copy">
+        <span class="note wl-note">booked &amp; branded mentorship</span>
+        <h1>get on<br />the <span class="hl" style="--hc:var(--pink)">list.</span></h1>
+        <p>the year round waitlist for designers who are ready to get booked, not just busy. join once and you'll hear first every time a round opens, with early access before the public.</p>
+        <form data-signup data-list={WAITLIST} data-source="waitlist page" data-done="you're on the list! watch your inbox ✿" novalidate>
+          <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
+          <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
+          <button class="btn btn-pink" type="submit">add me to the list</button>
+          <p class="kl-msg" aria-live="polite"></p>
+        </form>
+        <a href="/mentorship" class="wl-link">see what's inside the mentorship →</a>
       </div>
-      <div class="wl-perks">{perks.map(([b, p, c, r]) => <div class="sticky" style={`--c:${c};--r:${r}`}><h3>{b}</h3><p>{p}</p></div>)}</div>
+
+      <aside class="wl-cal" aria-label="round 4 dates">
+        <ol>
+          {dates.map(([m, d, t, p, c]) => (
+            <li style={`--c:${c}`}>
+              <div class="wl-day"><small>{m}</small><b>{d}</b></div>
+              <div class="wl-what"><h3>{t}</h3><p>{p}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div class="wl-cd" data-cd="2027-01-31T23:00:00Z" aria-label="countdown to round 4">
+          <span class="wl-cd-l">round 4 in</span>
+          <span class="wl-cd-n"><b data-d>00</b><i>d</i><b data-h>00</b><i>h</i><b data-m>00</b><i>m</i><b data-s>00</b><i>s</i></span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap">
+      <ul class="wl-perks">{perks.map(([b, p], i) => <li><span class="n">0{i + 1}</span><h3>{b}</h3><p>{p}</p></li>)}</ul>
     </div>
   </section>
   <div class="wl-tick" aria-hidden="true"><div class="tr">{[...ticker, ...ticker, ...ticker, ...ticker].map((t) => <span>{t}</span>)}</div></div>
 </div>
 </Base>
 <style>
-.wl-hero{padding:60px 0 90px}
-.pass{display:grid;grid-template-columns:1.5fr .7fr;background:#fff;border:3px solid var(--ink);border-radius:30px;box-shadow:12px 12px 0 var(--ink);position:relative}
-.pass::before,.pass::after{content:"";position:absolute;right:calc(31.8% - 18px);width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-.pass::before{top:-20px;clip-path:inset(50% 0 0 0)}.pass::after{bottom:-20px;clip-path:inset(0 0 50% 0)}
-.pass-l{padding:50px;border-right:3px dashed var(--ink)}
-.pass-l h1{font-size:clamp(60px,8vw,128px);letter-spacing:-.06em;line-height:.9;margin:10px 0 20px}
-.pass-l p{font-size:18px;max-width:520px}
-.pass-l form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;margin-top:28px}
-.pass-l input{font:16px var(--f-body);padding:14px 16px;border:2.5px solid var(--ink);border-radius:999px}
-.pass-l .kl-msg{grid-column:1/-1;color:var(--pink-deep);font-size:14px;margin:0}
-.pass-l .kl-done{font-size:18px;grid-column:1/-1}
+.wl-hero{padding:64px 0 90px}
+.wl-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.wl-copy .btn{white-space:nowrap}
+
+/* copy + form */
+.wl-note{color:var(--ink);transform:rotate(-3deg)}
+.wl-copy h1{font-size:clamp(60px,7.6vw,120px);letter-spacing:-.06em;line-height:.9;margin:12px 0 22px}
+.wl-copy p{font-size:18px;max-width:520px}
+.wl-copy form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;margin-top:28px;max-width:640px}
+.wl-copy input{font:16px var(--f-body);padding:14px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff}
+.wl-copy .kl-msg{grid-column:1/-1;color:var(--pink-deep);font-size:14px;margin:0}
+.wl-copy .kl-done{font-size:18px;grid-column:1/-1}
 .wl-link{display:inline-block;margin-top:18px;font-weight:700}
-.pass-r{background:var(--pink);border-radius:0 27px 27px 0;padding:40px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
-.pass-r small{font:400 13px var(--f-pixel)}
-.cd{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:230px}
-.cd div{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px 6px}
-.cd b{display:block;font:400 40px/1 var(--f-pixel)}
-.cd span{font-size:12px;font-weight:600}
-.admit{font:700 22px var(--f-head);letter-spacing:-.03em;writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;right:14px;top:50%;translate:0 -50%;opacity:.2}
-.wl-perks{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
-.wl-perks .sticky{min-height:0}
-.wl-perks .sticky h3{margin-top:0}
+
+/* dates: a tear-off calendar stack */
+.wl-cal{border:2px solid var(--ink);background:#fff}
+.wl-cal ol{list-style:none;margin:0;padding:0}
+.wl-cal li{display:grid;grid-template-columns:96px 1fr;border-bottom:2px solid var(--ink);transition:background .25s}
+.wl-cal li:hover{background:color-mix(in srgb,var(--c) 22%,#fff)}
+.wl-day{background:var(--c);border-right:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0}
+.wl-day small{font:400 13px var(--f-pixel);text-transform:lowercase}
+.wl-day b{font:400 44px/1 var(--f-pixel)}
+.wl-what{padding:16px 20px}
+.wl-what h3{font-size:20px;letter-spacing:-.02em;margin:0 0 4px}
+.wl-what p{font-size:14px;margin:0;opacity:.8}
+.wl-cd{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;padding:16px 20px}
+.wl-cd-l{font:400 13px var(--f-pixel);color:var(--green)}
+.wl-cd-n{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums}
+.wl-cd-n b{font:400 30px/1 var(--f-pixel);color:#fff}
+.wl-cd-n i{font:600 12px var(--f-body);font-style:normal;color:var(--pink);margin:0 8px 0 2px}
+.wl-cd-n i:last-child{margin-right:0}
+
+/* perks: one strip */
+.wl-perks{list-style:none;padding:0;margin:72px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink)}
+.wl-perks li{padding:22px 22px 26px;position:relative}
+.wl-perks li+li{border-left:2px solid var(--ink)}
+.wl-perks .n{font:400 13px var(--f-pixel);color:var(--pink-deep)}
+.wl-perks h3{font-size:24px;letter-spacing:-.03em;margin:8px 0 6px}
+.wl-perks p{font-size:15px;margin:0;opacity:.85}
+
 .wl-tick{background:var(--ink);color:var(--green);padding:18px 0;overflow:hidden}
 .wl-tick .tr{display:flex;width:max-content;animation:wl 28s linear infinite}
 .wl-tick span{font:400 18px var(--f-pixel);padding-right:40px;white-space:nowrap}
 .wl-tick span::after{content:"✿";margin-left:40px;color:var(--pink)}
 @keyframes wl{to{transform:translateX(-50%)}}
+
 @media (max-width:900px){
-  .wl-hero{padding:30px 0 60px}
-  .pass{grid-template-columns:1fr;box-shadow:8px 8px 0 var(--ink)}
-  .pass::before,.pass::after{display:none}
-  .pass-l{padding:28px 22px;border-right:0;border-bottom:3px dashed var(--ink)}
-  .pass-l h1{font-size:62px}
-  .pass-l p{font-size:16px}
-  .pass-l form{grid-template-columns:1fr}
-  .pass-r{border-radius:0 0 27px 27px;padding:28px 20px}
-  .cd{grid-template-columns:repeat(4,1fr);max-width:none}
-  .cd b{font-size:28px}
-  .admit{display:none}
-  .wl-perks{grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+  .wl-hero{padding:32px 0 56px}
+  .wl-grid{grid-template-columns:1fr;gap:36px}
+  .wl-copy h1{font-size:64px}
+  .wl-copy p{font-size:16px}
+  .wl-copy form{grid-template-columns:1fr}
+  .wl-cal li{grid-template-columns:72px 1fr}
+  .wl-day b{font-size:34px}
+  .wl-what{padding:12px 14px}
+  .wl-what h3{font-size:17px}
+  .wl-what p{font-size:13px}
+  .wl-cd{padding:12px 14px}
+  .wl-cd-n b{font-size:22px}
+  .wl-cd-n i{margin-right:5px}
+  .wl-perks{grid-template-columns:1fr 1fr;margin-top:44px}
+  .wl-perks li{padding:16px}
+  .wl-perks li+li{border-left:0}
+  .wl-perks li:nth-child(even){border-left:2px solid var(--ink)}
+  .wl-perks li:nth-child(n+3){border-top:2px solid var(--ink)}
+  .wl-perks h3{font-size:19px}
+  .wl-perks p{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.wl-tick .tr{animation:none}}
 </style>
