@@ -200,3 +200,5 @@
 .lb-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#d6d6d6;cursor:pointer}
 .lb-dots button.on{background:var(--ink)}
 @media (max-width:760px){.lb-stage{inset:60px 0 56px;padding:0}.lb-stage img{border-radius:0;box-shadow:none}.lb-arr{display:none}}
+.bnpl{font-size:14px;margin:-6px 0 16px;color:#444}
+.bnpl b{font:400 14px var(--f-pixel);color:var(--ink)}

@@ -42,6 +42,7 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
         <div class="pp-copy">
           <h1>{s.name}</h1>
           <div class="pp-price"><span class="amt" data-amt>{money(s.from)}</span></div>
+          <p class="bnpl" data-bnpl hidden></p>
           <p class="pp-blurb">{s.blurb}</p>
 
           <form class="opts" data-opts data-slug={s.slug} data-id={s.id} onsubmit="return false">
@@ -189,7 +190,16 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
     return product.variants.find((v) => product.options.every((o) => v.choices[o.name] === sel[o.name])) || null;
   };
   const qty = () => Math.max(1, Math.min(20, parseInt(qn?.value, 10) || 1));
-  const update = () => { const v = match(); const price = v ? v.price : product.price; amts.forEach((a) => (a.textContent = money(price * qty()))); };
+  // klarna pay in 4 (us) covers $35 to $1,000, so only show the split inside that range
+  const bnplEl = document.querySelector('[data-bnpl]');
+  const bnpl = (total) => {
+    if (!bnplEl) return;
+    const ok = total >= 35 && total <= 1000;
+    bnplEl.hidden = !ok;
+    if (ok) bnplEl.innerHTML = `or 4 interest-free payments of <b>${money(Math.round(total / 4 * 100) / 100)}</b> with klarna or afterpay`;
+  };
+  bnpl(Number(document.querySelector('[data-amt]')?.textContent.replace(/[^0-9.]/g, '')) || 0);
+  const update = () => { const v = match(); const price = v ? v.price : product.price; amts.forEach((a) => (a.textContent = money(price * qty()))); bnpl(price * qty()); };
   document.querySelector('[data-qm]')?.addEventListener('click', () => { qn.value = Math.max(1, qty() - 1); product && update(); });
   document.querySelector('[data-qp]')?.addEventListener('click', () => { qn.value = Math.min(20, qty() + 1); product && update(); });
   qn?.addEventListener('change', () => { qn.value = qty(); product && update(); });
