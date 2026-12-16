@@ -4,7 +4,7 @@ import { money, categories } from '../data/services.js';
 const { s } = Astro.props;
 const c = categories[s.cat]?.color || 'var(--mint)';
 ---
-<a href={`/product-page/${s.slug}`} class="pcard" style={`--c:${c}`}>
+<a href={`/product-page/${s.slug}`} class="pcard" style={`--c:${c}`} data-id={s.id}>
   <div class="cov">{cover(s.slug) && <img src={cover(s.slug, 600)} alt={`${s.name} cover`} loading="lazy" width="600" height="750" />}</div>
   <div class="meta">
     <h3>{s.name}</h3>

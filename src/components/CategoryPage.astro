@@ -19,7 +19,7 @@ const head = c.title.endsWith(c.pop) ? c.title.slice(0, -c.pop.length) : '';
       <p class="sv-lead">{c.lead}</p>
     </div>
   </section>
-  <section class="grid-wrap">
+  <section class="grid-wrap" data-live={c.wix} data-color={c.color}>
     <div class="wrap">
       {groups.length
         ? groups.map((g) => {
@@ -38,6 +38,46 @@ const head = c.title.endsWith(c.pop) ? c.title.slice(0, -c.pop.length) : '';
   <CtaBand {...cta} />
 </Base>
 <script>
-  import { hydratePrices } from '../lib/wix.js';
-  hydratePrices();
+  import { hydratePrices, getCategory, wixCover } from '../lib/wix.js';
+
+  // keeps the grid in step with the Wix collection: drops removed/hidden services,
+  // swaps in each product's current main image, and adds new ones at the end
+  const root = document.querySelector('[data-live]');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  const card = (p, color) => `<a href="/product-page/${encodeURIComponent(p.slug)}" class="pcard" style="--c:${color}" data-id="${p.id}">
+    <div class="cov">${p.image ? `<img src="${wixCover(p.image, 600)}" alt="${esc(p.name)} cover" loading="lazy" width="600" height="750">` : ''}</div>
+    <div class="meta"><h3>${esc(p.name.toLowerCase())}</h3><span class="from" data-price-id="${p.id}" data-price-slug="${p.slug}" data-prefix="from ">${p.price || ''}</span></div>
+    <span class="go">see details <span aria-hidden="true">→</span></span></a>`;
+
+  async function sync() {
+    if (!root?.dataset.live) return hydratePrices();
+    let list;
+    try { list = await getCategory(root.dataset.live); } catch (e) { return hydratePrices(); }
+    if (!list.length) return hydratePrices();
+    const live = new Map(list.map((p) => [p.id, p]));
+    const seen = new Set();
+    root.querySelectorAll('.pcard').forEach((el) => {
+      const p = live.get(el.dataset.id);
+      if (!p) return el.remove();
+      seen.add(p.id);
+      if (!p.image) return;
+      const src = wixCover(p.image, 600);
+      const img = el.querySelector('.cov img');
+      if (img) { if (img.src !== src) img.src = src; }
+      else el.querySelector('.cov').innerHTML = `<img src="${src}" alt="" loading="lazy" width="600" height="750">`;
+    });
+    root.querySelectorAll('.pgrid').forEach((g) => {
+      const h = g.previousElementSibling?.classList.contains('group-h') ? g.previousElementSibling : null;
+      if (!g.children.length) { h?.remove(); g.remove(); }
+      else h?.querySelector('.count')?.replaceChildren(String(g.children.length));
+    });
+    const fresh = list.filter((p) => !seen.has(p.id));
+    if (fresh.length) {
+      let grid = [...root.querySelectorAll('.pgrid')].pop();
+      if (!grid) { grid = document.createElement('div'); grid.className = 'pgrid'; root.querySelector('.wrap').append(grid); }
+      grid.insertAdjacentHTML('beforeend', fresh.map((p) => card(p, root.dataset.color || 'var(--mint)')).join(''));
+    }
+    hydratePrices(root);
+  }
+  sync();
 </script>

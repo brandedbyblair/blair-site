@@ -43,6 +43,7 @@ export async function getProducts({ collectionId, limit = 100 } = {}) {
     slug: p.slug,
     price: p.priceData?.formatted?.discountedPrice || p.priceData?.formatted?.price,
     image: p.media?.mainMedia?.image?.url,
+    type: p.productType,
     ribbon: p.ribbon,
     description: p.description,
     collections: p.collectionIds || [],
@@ -63,12 +64,32 @@ export async function getProduct(slug) {
   if (!p) return null;
   return {
     id: p.id,
+    slug: p.slug,
+    name: p.name,
+    description: p.description || '',
+    digital: p.productType === 'digital',
     price: p.priceData?.discountedPrice ?? p.priceData?.price,
     images: (p.media?.items || []).filter((m) => m.mediaType !== 'video' && m.image?.url).map((m) => ({ url: m.image.url, alt: m.title || m.image.altText || '' })),
     options: (p.productOptions || []).map((o) => ({ name: o.name, choices: o.choices.filter((c) => c.visible !== false && c.inStock !== false).map((c) => c.description) })),
     variants: (p.variants || []).map((v) => ({ id: v.id, choices: v.choices || {}, price: v.variant?.priceData?.discountedPrice ?? v.variant?.priceData?.price, visible: v.variant?.visible !== false })),
   };
 }
+
+// every visible product, fetched once per page
+let allPromise;
+export function getAllProducts() { allPromise ||= getProducts({ limit: 100 }); return allPromise; }
+
+// the live product list behind a site category: a Wix collection id, or 'digital' for every digital product
+export async function getCategory(key) {
+  const all = await getAllProducts();
+  return key === 'digital' ? all.filter((p) => p.type === 'digital') : all.filter((p) => p.collections.includes(key));
+}
+
+// a Wix image url at card size (4:5)
+export const wixCover = (u, w = 600) => {
+  const id = (String(u || '').match(/media\/([^/?#]+)/) || [])[1];
+  return id ? `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${Math.round(w * 1.25)},al_t,q_85,enc_auto/${id}` : '';
+};
 
 // lowest live price per product id (for "from $x" labels)
 let pricePromise;

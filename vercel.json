@@ -1,8 +1,26 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/faqs", "destination": "/faq", "permanent": true },
-    { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true },
-    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true }
+    {
+      "source": "/faqs",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/product-page/:slug",
+      "destination": "/product-page/live"
+    }
   ]
 }

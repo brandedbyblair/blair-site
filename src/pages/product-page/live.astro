@@ -1,0 +1,7 @@
+---
+// fallback page for services added in Wix that don't have custom site copy yet.
+// vercel rewrites any /product-page/<slug> without a built page here, and the page loads the product from Wix.
+import ProductPage from '../../components/ProductPage.astro';
+const s = { slug: '', id: '', name: '', blurb: '', lists: [], from: 0, cat: null, live: true };
+---
+<ProductPage s={s} />

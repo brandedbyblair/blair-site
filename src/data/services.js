@@ -4,6 +4,7 @@
 
 export const categories = {
   packages: {
+    wix: 'c68a7c79-f784-4f46-b31b-905ab60e376e',
     title: 'packages',
     pop: 'packages',
     color: 'var(--pink)',
@@ -12,6 +13,7 @@ export const categories = {
     blurb: 'logo, website, packaging and launch pieces, bundled and built together.',
   },
   websites: {
+    wix: '6955b8e7-26fa-4252-8af4-0cf2a6950d80',
     title: 'websites',
     pop: 'websites',
     color: 'var(--cyan)',
@@ -20,6 +22,7 @@ export const categories = {
     blurb: 'shopify builds and revamps for product brands, plus acuity revamps for service girls.',
   },
   'logo-design': {
+    wix: '10784ec9-0dc6-403d-a156-8d3769f9ad23',
     title: 'logo suites',
     pop: 'logo suites',
     color: 'var(--green)',
@@ -28,6 +31,7 @@ export const categories = {
     blurb: "a full logo suite with every file you'll ever need, plus brand guidelines if you want them.",
   },
   'digital-goods': {
+    wix: 'digital',
     title: 'digital goods',
     pop: 'goods',
     color: 'var(--mint)',
@@ -37,6 +41,7 @@ export const categories = {
     hidden: true,
   },
   branding: {
+    wix: '1df20c84-e099-47a6-bfa3-e520da2c8b88',
     title: 'branding services',
     pop: 'branding',
     color: 'var(--yellow)',
