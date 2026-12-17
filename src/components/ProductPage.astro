@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { services, categories, money } from '../data/services.js';
 import { cover } from '../data/media.js';
+import { clip } from '../data/seo.js';
 import '../styles/services.css';
 
 const { s } = Astro.props;
@@ -13,9 +14,10 @@ const live = !!s.live;
 const related = live ? [] : services.filter((x) => x.cat === s.cat && x.slug !== s.slug).slice(0, 3);
 const isPkg = s.cat === 'packages';
 const showQty = !s.digital && s.cat !== 'calls';
+const ogKey = { packages: 'packages', websites: 'websites', 'logo-design': 'logo-design', branding: 'branding', 'digital-goods': 'digital-goods', calls: 'services' }[s.cat] || 'services';
 const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book now';
 ---
-<Base title={live ? 'Branded by Blair' : `${s.name} | Branded by Blair`} description={s.blurb}>
+<Base title={live ? 'Branded by Blair' : `${s.name} | Branded by Blair`} description={clip(s.blurb)} og={ogKey} noindex={live}>
   <section class="pp" style={`--c:${c}`}>
     <div class="wrap">
       <a href={back.href} class="crumb">← {back.label}</a>

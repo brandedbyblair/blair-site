@@ -1,4 +1,5 @@
 ---
+import { clip } from '../data/seo.js';
 import Base from '../layouts/Base.astro';
 import { vibs } from '../data/vibs.js';
 import '../styles/vibs.css';
@@ -10,7 +11,7 @@ const { v, next } = Astro.props;
 const src = (f) => `${IMG}/${f}`;
 const words = v.title.split(' ');
 ---
-<Base title={`${v.name} | Branded by Blair`} description={`${v.name}: ${v.title}. ${v.card}`}>
+<Base title={`${v.name} case study | Branded by Blair`} description={clip(`${v.name}: ${v.title}. ${v.card}`)} og="portfolio">
   <div style={`--c:${v.color}`}>
     <section class="cs-hero">
       <div class="wrap">
