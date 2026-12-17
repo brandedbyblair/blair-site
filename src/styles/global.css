@@ -31,6 +31,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.55;overflow-x:hidden}
+/* nothing can push the page sideways on phones (clip keeps sticky elements working) */
+@supports (overflow:clip){html,body{overflow-x:clip}}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--f-head);font-weight:700;letter-spacing:-.035em;line-height:.95;margin:0}
