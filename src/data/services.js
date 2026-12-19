@@ -71,11 +71,11 @@ export const services = [
   {
     slug: 'revamp-bae-package', id: '7522f2d2-88a1-484d-a7ab-07d7bea8ab77', cat: 'packages', from: 1500,
     name: 'revamp bae package', tag: 'for established brands',
-    blurb: "for established brands ready for a refresh on a smaller scale. you're already in business and don't need a new website yet, you just need your brand to finally look like the level you're at. this refresh updates your identity and gets it showing up on your socials and packaging right away.",
+    blurb: "for established brands ready for a fresh start on a smaller scale. you're already in business and don't need a new website yet, you just need your brand to finally look like the level you're at. we build your new identity from scratch, then get it showing up on your socials and packaging right away.",
     lists: [
-      ['includes', ['30-minute consultation', 'logo suite refresh: we refine or rebuild your current logo, update your palette + type, and deliver a full branding suite', 'content kit (6 posts) so your new look goes live on social right away', '5 instagram highlight covers', '2 packaging or print add-ons of your choice']],
+      ['includes', ['30-minute consultation', 'a brand new logo suite designed from scratch (not a remake or edit of your current logo)', 'color palette + typography: keep your current palette if you love it, or we build a new one', 'full branding suite', 'content kit (6 posts) so your new look goes live on social right away', '5 instagram highlight covers', '2 packaging or print add-ons of your choice']],
       ['add-on options (choose 2)', ['thank you card design', 'business card design', 'mailer box design', 'polymailer design', 'product label design', 'hang tag design', 'email campaign design']],
-      ['optional upgrade', ['creative direction + a refreshed photoshoot plan, so your content kit uses brand new photos']],
+      ['optional upgrade', ['creative direction + a new photoshoot plan, so your content kit uses brand new photos']],
     ],
     turnaround: T_PKG,
     upsell: true,
