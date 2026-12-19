@@ -73,7 +73,7 @@ export const services = [
     name: 'revamp bae package', tag: 'for established brands',
     blurb: "for established brands ready for a fresh start on a smaller scale. you're already in business and don't need a new website yet, you just need your brand to finally look like the level you're at. we build your new identity from scratch, then get it showing up on your socials and packaging right away.",
     lists: [
-      ['includes', ['30-minute consultation', 'a brand new logo suite designed from scratch (not a remake or edit of your current logo)', 'color palette + typography: keep your current palette if you love it, or we build a new one', 'full branding suite', 'content kit (6 posts) so your new look goes live on social right away', '5 instagram highlight covers', '2 packaging or print add-ons of your choice']],
+      ['includes', ['30-minute consultation', 'a new branding suite built from scratch, not an edit of your current logo (keep your palette if you love it)', 'content kit (6 posts) so your new look goes live on social right away', '5 instagram highlight covers', '2 packaging or print add-ons of your choice']],
       ['add-on options (choose 2)', ['thank you card design', 'business card design', 'mailer box design', 'polymailer design', 'product label design', 'hang tag design', 'email campaign design']],
       ['optional upgrade', ['creative direction + a new photoshoot plan, so your content kit uses brand new photos']],
     ],
