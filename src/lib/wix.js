@@ -77,7 +77,17 @@ export async function getProduct(slug) {
 
 // every visible product, fetched once per page
 let allPromise;
-export function getAllProducts() { allPromise ||= getProducts({ limit: 100 }); return allPromise; }
+export function getAllProducts() {
+  allPromise ||= getProducts({ limit: 100 }).then((list) => {
+    try {
+      const m = {};
+      for (const p of list) { const id = (String(p.image || '').match(/media\/([^/?#]+)/) || [])[1]; if (id) m[p.slug] = id; }
+      sessionStorage.setItem('blair-img', JSON.stringify(m));
+    } catch (e) {}
+    return list;
+  });
+  return allPromise;
+}
 
 // the live product list behind a site category: a Wix collection id, or 'digital' for every digital product
 export async function getCategory(key) {

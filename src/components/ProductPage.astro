@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { services, categories, money } from '../data/services.js';
-import { cover } from '../data/media.js';
+import { ppCover } from '../data/media.js';
 import { clip } from '../data/seo.js';
 import '../styles/services.css';
 
@@ -24,7 +24,8 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
       <div class="pp-in">
         <div class="pp-media" data-gal>
           <div class="pp-frame">
-            <img data-main src={cover(s.slug, 1000) || ''} alt={`${s.name}`} width="1000" height="1250" />
+            <img data-main src={ppCover(s.slug, 1000) || ''} alt={`${s.name}`} width="1000" height="1250" />
+            <script is:inline>try{var m=JSON.parse(sessionStorage.getItem('blair-img')||'{}'),im=document.currentScript.previousElementSibling,id=m[decodeURIComponent(location.pathname.split('/').filter(Boolean).pop())];if(id&&im.src.indexOf(id)<0)im.src='https://static.wixstatic.com/media/'+id+'/v1/fill/w_1000,h_1250,al_c,q_85/'+id;}catch(e){}</script>
             <button class="gal-arr prev" type="button" aria-label="previous image" data-prev hidden>‹</button>
             <button class="gal-arr next" type="button" aria-label="next image" data-next hidden>›</button>
             <span class="gal-n" data-n hidden></span>

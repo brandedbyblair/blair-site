@@ -34,6 +34,7 @@ const head = c.title.endsWith(c.pop) ? c.title.slice(0, -c.pop.length) : '';
         : <div class="pgrid">{items.map((s) => <ProductCard s={s} />)}</div>}
     </div>
   </section>
+  <script is:inline>try{var m=JSON.parse(sessionStorage.getItem('blair-img')||'{}');document.querySelectorAll('[data-live] .pcard').forEach(function(a){var s=decodeURIComponent((a.getAttribute('href')||'').split('/').pop()),id=m[s],im=a.querySelector('.cov img');if(id&&im&&im.src.indexOf(id)<0)im.src='https://static.wixstatic.com/media/'+id+'/v1/fill/w_600,h_750,al_t,q_85,enc_auto/'+id;});}catch(e){}</script>
   {notes && <GoodToKnow />}
   <CtaBand {...cta} />
 </Base>

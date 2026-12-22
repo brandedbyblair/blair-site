@@ -41,5 +41,22 @@ const M = {
   'im-just-a-girl-business-lifestyle-planner': 'd9b440_a3012659d94a499080653e04e80f2eeb~mv2.png',
   'the-designers-playbook': 'd9b440_5f9cf50f873f4632a64eef3921e97d4b~mv2.png',
 };
-// fill to a 4:5 card, served as webp
-export const cover = (slug, w = 600) => M[slug] ? `https://static.wixstatic.com/media/${M[slug]}/v1/fill/w_${w},h_${Math.round(w * 1.25)},al_t,q_85,enc_auto/file.webp` : null;
+// at build time, pull each product's current main image from Wix so the baked page already
+// shows the latest photo (no old-photo flash). falls back to the list above if Wix can't be reached.
+const live = await (async () => {
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+    const api = 'https://www.wixapis.com';
+    const tok = await fetch(`${api}/oauth2/token`, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clientId: 'd308dd65-f458-425c-94c9-ef8e971f8b66', grantType: 'anonymous' }) }).then((r) => r.json());
+    const { products = [] } = await fetch(`${api}/stores-reader/v1/products/query`, { method: 'POST', signal: ctl.signal, headers: { Authorization: tok.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ query: { paging: { limit: 100 } } }) }).then((r) => r.json());
+    clearTimeout(t);
+    const out = {};
+    for (const p of products) { const id = (String(p.media?.mainMedia?.image?.url || '').match(/media\/([^/?#]+)/) || [])[1]; if (id && p.slug) out[p.slug] = id; }
+    return out;
+  } catch (e) { return {}; }
+})();
+const id = (slug) => live[slug] || M[slug];
+// card cover (4:5, top-aligned): same url the live grid script builds, so nothing swaps
+export const cover = (slug, w = 600) => id(slug) ? `https://static.wixstatic.com/media/${id(slug)}/v1/fill/w_${w},h_${Math.round(w * 1.25)},al_t,q_85,enc_auto/${id(slug)}` : null;
+// product page main image (4:5, centered): same url the product page gallery builds
+export const ppCover = (slug, w = 1000) => id(slug) ? `https://static.wixstatic.com/media/${id(slug)}/v1/fill/w_${w},h_${Math.round(w * 1.25)},al_c,q_85/${id(slug)}` : null;
