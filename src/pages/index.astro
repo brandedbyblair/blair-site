@@ -543,6 +543,7 @@ if (!calm) {
 const typed = document.querySelector('.typed');
 if (typed) {
   const W = JSON.parse(typed.dataset.words);
+  if (matchMedia('(max-width:900px)').matches) W.forEach(w => { if (w[1] === '#ffffff') w[1] = '#ffe562'; });
   const set = (i) => typed.style.setProperty('--wc', W[i][1]);
   set(W.length - 1);
   if (!calm) {
