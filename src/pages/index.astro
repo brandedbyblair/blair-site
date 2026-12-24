@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { live as vibs } from '../data/vibs.js';
+import { live } from '../data/vibs.js';
+// homepage order: mixed up from the portfolio, Mariah in the middle on desktop
+const order = ['kluxeallure','thewettaway','belashedbyalii','mariah-the-scientist','diamond-factory-beauty','velisse','the-k-kollectionn','shevault','minksxasia'];
+const vibs = [...live].sort((a, b) => (order.indexOf(a.slug) + 99) % 99 - (order.indexOf(b.slug) + 99) % 99);
 const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
 const logos = ['monaleo','kash-hair-collective','mariah-the-scientist','allure','kluxeallure','playhouse-hair','sew-vain-beauty','shevault','velisse-hair','vanity-strands','her-haus-of-hair'];
 const facts = [
@@ -208,9 +211,9 @@ const marquee = Array(10).fill('allergic to boring');
 <style>
 /* hero */
 .hero{padding:72px 0 100px;overflow:hidden;background:#fff}
-.hero-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.hero-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
 .hero-art{order:-1}
-.hero h1{font-size:clamp(52px,6.8vw,104px)}
+.hero h1{font-size:clamp(44px,6vw,88px)}
 .typed-wrap{white-space:nowrap}
 .typed{color:var(--wc,#ff48ba);text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink);transition:color .2s}
 .caret{display:inline-block;width:.07em;height:.78em;background:var(--ink);margin-left:.06em;vertical-align:-.04em;animation:caret 1s steps(1) infinite}
