@@ -1,15 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { live as vibs } from '../data/vibs.js';
 const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
 const logos = ['monaleo','kash-hair-collective','mariah-the-scientist','allure','kluxeallure','playhouse-hair','sew-vain-beauty','shevault','velisse-hair','vanity-strands','her-haus-of-hair'];
-const vibs = [
-  ['Mariah the Scientist','official tour merch','vib-mariah-the-scientist-cover','var(--pink)'],
-  ['SheVault','website + packaging','vib-shevault-cover','var(--green)'],
-  ['MinksXAsia','full rebrand','vib-minksxasia-cover','var(--cyan)'],
-  ['Velissé Hair','full rebrand','vib-velisse-cover','var(--pink)'],
-  ['BeLashedByAlii','full rebrand','vib-belashedbyalii-cover','var(--pink-soft)'],
-  ['KLuxeAllure','packaging + content','vib-kluxeallure-cover','var(--mint)'],
-];
 const facts = [
   ['Jesus first, everything else second','✝'],
   ["i'm probably playing fortnite after i close my laptop",'🎮'],
@@ -101,21 +94,20 @@ const marquee = Array(10).fill('allergic to boring');
     <div class="logo-row"><div class="logo-track">{[...logos,...logos].map(l => <img src={`${IMG}/blair-logo-${l}.png`} alt="" loading="lazy" />)}</div></div>
   </section>
 
-  <!-- VIBs: pinned horizontal scroll -->
+  <!-- VIBs: covers glide sideways with the scroll -->
   <section class="vibs" id="vibs">
-    <div class="vibs-pin">
-      <div class="wrap vibs-head">
-        <h2>my <span class="pop" style="--pc:var(--pink)">VIBs</span> <img src="/brand/smiley.svg" alt="" class="stk-inline" loading="lazy" /></h2>
-        <p>very important brands. the ones who got the full experience.</p>
-        <a href="/portfolio" class="btn btn-cyan">browse the portfolio</a>
-      </div>
-      <div class="vibs-table">
-        {vibs.map(([name, what, img, col], i) => (
-          <article class="vcard" style={`--tilt:${i % 2 ? 2.5 : -2.5}deg`}>
-            <img src={`${IMG}/blair-${img}.webp`} alt={`${name} project`} loading="lazy" />
-            <span class="sticker vtag" style={`background:${col}`}>{what}</span>
-            <h3>{name}</h3>
-          </article>
+    <div class="wrap vibs-head">
+      <h2>my <span class="pop" style="--pc:var(--pink)">VIBs</span> <img src="/brand/smiley.svg" alt="" class="stk-inline" loading="lazy" /></h2>
+      <p>very important brands. the ones who got the full experience.</p>
+      <a href="/portfolio" class="btn btn-cyan">browse the portfolio</a>
+    </div>
+    <div class="vibs-rail">
+      <div class="vibs-track">
+        {vibs.map((v) => (
+          <a href={`/${v.slug}`} class="vcard">
+            <span class="vimg"><img src={`${IMG}/${v.cover}`} alt={`${v.name} by Branded by Blair`} loading="lazy" /></span>
+            <h3>{v.name}</h3>
+          </a>
         ))}
       </div>
     </div>
@@ -328,16 +320,18 @@ const marquee = Array(10).fill('allergic to boring');
 
 /* vibs */
 .vibs{background:var(--ink);color:#fff;overflow:hidden}
-.vibs-pin{height:100vh;display:flex;flex-direction:column;padding:120px 0 100px}
-.vibs-head{display:flex;align-items:end;gap:32px;margin-bottom:18px}
+.vibs{padding:120px 0 130px}
+.vibs-head{display:flex;align-items:end;gap:32px;margin-bottom:56px}
 .vibs-head h2{font-size:clamp(56px,7vw,104px)}
 .vibs-head p{max-width:300px;color:#ddd}
 .vibs-head .btn{margin-left:auto}
-.vibs-table{position:relative;flex:1;min-height:0;margin:24px 4vw 0}
-.vcard{--cw:min(200px,14.5vw,22vh);position:absolute;left:50%;top:50%;width:var(--cw);margin:calc(var(--cw) * -0.72) 0 0 calc(var(--cw) * -0.5)}
-.vcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:2.5px solid #fff;box-shadow:6px 8px 0 rgba(255,255,255,.25)}
-.vcard h3{display:inline-block;font-size:19px;margin-top:10px;background:var(--ink);padding:4px 8px 6px;border-radius:8px}
-.vtag{color:var(--ink);top:14px;left:-12px}
+.vibs-rail{overflow:hidden}
+.vibs-track{display:flex;gap:clamp(16px,2vw,30px);width:max-content;padding:0 4vw;will-change:transform}
+.vcard{display:block;width:clamp(200px,19vw,290px);text-decoration:none;color:#fff;text-align:center}
+.vimg{display:block;aspect-ratio:3/4;overflow:hidden;box-shadow:0 30px 50px -30px rgba(0,0,0,.9)}
+.vimg img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.vcard h3{font-size:17px;letter-spacing:-.02em;margin-top:14px;font-weight:600}
+@media (hover:hover){.vcard:hover .vimg img{transform:scale(1.04)}.vcard:hover h3{text-decoration:underline;text-underline-offset:4px}}
 
 /* about */
 .about{padding:120px 0 130px;background:var(--pink-soft);border-block:2.5px solid var(--ink)}
@@ -436,9 +430,10 @@ const marquee = Array(10).fill('allergic to boring');
   .fact{font-size:15px}
   .lead{font-size:17px}
   .vibs-head .btn{margin-left:0}
-  .vibs-pin{height:auto;padding:90px 0 110px}
-  .vibs-table{height:auto;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 4vw 20px}
-  .vcard{position:relative;left:auto;top:auto;margin:0;width:72vw;flex-shrink:0;scroll-snap-align:center}
+  .vibs{padding:90px 0 100px}
+  .vibs-head{margin-bottom:36px}
+  .vcard{width:52vw}
+  .vcard h3{font-size:15px}
   .pass{grid-template-columns:1fr 84px}.pass::before,.pass::after{right:72px}.pass-route strong{font-size:40px}
   .verse-in{flex-direction:column;align-items:start}
   .gc-in{padding:32px 24px}
@@ -515,20 +510,14 @@ if (!calm) {
     gsap.from(w, { rotate: 14, y: 20, opacity: 0, duration: .8, ease: 'back.out(2)', scrollTrigger: { trigger: w, start: 'top 85%' } });
   });
 
-  // VIBs: cards start as one stacked deck, then get dealt out across the table as you scroll (desktop)
-  ScrollTrigger.matchMedia({
-    '(min-width: 901px)': () => {
-      const cards = gsap.utils.toArray('.vcard');
-      const table = document.querySelector('.vibs-table');
-      const spots = [[-0.38,-0.24,-8],[-0.02,-0.27,4],[0.36,-0.22,7],[-0.24,0.25,5],[0.12,0.23,-5],[0.4,0.26,-9]];
-      gsap.set(cards, { x: 0, y: 0, rotate: (i) => (i - 2.5) * 3, zIndex: (i) => 10 - i });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.vibs', start: 'top top', end: '+=1400', pin: true, scrub: 1, invalidateOnRefresh: true } });
-      const room = () => Math.max(0, (table.clientHeight - cards[0].offsetHeight) / 2);
-      const single = () => table.clientHeight < cards[0].offsetHeight * 1.85;
-      tl.to(cards, { x: (i) => single() ? (-0.4 + i * 0.16) * table.clientWidth : spots[i][0] * table.clientWidth, y: (i) => single() ? (i % 2 ? 1 : -1) * table.clientHeight * 0.07 : Math.sign(spots[i][1]) * room(), rotate: (i) => spots[i][2], duration: 1, stagger: .18, ease: 'power2.out' })
-        .from('.vtag', { scale: 0, rotate: -40, duration: .25, stagger: .08, ease: 'back.out(3)' }, '-=.4');
-    },
-  });
+  // VIBs: the row of covers slides left as you scroll down, right as you scroll up
+  {
+    const track = document.querySelector('.vibs-track');
+    if (track) gsap.fromTo(track, { x: 0 }, {
+      x: () => -(track.scrollWidth - window.innerWidth) - window.innerWidth * 0.04, ease: 'none',
+      scrollTrigger: { trigger: '.vibs-rail', start: 'top 85%', end: 'bottom 10%', scrub: 0.6, invalidateOnRefresh: true },
+    });
+  }
 
   // fun facts slap on like stickers
   gsap.from('.fact', { x: -30, rotate: () => gsap.utils.random(-6, 6), opacity: 0, duration: .5, stagger: .09, ease: 'back.out(2.4)', scrollTrigger: { trigger: '.facts', start: 'top 80%' } });
