@@ -545,9 +545,9 @@ if (typed) {
   const W = JSON.parse(typed.dataset.words);
   if (matchMedia('(max-width:900px)').matches) W.forEach(w => { if (w[1] === '#ffffff') w[1] = '#ffe562'; });
   const set = (i) => typed.style.setProperty('--wc', W[i][1]);
-  set(W.length - 1);
+  set(0);
   if (!calm) {
-    let wi = W.length - 1, ci = W[wi][0].length, del = true;
+    let wi = 0, ci = W[wi][0].length, del = true;
     const step = () => {
       let d = 85;
       if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % W.length; set(wi); ci = 0; d = 260; } }
