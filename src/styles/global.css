@@ -3,7 +3,7 @@
 @font-face{font-family:"General Sans";src:url(/fonts/GeneralSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"General Sans";src:url(/fonts/GeneralSans-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Departure Mono";src:url(/fonts/DepartureMono-Regular.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Gochi Hand";src:url(/fonts/GochiHand-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gareh";src:url(/fonts/Gareh.woff2) format("woff2");font-display:swap;size-adjust:92%}
 @font-face{font-family:"Inter Fallback";src:url(/fonts/Inter-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
@@ -21,7 +21,7 @@
   --f-head:"Helvetica Neue",Helvetica,"Inter Fallback",Arial,sans-serif;
   --f-body:"General Sans",system-ui,sans-serif;
   --f-pixel:"Departure Mono",ui-monospace,monospace;
-  --f-hand:"Gochi Hand",cursive;
+  --f-hand:"Gareh",cursive;
 
   --radius:22px;
   --shadow:0 2px 0 var(--ink),0 18px 40px -18px rgba(17,17,17,.45);
