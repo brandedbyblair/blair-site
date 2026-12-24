@@ -356,7 +356,7 @@ const marquee = Array(10).fill('allergic to boring');
 
 /* trip */
 .trip{position:relative;padding:130px 0;border-block:2.5px solid var(--ink)}
-.trip-copy{background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:40px;box-shadow:10px 10px 0 var(--ink)}
+.trip-copy{background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:40px;box-shadow:0 30px 60px -34px rgba(17,17,17,.45)}
 .trip-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .trip h2{font-size:clamp(52px,6.4vw,96px)}
 .sub{font:600 26px var(--f-body);margin:12px 0 20px}
@@ -419,6 +419,7 @@ const marquee = Array(10).fill('allergic to boring');
 
 @media (max-width:900px){
   .hero-in,.about-in,.trip-in,.gc-in{grid-template-columns:1fr}
+  .pass{display:none}
   .vibs-head{flex-direction:column;align-items:start}
   .stk-allergic{width:118px;top:-44px;right:3vw}
   .stk-squig{width:58px;top:70px;left:4vw}
