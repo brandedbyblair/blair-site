@@ -1,85 +1,62 @@
 ---
 import { clip } from '../data/seo.js';
 import Base from '../layouts/Base.astro';
-import { vibs } from '../data/vibs.js';
+import { live } from '../data/vibs.js';
+import sizes from '../data/vib-sizes.json';
 import '../styles/vibs.css';
 const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
 export function getStaticPaths() {
-  return vibs.map((v, k) => ({ params: { vib: v.slug }, props: { v, next: vibs[(k + 1) % vibs.length] } }));
+  return live.map((v, k) => ({ params: { vib: v.slug }, props: { v, next: live[(k + 1) % live.length] } }));
 }
 const { v, next } = Astro.props;
 const src = (f) => `${IMG}/${f}`;
-const words = v.title.split(' ');
+const ar = (f) => { const s = sizes[f] || [4, 3]; return s[0] / s[1]; };
+const hs = sizes[v.hero] || [3, 2];
 ---
-<Base title={`${v.name} case study | Branded by Blair`} description={clip(`${v.name}: ${v.title}. ${v.card}`)} og="portfolio">
-  <div style={`--c:${v.color}`}>
-    <section class="cs-hero">
-      <div class="wrap">
-        <a href="/portfolio" class="crumb" style="display:inline-flex;align-items:center;gap:8px;font:400 14px var(--f-pixel);text-decoration:none;margin-bottom:26px;padding:7px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink)">← my VIBs</a>
-        <div class="cs-hero-in">
-          <div>
-            <span class="cs-kick">{v.kicker}</span>
-            <h1>{v.name}</h1>
-            <p class="cs-title">{v.title}</p>
-            <p class="cs-intro">{v.intro}</p>
-            <div class="chips2">{v.tags.map((t) => <span>{t}</span>)}</div>
-          </div>
-          <div class="cs-media">
-            <div class="frame"><img src={src(v.hero)} alt={`${v.name} hero`} style={`object-position:${v.pos || 'center 25%'}`} /></div>
-            <span class="cap">{v.heroCap}</span>
-          </div>
+<Base title={`${v.name} case study | Branded by Blair`} description={clip(`${v.name}: ${v.line} ${v.story[0]}`)} og="portfolio">
+  <article class="cs2">
+    <div class="wrap">
+      <a href="/portfolio" class="cs2-back">← all VIBs</a>
+      <h1>{v.name}</h1>
+
+      <div class="cs2-top">
+        <div class="cs2-story">
+          {v.story.map((p) => <p>{p}</p>)}
+          {v.link && <a class="visit" href={v.link.href} target="_blank" rel="noopener">visit {v.link.label} ↗</a>}
         </div>
+        <aside class="cs2-details">
+          <dl>
+            {v.details.map(([k, val]) => <div class="r"><dt>{k}</dt><dd>{val}</dd></div>)}
+            {v.palette && <div class="r"><dt>palette</dt><dd class="cs2-sw">{v.palette.map((c) => <i style={`background:${c}`} title={c}></i>)}</dd></div>}
+          </dl>
+          {v.photo && <figure class="cs2-photo"><img src={src(v.photo.src)} alt={v.photo.cap} loading="lazy" /><span>{v.photo.cap}</span></figure>}
+        </aside>
       </div>
-    </section>
 
-    <div class="stats" style={`--n:${v.stats.length}`}>
-      {v.stats.map(([n, l]) => <div class="stat"><b>{n}</b><span>{l}</span></div>)}
-    </div>
+      <div class="cs2-hero"><img src={src(v.hero)} alt={`${v.name} presentation`} width={hs[0]} height={hs[1]} /></div>
 
-    {v.sections.map((s) => {
-      const parts = s.title.split(' ');
-      const last = parts.pop();
-      const head = (
-        <div class="cs-sec-h">
-          <h2>{parts.join(' ')} <span class="pop" style={`--pc:${v.color}`}>{last}</span></h2>
-          {s.text && <p>{s.text}</p>}
-        </div>
-      );
-      if (s.type === 'deck') return (
-        <section class="cs-sec"><div class="wrap">{head}</div><div class="deck">{s.imgs.map((f) => <img src={src(f)} alt="" loading="lazy" />)}</div></section>
-      );
-      if (s.type === 'feature') return (
-        <section class="cs-sec"><div class="wrap"><div class="feat">
-          <img src={src(s.imgs[0])} alt="" loading="lazy" />
-          <div><span class="px" style="font-size:13px">{s.label}</span><h2>{s.title}</h2><p>{s.text}</p>{s.link && <a href={s.link} class="btn btn-ink" target="_blank" rel="noopener">{s.linkLabel} →</a>}</div>
-        </div></div></section>
-      );
-      if (s.type === 'site') return (
-        <section class="cs-sec"><div class="wrap">{head}
-          <div class="site">
-            <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>{s.url}</span></div><div class="bview" tabindex="0" aria-label={`${v.name} homepage preview, scrollable`}><img src={src(s.desktop)} alt={`${v.name} homepage`} loading="lazy" /></div></div>
-            {s.phones && <div class="phones">{s.phones.map((f) => <div class="phone"><img src={src(f)} alt={`${v.name} mobile`} loading="lazy" /></div>)}</div>}
+      <div class="cs2-grid">
+        {v.rows.map((r) => (
+          <div class="cs2-row">
+            {r.map((m) => <figure style={`flex:${ar(m)};aspect-ratio:${ar(m)}`}><img src={src(m)} alt={`${v.name} mockup`} loading="lazy" /></figure>)}
           </div>
-          {s.link && <div class="site-cta"><a href={s.link} class="btn btn-pink" target="_blank" rel="noopener">visit the site →</a></div>}
-        </div></section>
-      );
-      return (
-        <section class="cs-sec"><div class="wrap">{head}
-          <div class:list={['gal', { one: s.imgs.length === 1, narrow: s.narrow }]} style={`--cols:${s.imgs.length === 4 ? 4 : Math.min(s.imgs.length, 3)}`}>{s.imgs.map((f) => <img src={src(f)} alt="" loading="lazy" />)}</div>
-        </div></section>
-      );
-    })}
+        ))}
+      </div>
 
-    <div class="cs-mq" aria-hidden="true"><div class="tr">{[...v.marquee, ...v.marquee, ...v.marquee, ...v.marquee].map((t) => <span>{t}</span>)}</div></div>
+      {v.review && (
+        <section class="cs2-review">
+          <blockquote>“{v.review.quote}”</blockquote>
+          <cite>{v.review.by}</cite>
+        </section>
+      )}
 
-    <section class="nextv">
-      <div class="wrap">
-        <a href={`/${next.slug}`} style={`--c:${next.color}`}>
-          <div><small>next VIB</small><h2>{next.name}</h2><span class="btn btn-ink">next case study →</span></div>
-          <img src={src(next.cover)} alt="" loading="lazy" style={`object-position:${next.pos || 'center 25%'}`} />
+      <nav class="cs2-next">
+        <a href={`/${next.slug}`}>
+          <div><small>next VIB</small><b>{next.name} →</b></div>
+          <img src={src(next.cover)} alt="" loading="lazy" />
         </a>
-        <a href="/portfolio" class="all" style="all:unset;display:inline-block;margin-top:26px;font-weight:600;cursor:pointer;text-decoration:underline">← all my VIBs</a>
-      </div>
-    </section>
-  </div>
+      </nav>
+    </div>
+  </article>
+  <div style="height:clamp(60px,8vw,110px)"></div>
 </Base>

@@ -1,5 +1,5 @@
 import { services } from '../data/services.js';
-import { vibs } from '../data/vibs.js';
+import { live as vibs } from '../data/vibs.js';
 import { seo, SITE, NOINDEX } from '../data/seo.js';
 
 const pages = import.meta.glob('./*.astro');
