@@ -106,7 +106,6 @@ const raw = [
     ],
     details: [['scope', 'packaging, flyers, email flows, website']],
     palette: ['#4a0011', '#2c000a', '#f6cfd0'],
-    cover: 'hero',
     rows: [[4], [2, 3], [5], [1, 7], [6]],
   },
   { slug: 'kash-hair-collective', name: 'Kash Hair Collective', line: 'bright, fun branding with a candy box finish.', soon: true },
