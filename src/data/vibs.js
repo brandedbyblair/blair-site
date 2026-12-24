@@ -62,7 +62,7 @@ const raw = [
     ],
     details: [['scope', 'rebrand, creative direction, logo suite, website, packaging, labels'], ['client since', '2025']],
     palette: ['#ff46ab', '#141414', '#c9c9cc'],
-    rows: [[3], [2, 4], [5], [6, 1], [7]],
+    rows: [[3], [2, 6], [5], [4, 1], [7]],
   },
   {
     slug: 'kluxeallure', name: 'KLuxeAllure',
