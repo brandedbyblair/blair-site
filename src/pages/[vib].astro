@@ -17,23 +17,23 @@ const hs = sizes[v.hero] || [3, 2];
   <article class="cs2">
     <div class="wrap">
       <a href="/portfolio" class="cs2-back">← all VIBs</a>
-      <h1>{v.name}</h1>
-
       <div class="cs2-top">
-        <div class="cs2-story">
-          {v.story.map((p) => <p>{p}</p>)}
-          {v.link && <a class="visit" href={v.link.href} target="_blank" rel="noopener">visit {v.link.label} ↗</a>}
-        </div>
-        <aside class="cs2-details">
-          <dl>
-            {v.details.map(([k, val]) => <div class="r"><dt>{k}</dt><dd>{val}</dd></div>)}
-            {v.palette && <div class="r"><dt>palette</dt><dd class="cs2-sw">{v.palette.map((c) => <i style={`background:${c}`} title={c}></i>)}</dd></div>}
-          </dl>
+        <div>
+          <h1>{v.name}</h1>
+          <div class="cs2-story">
+            {v.story.map((p) => <p>{p}</p>)}
+            {v.link && <a class="visit" href={v.link.href} target="_blank" rel="noopener">visit {v.link.label} ↗</a>}
+          </div>
+          <aside class="cs2-details">
+            <dl>
+              {v.details.map(([k, val]) => <div class="r"><dt>{k}</dt><dd>{val}</dd></div>)}
+              {v.palette && <div class="r"><dt>palette</dt><dd class="cs2-sw">{v.palette.map((c) => <i style={`background:${c}`} title={c}></i>)}</dd></div>}
+            </dl>
+          </aside>
           {v.photo && <figure class="cs2-photo"><img src={src(v.photo.src)} alt={v.photo.cap} loading="lazy" /><span>{v.photo.cap}</span></figure>}
-        </aside>
+        </div>
+        <div class="cs2-hero"><img src={src(v.hero)} alt={`${v.name} presentation`} width={hs[0]} height={hs[1]} /></div>
       </div>
-
-      <div class="cs2-hero"><img src={src(v.hero)} alt={`${v.name} presentation`} width={hs[0]} height={hs[1]} /></div>
 
       <div class="cs2-grid">
         {v.rows.map((r) => (

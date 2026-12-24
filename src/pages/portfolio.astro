@@ -5,8 +5,6 @@ import { vibs } from '../data/vibs.js';
 import '../styles/vibs.css';
 import '../styles/services.css';
 const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
-const cols = [vibs.filter((_, k) => k % 2 === 0), vibs.filter((_, k) => k % 2 === 1)];
-const num = (v) => String(vibs.indexOf(v) + 1).padStart(2, '0');
 ---
 <Base title="portfolio | Branded by Blair" description="my VIBs: very important brands who got the full experience. branding, websites, packaging and creative direction for beauty brands.">
   <section class="vb-head">
@@ -20,19 +18,15 @@ const num = (v) => String(vibs.indexOf(v) + 1).padStart(2, '0');
   </section>
   <section>
     <div class="wrap vb-grid">
-      {cols.map((col) => (
-        <div class="vb-col">
-          {col.map((v) => (
-            <a href={`/${v.slug}`} class="vb-card">
-              <div class="img">
-                <img src={`${IMG}/${v.cover}`} alt={`${v.name} by Branded by Blair`} loading="lazy" />
-                {v.soon && <span class="soon">coming soon</span>}
-              </div>
-              <div class="meta"><h2>{v.name}</h2><span class="n">{num(v)}</span></div>
-              <p>{v.line}</p>
-            </a>
-          ))}
-        </div>
+      {vibs.map((v) => (
+        <a href={`/${v.slug}`} class="vb-card">
+          <div class="img">
+            <img src={`${IMG}/${v.cover}`} alt={`${v.name} by Branded by Blair`} loading="lazy" />
+            {v.soon && <span class="soon">coming soon</span>}
+          </div>
+          <h2>{v.name}</h2>
+          <p>{v.line}</p>
+        </a>
       ))}
     </div>
   </section>
