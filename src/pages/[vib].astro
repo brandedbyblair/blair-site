@@ -1,5 +1,5 @@
 ---
-import { clip } from '../data/seo.js';
+import { clip, SITE } from '../data/seo.js';
 import Base from '../layouts/Base.astro';
 import { live } from '../data/vibs.js';
 import sizes from '../data/vib-sizes.json';
@@ -12,8 +12,13 @@ const { v, next } = Astro.props;
 const src = (f) => `${IMG}/${f}`;
 const ar = (f) => { const s = sizes[f] || [4, 3]; return s[0] / s[1]; };
 const hs = sizes[v.hero] || [3, 2];
+// scope words link to the matching service page (internal links, same visible text)
+const SVC = [[/website/, '/websites'], [/logo suite|branding suite|rebrand|full rebrand/, '/logo-design'], [/creative direction/, '/creative-direction'], [/packaging|labels|print|flyers/, '/branding'], [/social content|email flows/, '/the-clique']];
+const linkify = (val) => val.split(', ').map((w) => ({ w, href: (SVC.find(([re]) => re.test(w)) || [])[1] }));
+const ogImage = `${SITE}/og/vib-${v.slug}.jpg`;
+const schema = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${v.name} case study`, description: v.line, url: `${SITE}/${v.slug}`, image: ogImage, creator: { '@type': 'Organization', name: 'Branded by Blair', url: SITE } }];
 ---
-<Base title={`${v.name} case study | Branded by Blair`} description={clip(`${v.name}: ${v.line} ${v.story[0]}`)} og="portfolio">
+<Base title={`${v.name} case study | Branded by Blair`} description={clip(`${v.name}: ${v.line} ${v.story[0]}`)} ogImage={ogImage} crumbs={[["portfolio", "/portfolio"], [v.name, `/${v.slug}`]]} schema={schema}>
   <article class="cs2">
     <div class="wrap">
       <a href="/portfolio" class="cs2-back">← all VIBs</a>
@@ -26,19 +31,19 @@ const hs = sizes[v.hero] || [3, 2];
           </div>
           <aside class="cs2-details">
             <dl>
-              {v.details.map(([k, val]) => <div class="r"><dt>{k}</dt><dd>{val}</dd></div>)}
+              {v.details.map(([k, val]) => <div class="r"><dt>{k}</dt><dd>{k === 'scope' ? linkify(val).map((x, i) => <>{i > 0 && ', '}{x.href ? <a href={x.href}>{x.w}</a> : x.w}</>) : val}</dd></div>)}
               {v.palette && <div class="r"><dt>palette</dt><dd class="cs2-sw">{v.palette.map((c) => <i style={`background:${c}`} title={c}></i>)}</dd></div>}
             </dl>
           </aside>
           {v.photo && <figure class="cs2-photo"><img src={src(v.photo.src)} alt={v.photo.cap} loading="lazy" /><span>{v.photo.cap}</span></figure>}
         </div>
-        <div class="cs2-hero"><img src={src(v.hero)} alt={`${v.name} presentation`} width={hs[0]} height={hs[1]} /></div>
+        <div class="cs2-hero"><img src={src(v.hero)} alt={`${v.name} brand presentation by Branded by Blair`} width={hs[0]} height={hs[1]} /></div>
       </div>
 
       <div class="cs2-grid">
         {v.rows.map((r) => (
           <div class="cs2-row">
-            {r.map((m) => <figure style={`flex:${ar(m)};aspect-ratio:${ar(m)}`}><img src={src(m)} alt={`${v.name} mockup`} loading="lazy" /></figure>)}
+            {r.map((m, k) => <figure style={`flex:${ar(m)};aspect-ratio:${ar(m)}`}><img src={src(m)} alt={`${v.name} brand design mockup by Branded by Blair`} loading="lazy" /></figure>)}
           </div>
         ))}
       </div>

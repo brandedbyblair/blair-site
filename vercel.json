@@ -15,12 +15,157 @@
       "source": "/privacy-policy",
       "destination": "/privacy",
       "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/digitalgoods",
+      "destination": "/digital-goods",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/branding-suite",
+      "destination": "/product-page/logo-branding-suite",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/wix-shopify-website-design",
+      "destination": "/product-page/shopify-website-design-new-build",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/website-revamp",
+      "destination": "/product-page/shopify-website-revamp",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/acuity-scheduling-revamp",
+      "destination": "/product-page/acuity-website-revamp",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/e-flyer",
+      "destination": "/product-page/social-media-e-flyer",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/social-media-content-creation",
+      "destination": "/product-page/content-kit",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/product-mock-up",
+      "destination": "/product-page/product-mockup",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/thank-you-card-design",
+      "destination": "/product-page/thank-you-mailer-card-design",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/hair-hang-tag-design",
+      "destination": "/product-page/hang-tag-design",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/aftercare-cards",
+      "destination": "/product-page/aftercare-card-design",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/email-campaign-template",
+      "destination": "/product-page/email-campaign",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/starter-bae-package",
+      "destination": "/packages",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/build-ya-own-package",
+      "destination": "/packages",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/the-designer-s-playbook",
+      "destination": "/product-page/the-designers-playbook",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/i-m-just-a-girl-business-lifestyle-planner",
+      "destination": "/product-page/im-just-a-girl-business-lifestyle-planner",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/pretty-girls-love-fonts-2-0",
+      "destination": "/product-page/pretty-girls-love-fonts-20",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/the-texture-club-50-ai-photos-backgrounds",
+      "destination": "/digital-goods",
+      "permanent": true
+    },
+    {
+      "source": "/category/all-products",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/blank",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/product-page/:slug",
       "destination": "/product-page/live"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.brandedbyblair.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(brand|og)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     }
   ]
 }

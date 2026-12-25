@@ -53,7 +53,7 @@
 .pcard:hover .cov img{transform:scale(1.04)}
 .pcard .tag{position:absolute;top:12px;left:12px;z-index:2;font:600 12px/1 var(--f-body);background:#fff;border-radius:999px;padding:6px 10px}
 .pcard .meta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-top:16px}
-.pcard h3{font-size:21px;letter-spacing:-.02em}
+.pcard h2{font-size:21px;letter-spacing:-.02em}
 .pcard .from{font:400 15px var(--f-pixel);white-space:nowrap}
 .pcard .go{font-weight:600;font-size:15px;margin-top:8px;display:inline-flex;gap:6px;align-self:center}
 .pcard:hover .go{color:var(--pink-deep)}
@@ -163,7 +163,7 @@
   .notes{grid-template-columns:1fr;gap:20px}
   .pgrid{grid-template-columns:1fr 1fr;gap:26px 14px}
   .pcard .tag{font-size:11px;padding:5px 8px;top:9px;left:9px}
-  .pcard h3{font-size:18px}
+  .pcard h2{font-size:18px}
   .pcard .meta{gap:4px;margin-top:12px}
   .pcard .from{font-size:13px;padding:0}
   .pcard .go{display:none}

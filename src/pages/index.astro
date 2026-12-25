@@ -34,10 +34,10 @@ const marquee = Array(10).fill('allergic to boring');
       <div class="hero-art" data-art style="--c:var(--pink)">
         <div class="art-blob" aria-hidden="true"></div>
         <button class="head" type="button" data-head aria-label="tap to change hannah's colorway">
-          <img src="/img/char-pink.webp" alt="illustrated hannah, curly hair and cat-eye glasses" class="on" width="720" height="647" />
-          <img src="/img/char-cyan.webp" alt="" width="720" height="647" />
-          <img src="/img/char-green.webp" alt="" width="720" height="647" />
-          <img src="/img/char-yellow.webp" alt="" width="720" height="647" />
+          <img fetchpriority="high" src="/img/char-pink.webp" srcset="/img/char-pink-400.webp 400w, /img/char-pink.webp 720w" sizes="(max-width: 900px) 310px, 520px" alt="illustrated hannah, curly hair and cat-eye glasses" class="on" width="720" height="647" />
+          <img decoding="async" src="/img/char-cyan.webp" srcset="/img/char-cyan-400.webp 400w, /img/char-cyan.webp 720w" sizes="(max-width: 900px) 310px, 520px" alt="" width="720" height="647" />
+          <img decoding="async" src="/img/char-green.webp" srcset="/img/char-green-400.webp 400w, /img/char-green.webp 720w" sizes="(max-width: 900px) 310px, 520px" alt="" width="720" height="647" />
+          <img decoding="async" src="/img/char-yellow.webp" srcset="/img/char-yellow-400.webp 400w, /img/char-yellow.webp 720w" sizes="(max-width: 900px) 310px, 520px" alt="" width="720" height="647" />
         </button>
         <span class="art-bubble">hiii, i'm hannah!</span>
         <svg class="spark s1" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z" fill="#ff48ba"/></svg>

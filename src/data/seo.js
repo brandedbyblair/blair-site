@@ -2,58 +2,62 @@
 // `og` is the share image in /public/og (shown when a link is posted in texts, dms, slack etc).
 // pages not listed here fall back to the title/description the page passes to <Base>.
 
-export const SITE = 'https://brandedbyblair.com';
+export const SITE = 'https://www.brandedbyblair.com';
+export const PROD_HOST = 'www.brandedbyblair.com';
 export const NOINDEX = ['/thank-you', '/bon-voyage', '/404', '/product-page/live'];
+
+// breadcrumb parents for the service pages (home > services > page)
+export const UNDER_SERVICES = ['/packages', '/websites', '/logo-design', '/branding', '/creative-direction', '/the-clique', '/the-girls-trip'];
 
 export const seo = {
   '/': {
-    title: 'Branded by Blair | branding + websites for beauty brands',
-    description: 'a creative studio for lash, hair and beauty brands that refuse to blend in. logo suites, shopify websites, packaging and launch content that look like you.',
+    title: 'Branded by Blair | branding, websites + packaging design',
+    description: 'a creative studio for women-led brands that refuse to blend in. brand identity design, custom websites, packaging and creative direction with personality.',
     og: 'home',
   },
   '/services': {
     title: 'services: branding, websites + packaging | Branded by Blair',
-    description: 'every way to work with me in one place: brand packages, shopify websites, logo suites, packaging, creative direction, monthly graphics and the girls\' trip.',
+    description: 'every way to work with the studio: brand identity packages, shopify websites, logo suites, packaging, creative direction, monthly graphics and the girls\' trip.',
     og: 'services',
   },
   '/packages': {
-    title: 'brand packages for lash + hair brands | Branded by Blair',
-    description: 'logo, website, packaging and launch pieces bundled into one package, so your lash, hair or beauty brand matches everywhere from day one. payment plans available.',
+    title: 'brand identity packages | Branded by Blair',
+    description: 'logo, website, packaging and launch pieces in one package, so your brand matches everywhere from day one. options for product brands and service providers.',
     og: 'packages',
   },
   '/websites': {
-    title: 'shopify websites for beauty brands | Branded by Blair',
-    description: 'custom shopify builds and revamps for lash, hair and beauty product brands, plus acuity revamps for service providers. you stay in control of your store.',
+    title: 'custom shopify website design | Branded by Blair',
+    description: 'custom shopify builds and revamps for product-based brands, plus acuity revamps for service providers. designed around your brand, built so you stay in control.',
     og: 'websites',
   },
   '/logo-design': {
-    title: 'logo suites for beauty brands | Branded by Blair',
-    description: 'a full logo suite for your lash, hair or beauty brand: main logo, alternate, submark, colors, fonts and every file you\'ll need, plus brand guidelines if you want them.',
+    title: 'logo design + brand identity suites | Branded by Blair',
+    description: 'a full logo suite for your brand: main logo, alternate logo, submark, colors, fonts and every file you need, plus brand guidelines if you want them.',
     og: 'logo-design',
   },
   '/branding': {
-    title: 'packaging + print design for beauty brands | Branded by Blair',
-    description: 'lash trays, mailer boxes, product labels, thank you cards, hang tags, flyers, email campaigns and e-books. branded pieces for beauty brands, booked one at a time.',
+    title: 'packaging + print design | Branded by Blair',
+    description: 'mailer boxes, product labels, lash trays, hang tags, thank you cards, flyers, email campaigns and e-books. branded pieces for product brands, booked one by one.',
     og: 'branding',
   },
   '/digital-goods': {
     title: 'digital goods for designers + brand owners | Branded by Blair',
-    description: 'playbooks, design tutorials, font guides, planners and content guides from my desk to yours, for designers leveling up and beauty brands doing it themselves for now.',
+    description: 'playbooks, design tutorials, font guides, planners and content guides from the studio, for designers leveling up and brand owners doing it themselves for now.',
     og: 'digital-goods',
   },
   '/creative-direction': {
     title: 'photoshoot creative direction | Branded by Blair',
-    description: 'a plan for your brand shoot so every photo has a job: concept, styling, poses and shot flow for lash, hair and beauty brands launching something new.',
+    description: 'a plan for your brand shoot so every photo has a job: concept, styling, poses and shot flow for brands launching something new.',
     og: 'creative-direction',
   },
   '/the-clique': {
-    title: 'the clique: monthly graphics retainer | Branded by Blair',
-    description: 'fresh, on-brand graphics every month: flyers, reel covers, email designs, website banners and labels. a monthly design retainer for beauty brands, approval required.',
+    title: 'the clique: monthly design retainer | Branded by Blair',
+    description: 'fresh, on-brand graphics every month: flyers, reel covers, email designs, website banners and labels. a monthly design retainer for growing brands, by approval.',
     og: 'the-clique',
   },
   '/the-girls-trip': {
     title: 'the girls\' trip: a 12-week rebrand | Branded by Blair',
-    description: 'a full rebrand and relaunch for beauty brands ready for a real moment, from a brand-new identity to launch content. application only, 2 seats a quarter.',
+    description: 'a full rebrand and relaunch for brands ready for a real moment, from a brand-new identity to launch content. application only, 2 seats a quarter.',
     og: 'the-girls-trip',
   },
   '/mentorship': {
@@ -67,13 +71,13 @@ export const seo = {
     og: 'mentorship',
   },
   '/portfolio': {
-    title: 'portfolio: beauty brands i\'ve built | Branded by Blair',
-    description: 'my VIBs, very important brands: branding, websites, packaging and creative direction for lash, hair and beauty brands, plus tour merch for Mariah the Scientist.',
+    title: 'portfolio: branding + website case studies | Branded by Blair',
+    description: 'my VIBs, very important brands: branding, websites, packaging and creative direction for hair, lash and beauty brands, plus merch for Mariah the Scientist.',
     og: 'portfolio',
   },
   '/about': {
     title: 'about hannah | Branded by Blair',
-    description: 'meet hannah, the creative behind Branded by Blair: 10+ years of designing and a studio built for beauty brands that refuse to blend in.',
+    description: 'meet hannah, the designer behind Branded by Blair: 10+ years of creative experience and a studio for women-led brands that refuse to blend in.',
     og: 'about',
   },
   '/book-a-call': {
@@ -107,7 +111,7 @@ export const seo = {
     og: 'home',
   },
   '/bff-quiz': {
-    title: 'the bff test: which service fits your brand? | Branded by Blair',
+    title: 'the bff test: which service fits you? | Branded by Blair',
     description: '6 questions, 1 minute tops. find out whether your brand should start with a logo suite, a website, packaging or the whole package.',
     og: 'services',
   },

@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /thank-you
 Disallow: /bon-voyage
+Disallow: /product-page/live
 
-Sitemap: https://brandedbyblair.com/sitemap.xml
+Sitemap: https://www.brandedbyblair.com/sitemap.xml

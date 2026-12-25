@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import FreebiePopup from '../components/FreebiePopup.astro';
 import QuizPopup from '../components/QuizPopup.astro';
 import CartDrawer from '../components/CartDrawer.astro';
-import { seo, SITE, NOINDEX, ogFor } from '../data/seo.js';
+import { seo, SITE, NOINDEX, ogFor, UNDER_SERVICES } from '../data/seo.js';
 const QUIZ_PAGES = ['/services', '/packages', '/websites', '/logo-design', '/branding'];
 const NO_FREEBIE = ['/bff-quiz', '/thank-you', '/bon-voyage', '/waitlist', '/404'];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -20,7 +20,18 @@ const ogKey = page.og || props.og || ogFor(path);
 const ogImage = props.ogImage || `${SITE}/og/${ogKey || 'home'}.jpg`;
 const canonical = SITE + (path === '/' ? '/' : path);
 const noindex = props.noindex || NOINDEX.includes(path) || path.startsWith('/404');
-const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Branded by Blair', url: SITE, logo: `${SITE}/brand/logo-primary.svg`, image: `${SITE}/og/home.jpg`, description, sameAs: ['https://www.instagram.com/brandedbyblair', 'https://www.tiktok.com/@brandedbyblair', 'https://www.pinterest.com/brandedbyblair'] };
+const shortName = (t) => t.split(' | ')[0];
+const ogAlt = shortName(title) === "Branded by Blair" ? "Branded by Blair creative studio" : `${shortName(title)}, Branded by Blair`;
+// breadcrumbs: pages can pass their own (product pages, case studies); service pages get home > services > page
+const crumbList = props.crumbs || (UNDER_SERVICES.includes(path) ? [['services', '/services'], [shortName(title), path]] : path !== '/' && !noindex ? [[shortName(title), path]] : null);
+const ld = [];
+if (path === '/') {
+  ld.push({ '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Branded by Blair', url: `${SITE}/`, logo: `${SITE}/brand/logo-primary.png`, image: `${SITE}/og/home.jpg`, email: 'info@brandedbyblair.com', description, founder: { '@type': 'Person', name: 'Hannah Blair' }, sameAs: ['https://www.instagram.com/brandedbyblair', 'https://www.tiktok.com/@brandedbyblair', 'https://www.pinterest.com/brandedbyblair'] });
+  ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Branded by Blair', url: `${SITE}/`, publisher: { '@id': `${SITE}/#org` } });
+}
+if (crumbList) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['home', '/'], ...crumbList].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + href })) });
+if (UNDER_SERVICES.includes(path)) ld.push({ '@context': 'https://schema.org', '@type': 'Service', name: shortName(title), description, url: canonical, provider: { '@type': 'Organization', name: 'Branded by Blair', url: SITE } });
+if (props.schema) ld.push(...props.schema);
 ---
 <!doctype html>
 <html lang="en">
@@ -29,21 +40,30 @@ const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-  <meta property="og:type" content="website" />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+  <meta name="google-site-verification" content="4GX0OQG0dUbJWwn6RYOkiX2hHFspR_tQ7Uc67V2grfQ" />
+  <meta name="p:domain_verify" content="75ff1c301c536cb303eb1cb16114f035" />
+  <meta property="og:type" content={props.ogType || 'website'} />
   <meta property="og:site_name" content="Branded by Blair" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:secure_url" content={ogImage} />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={ogAlt} />
   <meta name="theme-color" content="#ff48ba" />
-  {path === '/' && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin />

@@ -1,8 +1,8 @@
 ---
 import ProductPage from '../../components/ProductPage.astro';
-import { services } from '../../data/services.js';
+import { allProducts } from '../../data/catalog.js';
 export function getStaticPaths() {
-  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+  return allProducts.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
 ---

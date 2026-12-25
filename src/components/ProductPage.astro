@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { services, categories, money } from '../data/services.js';
 import { ppCover } from '../data/media.js';
-import { clip } from '../data/seo.js';
+import { clip, SITE } from '../data/seo.js';
 import '../styles/services.css';
 
 const { s } = Astro.props;
@@ -15,9 +15,16 @@ const related = live ? [] : services.filter((x) => x.cat === s.cat && x.slug !==
 const isPkg = s.cat === 'packages';
 const showQty = !s.digital && s.cat !== 'calls';
 const ogKey = { packages: 'packages', websites: 'websites', 'logo-design': 'logo-design', branding: 'branding', 'digital-goods': 'digital-goods', calls: 'services' }[s.cat] || 'services';
+const url = `${SITE}/product-page/${s.slug}`;
+const img = ppCover(s.slug, 1000);
+const offer = { '@type': 'Offer', price: String(s.from ?? 0), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url };
+const schema = live ? [] : [s.digital
+  ? { '@context': 'https://schema.org', '@type': 'Product', name: s.name, description: clip(s.blurb, 300), url, ...(img && { image: img }), brand: { '@type': 'Brand', name: 'Branded by Blair' }, offers: offer }
+  : { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: clip(s.blurb, 300), url, ...(img && { image: img }), serviceType: cat?.title || 'design service', provider: { '@type': 'Organization', name: 'Branded by Blair', url: SITE }, offers: offer }];
+const crumbs = live ? null : [['services', '/services'], ...(cat ? [[cat.title, cat.path]] : []), [s.name, `/product-page/${s.slug}`]];
 const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book now';
 ---
-<Base title={live ? 'Branded by Blair' : `${s.name} | Branded by Blair`} description={clip(s.blurb)} og={ogKey} noindex={live}>
+<Base title={live ? 'Branded by Blair' : `${s.name} | Branded by Blair`} description={clip(s.blurb)} og={ogKey} noindex={live} schema={schema} crumbs={crumbs}>
   <section class="pp" style={`--c:${c}`}>
     <div class="wrap">
       <a href={back.href} class="crumb">← {back.label}</a>
@@ -44,7 +51,7 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
           <h1 data-name>{s.name}</h1>
           <div class="pp-price"><span class="amt" data-amt>{live ? '' : money(s.from)}</span></div>
           <p class="bnpl" data-bnpl hidden></p>
-          <div class="pp-blurb" data-blurb>{s.blurb}</div>
+          {s.html ? <div class="pp-blurb" data-blurb set:html={s.html} /> : <div class="pp-blurb" data-blurb>{s.blurb}</div>}
 
           <form class="opts" data-opts data-slug={s.slug} data-id={s.id} data-live={live ? '1' : undefined} onsubmit="return false">
             <p class="opt-load">loading options…</p>
