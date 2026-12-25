@@ -51,6 +51,7 @@ p{margin:0}
 .btn-green:hover{transform:translate(-2px,-3px) rotate(2.5deg);box-shadow:7px 8px 0 var(--ink)}
 .btn-green:hover .wiggle,.btn-cyan:hover .wiggle,.btn-pink:hover .wiggle{animation:wiggle .5s ease-in-out}
 .btn-cyan{--bc:var(--cyan)}
+.btn-yellow{--bc:var(--yellow)}
 .btn-cyan:hover{transform:translate(-2px,-3px) scale(1.04);box-shadow:7px 8px 0 var(--ink)}
 .btn-ink{--bc:var(--ink);--tc:#fff;box-shadow:4px 5px 0 var(--pink)}
 .btn-ink:hover{--bc:var(--pink);transform:translate(-2px,-3px) rotate(2deg);box-shadow:7px 8px 0 var(--ink)}
