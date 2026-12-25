@@ -1,0 +1,17 @@
+---
+// "see my work" line on service pages: links to the case studies that show that service
+import { live } from '../data/vibs.js';
+const { slugs = [] } = Astro.props;
+const list = slugs.map((s) => live.find((v) => v.slug === s)).filter(Boolean);
+---
+{list.length > 0 && (
+  <p class="worklinks"><span class="wl-k">see my work</span>{list.map((v, i) => <>{i > 0 && <span class="wl-dot" aria-hidden="true">·</span>}<a href={`/${v.slug}`}>{v.name}</a></>)}</p>
+)}
+<style>
+.worklinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:18px 0 24px;font-size:15px}
+.wl-k{font:400 12px var(--f-pixel);color:#555;margin-right:4px}
+.wl-k::after{content:" →"}
+.worklinks a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--pink);text-underline-offset:4px}
+.worklinks a:hover{color:var(--pink-deep,#d4007f)}
+.wl-dot{color:#999}
+</style>

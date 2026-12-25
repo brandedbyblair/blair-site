@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import ProductCard from './ProductCard.astro';
 import GoodToKnow from './GoodToKnow.astro';
 import CtaBand from './CtaBand.astro';
+import WorkLinks from './WorkLinks.astro';
+const WORK = { websites: ['shevault', 'velisse', 'belashedbyalii'], 'logo-design': ['minksxasia', 'thewettaway', 'velisse'], branding: ['diamond-factory-beauty', 'kluxeallure', 'shevault'], packages: ['velisse', 'minksxasia', 'belashedbyalii'] };
 import { categories, byCat } from '../data/services.js';
 import '../styles/services.css';
 const { cat, notes = true, cta = {}, flat = false } = Astro.props;
@@ -17,6 +19,7 @@ const head = c.title.endsWith(c.pop) ? c.title.slice(0, -c.pop.length) : '';
       {c.hidden ? <a href="/" class="crumb">← home</a> : <a href="/services" class="crumb">← all services</a>}
       <h1>{head}<span class="pop" style={`--pc:${c.color}`}>{c.pop}</span></h1>
       <p class="sv-lead">{c.lead}</p>
+      <WorkLinks slugs={WORK[cat] || []} />
     </div>
   </section>
   <section class="grid-wrap" data-live={c.wix} data-color={c.color}>

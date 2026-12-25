@@ -24,6 +24,7 @@ const shoots = [
   ['HerLashDoll', 'blair-creative-direction-03.webp'],
 ];
 const gtk = ['book at least 1 month before your shoot date', 'creative direction is planning only. branding and design are separate services', 'photographer, models, outfits, glam and studio costs are paid separately by you', 'no product packaging on set, so your photos stay evergreen if your packaging changes', 'changes can be made after you review your outfit options, before the plan is final', 'on-set creative direction is available as an add-on'];
+import WorkLinks from '../components/WorkLinks.astro';
 ---
 <Base title="creative direction | Branded by Blair" description="a plan for your shoot, so every photo has a job. concept, styling, poses and shot flow for beauty brand photoshoots.">
   <section class="of-hero">
@@ -33,6 +34,7 @@ const gtk = ['book at least 1 month before your shoot date', 'creative direction
         <h1>creative <span class="pop" style="--pc:var(--mint)">direction</span></h1>
         <p class="of-sub">a plan for your shoot, so every photo has a job.</p>
         <p class="of-lead">i plan the concept, styling, poses and shot flow, so you walk on set knowing exactly what to do and walk away with photos made for your site, socials and launch.</p>
+        <WorkLinks slugs={['minksxasia', 'velisse', 'belashedbyalii']} />
         <div class="ctas"><a href={HB} class="btn btn-pink">send an inquiry</a><a href="#packages" class="btn btn-cyan">see the packages</a></div>
       </div>
       <div class="polas" aria-hidden="true">
