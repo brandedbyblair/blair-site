@@ -1,0 +1,29 @@
+---
+// the 404 content. used on the 404 page, and swapped in on product links that don't exist
+const { hidden = false } = Astro.props;
+const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
+---
+  <section class="nf" data-nf hidden={hidden}>
+    <div class="wrap">
+      <span class="nf-code">404 error</span>
+      <h1>this page left the group chat.</h1>
+      <img src={`${IMG}/blair-home-03.webp`} alt="illustration of Hannah looking confused" width="240" height="300" />
+      <p>not sure where she went, but let's get you back on track.</p>
+      <div class="nf-links">
+        <a href="/" class="btn btn-pink">take me home</a>
+        <a href="/services" class="txt">services →</a>
+        <a href="/contact" class="txt">contact →</a>
+      </div>
+    </div>
+  </section>
+<style>
+.nf{padding:90px 0 130px;text-align:center}
+.nf-code{font:400 15px var(--f-pixel)}
+.nf h1{font-size:clamp(44px,6vw,88px);letter-spacing:-.055em;line-height:1;margin:16px auto 40px;max-width:900px;text-wrap:balance}
+.nf img{width:220px;height:auto;display:block;margin:0 auto}
+.nf p{font-size:17px;margin:30px 0 26px}
+.nf-links{display:flex;flex-direction:column;align-items:center;gap:14px}
+.nf-links .txt{font:400 15px var(--f-pixel);color:var(--ink);text-decoration:none}
+.nf-links .txt:hover{color:var(--pink-deep)}
+@media (max-width:640px){.nf{padding:60px 0 90px}.nf h1{font-size:44px;margin-bottom:30px}.nf img{width:170px}.nf p{font-size:15px}}
+</style>

@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/offers.css';
+import '../styles/vibs.css';
+import { live } from '../data/vibs.js';
+const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
+const trippers = ['velisse', 'belashedbyalii', 'minksxasia'].map((x) => live.find((v) => v.slug === x)).filter(Boolean);
 const HB = 'https://www.honeybook.com/widget/brandedby_blair_204927/cf_id/6afe7d459e33a4cf15de5d48';
 const rows = [
   ['day 1: reveal + launch planning', 'virtual call', 'in person'],
@@ -96,6 +100,21 @@ const board = ['application only, with 2 seats a quarter', 'a 50% non-refundable
     </div>
   </section>
 
+  <section class="sec gt-vibs" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h center"><h2>been there, branded that</h2><p>a few girls who got the full treatment: creative direction, packaging, logos and the rest of what's packed in the trip.</p></div>
+      <div class="vb-grid">
+        {trippers.map((v) => (
+          <a href={`/${v.slug}`} class="vb-card">
+            <div class="img"><img src={`${IMG}/${v.cover}`} alt={`${v.name} by Branded by Blair`} loading="lazy" /></div>
+            <h3>{v.name}</h3>
+            <p>{v.line}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="sec gtk2">
     <div class="wrap gtk2-in">
       <h2>before you board</h2>
@@ -126,6 +145,12 @@ const board = ['application only, with 2 seats a quarter', 'a 50% non-refundable
     </div>
   </section>
 </Base>
+<style>
+.gt-vibs .vb-grid{--n:3;max-width:980px;margin:0 auto;padding-bottom:0}
+.gt-vibs .vb-card h3{font-size:clamp(18px,1.5vw,22px);letter-spacing:-.025em;line-height:1.1;margin-top:16px}
+@media (hover:hover){.gt-vibs .vb-card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+@media (max-width:640px){.gt-vibs .vb-grid{--n:1;max-width:320px}}
+</style>
 <script>
   import { initSignups } from '../lib/signup.js';
   initSignups();

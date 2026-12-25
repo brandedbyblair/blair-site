@@ -23,6 +23,7 @@ const schema = live ? [] : [s.digital
   : { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: clip(s.blurb, 300), url, ...(img && { image: img }), serviceType: cat?.title || 'design service', provider: { '@type': 'Organization', name: 'Branded by Blair', url: SITE }, offers: offer }];
 const crumbs = live ? null : [['services', '/services'], ...(cat ? [[cat.title, cat.path]] : []), [s.name, `/product-page/${s.slug}`]];
 const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book now';
+import NotFound from './NotFound.astro';
 ---
 <Base title={live ? 'Branded by Blair' : `${s.name} | Branded by Blair`} description={clip(s.blurb)} og={ogKey} noindex={live} schema={schema} crumbs={crumbs}>
   <section class="pp" style={`--c:${c}`}>
@@ -100,6 +101,8 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
       </div>
     </section>
   )}
+
+  {live && <NotFound hidden />}
 
   <div class="mbar" data-mbar style={`--c:${c}`}>
     <span class="amt" data-amt>{money(s.from)}</span>
@@ -220,7 +223,13 @@ const buyLabel = s.digital ? (s.from === 0 ? 'get it free' : 'buy now') : 'book 
     form.innerHTML = `<p class="opt-load">this one isn't available right now. <a href="/services">see all services →</a></p>`;
     document.querySelectorAll('.buy, [data-mbar], .pay-note, .chipline').forEach((el) => (el.hidden = true));
     amts.forEach((a) => (a.textContent = ''));
-    if (isLive) { document.querySelector('[data-name]').textContent = 'not found'; document.title = 'not found | Branded by Blair'; }
+    // a product link that doesn't exist at all: show the 404 page instead
+    if (isLive) {
+      document.querySelectorAll('.pp, [data-mbar]').forEach((el) => el.remove());
+      document.querySelector('[data-nf]').hidden = false;
+      document.title = 'page not found | Branded by Blair';
+      scrollTo(0, 0);
+    }
   };
   // services added in Wix without custom site copy: fill the page from the product itself
   const fill = (p) => {
