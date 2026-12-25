@@ -12,6 +12,7 @@ const svc = [
   ['the clique', '/the-clique', 'var(--pink-soft)', 'from $400/mo'],
   ["the girls' trip", '/the-girls-trip', 'var(--ink)', 'from $4,000'],
 ];
+const help = [['faqs', '/faq', 'var(--pink)'], ['policies', '/policies', 'var(--cyan)'], ['contact', '/contact', 'var(--green)']];
 ---
 <header class="hdr">
   <div class="wrap hdr-in">
@@ -29,6 +30,16 @@ const svc = [
         </div>
       </div>
       {links.map(([l, h]) => <a href={h} class="nl">{l}</a>)}
+      <div class="dd dd-sm" data-dd>
+        <button class="dd-btn" aria-expanded="false" aria-controls="help-panel">help hub <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="dd-panel" id="help-panel">
+          <ul>
+            {help.map(([t, h, c]) => (
+              <li><a href={h} class="dd-item" style={`--c:${c};--hv:${c}`}><span class="dot" aria-hidden="true"></span>{t}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <a href="/book-a-call" class="nl m-only">book a call</a>
     </nav>
     <button class="cartbtn" type="button" data-cart-open aria-label="open cart"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="cartn" data-cart-count hidden>0</span></button>
@@ -58,6 +69,9 @@ nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 .dd-item .dot{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid var(--ink);flex-shrink:0}
 .dd-all{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:10px 12px;border-top:2px dashed var(--ink);font:400 13px var(--f-pixel);color:var(--ink);text-decoration:none}
 .dd-all:hover{color:var(--pink-deep)}
+.dd-sm .dd-panel{width:190px}
+.nl,.dd-btn{white-space:nowrap}
+@media (max-width:1180px) and (min-width:901px){.hdr-in{gap:18px}nav{gap:16px}.nl,.dd-btn{font-size:15px}.hdr-cta{padding:11px 16px 12px;font-size:14px}.logo img{height:40px}}
 .m-only{display:none}
 .hdr-cta{padding:12px 20px 13px;font-size:15px;box-shadow:0 4px 0 var(--ink)}
 .cartbtn{position:relative;margin-left:-8px;margin-right:-14px;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
@@ -89,14 +103,17 @@ nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 const h = document.querySelector('.hdr'), b = document.querySelector('.menu');
 b?.addEventListener('click', () => { const o = h.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
 
-const dd = document.querySelector('[data-dd]'), btn = dd?.querySelector('.dd-btn');
 const hover = matchMedia('(hover:hover) and (min-width:901px)');
-let t;
-const set = (o) => { dd.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
-btn?.addEventListener('click', () => set(!dd.classList.contains('open')));
-dd?.addEventListener('mouseenter', () => { if (hover.matches) { clearTimeout(t); set(true); } });
-dd?.addEventListener('mouseleave', () => { if (hover.matches) t = setTimeout(() => set(false), 180); });
-dd?.addEventListener('focusout', (e) => { if (hover.matches && !dd.contains(e.relatedTarget)) set(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd?.classList.contains('open')) { set(false); btn.focus(); } });
-document.addEventListener('click', (e) => { if (hover.matches && dd && !dd.contains(e.target)) set(false); });
+const dds = [...document.querySelectorAll('[data-dd]')];
+const set = (dd, o) => { dd.classList.toggle('open', o); dd.querySelector('.dd-btn').setAttribute('aria-expanded', String(o)); };
+dds.forEach((dd) => {
+  const btn = dd.querySelector('.dd-btn');
+  let t;
+  btn.addEventListener('click', () => { const o = !dd.classList.contains('open'); if (o && hover.matches) dds.forEach((x) => x !== dd && set(x, false)); set(dd, o); });
+  dd.addEventListener('mouseenter', () => { if (hover.matches) { clearTimeout(t); dds.forEach((x) => x !== dd && set(x, false)); set(dd, true); } });
+  dd.addEventListener('mouseleave', () => { if (hover.matches) t = setTimeout(() => set(dd, false), 180); });
+  dd.addEventListener('focusout', (e) => { if (hover.matches && !dd.contains(e.relatedTarget)) set(dd, false); });
+});
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const o = dds.find((d) => d.classList.contains('open')); if (o) { set(o, false); o.querySelector('.dd-btn').focus(); } });
+document.addEventListener('click', (e) => { if (hover.matches) dds.forEach((d) => !d.contains(e.target) && set(d, false)); });
 </script>
