@@ -17,7 +17,7 @@ const raw = [
     palette: ['#e08aab', '#1f6f55', '#111111', '#f2f0ec'],
     photo: { src: 'blair-mariah-01.webp', cap: 'meeting Mariah, round two' },
     rows: [[1], [3, 4], [2], [5, 6], [7]],
-    link: { href: 'https://mariahthescientist.shop', label: 'her official store' },
+    link: { href: 'https://mariahthescientist.shop/products/attention-mineral-wash-tee-mineral-black', label: 'her official store' },
   },
   {
     slug: 'shevault', name: 'SheVault',

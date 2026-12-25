@@ -14,9 +14,9 @@ const socials = [['instagram', 'https://instagram.com/brandedbyblair', 'var(--pi
           </span>
           <span class="bubble">hiii!</span>
         </button>
+        <span class="hint">(tap her, she's shy)</span>
         <h1>say hiii</h1>
         <p>questions, collabs or just want to talk brands? the inbox is open.</p>
-        <span class="hint">(tap her, she's shy)</span>
       </div>
 
       <div class="ct-grid">
@@ -47,7 +47,7 @@ const socials = [['instagram', 'https://instagram.com/brandedbyblair', 'var(--pi
 .girl.on .bubble,.girl:hover .bubble{opacity:1;transform:scale(1) rotate(6deg)}
 .ct-hero h1{font-size:clamp(64px,9vw,130px);letter-spacing:-.06em}
 .ct-hero p{font-size:19px;margin-top:12px}
-.hint{display:inline-block;margin-top:10px;font:400 20px var(--f-hand);color:var(--pink-deep)}
+.hint{display:block;margin:4px 0 6px;font:400 20px var(--f-hand);color:var(--pink-deep)}
 .ct-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-areas:"main mail mail" "main soc portal" "hours hours portal";gap:20px;margin-top:60px}
 .ct-card{border:2.5px solid var(--ink);border-radius:26px;padding:28px;background:#fff;text-decoration:none;color:var(--ink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
 a.ct-card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:6px 8px 0 var(--ink)}
@@ -58,6 +58,7 @@ a.ct-card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:6px 8px 0 v
 .main p{font-size:17px}
 .main .small{font-size:15px;margin-top:auto}
 .main .small a{font-weight:700}
+.main .btn-ink:hover,.main .btn-ink:active,.main .btn-ink:focus-visible{--bc:var(--green);--tc:var(--ink)}
 .mail{grid-area:mail;background:var(--yellow);position:relative}
 .mail span{position:absolute;top:22px;right:26px;font-size:22px}
 .soc{grid-area:soc;display:flex;flex-direction:column;gap:10px;padding:18px}

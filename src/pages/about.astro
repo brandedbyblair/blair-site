@@ -89,7 +89,7 @@ const press = [
 
   <section style="padding-bottom:20px">
     <div class="wrap"><h2 class="px-label" style="margin-bottom:18px">the girls i've designed for</h2></div>
-    <div class="logo-row" aria-label="brands i've designed for"><div class="tr">{[...logos, ...logos].map((l) => <img src={`${IMG}/blair-logo-${l}.png`} alt={l.replace(/-/g, ' ')} loading="lazy" />)}</div></div>
+    <div class="logo-row" aria-label="brands i've designed for"><div class="tr">{[...logos, ...logos].map((l) => <img src={`${IMG}/blair-logo-${l}.png`} alt={l.replace(/-/g, ' ')} loading="eager" decoding="async" />)}</div></div>
   </section>
 
   <section class="sec">
