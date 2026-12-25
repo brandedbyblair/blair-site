@@ -60,6 +60,7 @@ p{margin:0}
 /* patterns */
 .pat-polka{background-color:var(--cyan);background-image:radial-gradient(#fff 21%,transparent 22%),radial-gradient(#fff 21%,transparent 22%);background-size:64px 64px;background-position:0 0,32px 32px}
 .pat-polka-mint{background-color:var(--mint);background-image:radial-gradient(#fff 22%,transparent 23%),radial-gradient(#fff 22%,transparent 23%);background-size:56px 56px;background-position:0 0,28px 28px}
+.pat-check-yellow{background-color:#fff;background-image:conic-gradient(var(--yellow) 25%,#fff 0 50%,var(--yellow) 0 75%,#fff 0);background-size:72px 72px}
 .pat-check-pink{background-color:#fff;background-image:conic-gradient(var(--pink) 25%,#fff 0 50%,var(--pink) 0 75%,#fff 0);background-size:72px 72px}
 .pat-check-cyan{background-color:#fff;background-image:conic-gradient(var(--mint) 25%,#fff 0 50%,var(--mint) 0 75%,#fff 0);background-size:72px 72px}
 .pat-stripe{background:repeating-linear-gradient(-45deg,var(--pink) 0 14px,#fff 14px 28px)}

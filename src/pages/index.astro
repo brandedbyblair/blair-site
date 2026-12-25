@@ -111,7 +111,7 @@ const marquee = Array(10).fill('allergic to boring');
   <section class="about">
     <div class="wrap about-in">
       <div class="about-photo">
-        <div class="check-tile pat-check-pink" aria-hidden="true"></div>
+        <div class="check-tile pat-check-yellow" aria-hidden="true"></div>
         <div class="photo-card blue"><img src="/img/blair-home-04.webp" alt="Hannah in a pink silk scarf and black glasses, blowing a kiss" loading="lazy" /></div>
         <span class="anno a1">the fangirl era<br/>never ended</span>
         <svg class="arw w1" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c18 2 34 10 46 26" /><path d="M38 30l12 3-2-12" /></svg>
@@ -119,9 +119,9 @@ const marquee = Array(10).fill('allergic to boring');
         <svg class="arw w2" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 34C40 30 22 22 10 6" /><path d="M8 18L9 5l12 3" /></svg>
       </div>
       <div class="about-copy">
-        <h2>a little more than a <span class="pop" style="--pc:var(--cyan)">designer.</span></h2>
+        <h2>a little more than a <span class="pop" style="--pc:var(--pink)">designer.</span></h2>
         <p class="lead">bahamian born. former fangirl editor. almost a criminal profiler. now running the creative studio my 12-year-old self would've been obsessed with.</p>
-        <p class="raised">the internet raised me, and somehow, all those little obsessions turned into a career.</p>
+        <p class="raised"><mark>the internet raised me</mark>, and somehow, all those little obsessions turned into a career.</p>
         <div class="ab-stats">
           <div><b>1,000+</b><span>projects &amp; counting</span></div>
           <div><b>since 2020</b><span>in business</span></div>
@@ -335,7 +335,7 @@ const marquee = Array(10).fill('allergic to boring');
 @media (hover:hover){.vcard:hover .vimg img{transform:scale(1.04)}.vcard:hover h3{text-decoration:underline;text-underline-offset:4px}}
 
 /* about */
-.about{padding:120px 0 130px;background:var(--pink-soft);border-block:2.5px solid var(--ink)}
+.about{padding:120px 0 130px;background:#fffafc;border-block:2.5px solid var(--ink)}
 .check-tile{position:absolute;width:58%;aspect-ratio:1;right:-38px;top:-38px;border:2.5px solid var(--ink);border-radius:24px;z-index:0}
 .about-photo .photo-card{position:relative;z-index:1}
 .about-in{display:grid;grid-template-columns:.7fr 1.3fr;gap:72px;align-items:center}
@@ -345,13 +345,15 @@ const marquee = Array(10).fill('allergic to boring');
 .about-photo .photo-card{box-shadow:0 30px 60px -32px rgba(17,17,17,.55)}
 .about-copy .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin:22px 0 14px;max-width:34ch}
 .raised{font-size:16px;color:#444;margin:0 0 30px;max-width:44ch}
+.raised mark{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);color:var(--ink);padding:0 2px}
+.ab-stats b::after{content:'';display:block;width:28px;height:5px;border-radius:3px;background:var(--yellow);margin-top:8px}
 .ab-stats{display:flex;gap:clamp(22px,3vw,44px);padding:22px 0;margin-bottom:32px;border-block:2px solid var(--ink)}
 .ab-stats b{display:block;font:700 clamp(26px,2.6vw,36px)/1 var(--f-head);letter-spacing:-.035em}
 .ab-stats span{display:block;font-size:14px;margin-top:6px;color:#444}
 .anno{position:absolute;z-index:3;font:400 24px/1.05 var(--f-hand);color:var(--ink);white-space:nowrap}
 .anno.a1{left:-70px;top:-46px;transform:rotate(-6deg)}
 .anno.a2{right:-78px;bottom:-34px;transform:rotate(4deg);text-align:right}
-.arw{position:absolute;z-index:3;width:56px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arw{position:absolute;z-index:3;width:56px;fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .arw.w1{left:4px;top:-8px}
 .arw.w2{right:0;bottom:12px}
 
