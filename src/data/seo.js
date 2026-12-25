@@ -4,7 +4,7 @@
 
 export const SITE = 'https://www.brandedbyblair.com';
 export const PROD_HOST = 'www.brandedbyblair.com';
-export const NOINDEX = ['/thank-you', '/bon-voyage', '/404', '/product-page/live'];
+export const NOINDEX = ['/lock', '/thank-you', '/bon-voyage', '/404', '/product-page/live'];
 
 // breadcrumb parents for the service pages (home > services > page)
 export const UNDER_SERVICES = ['/packages', '/websites', '/logo-design', '/branding', '/creative-direction', '/the-clique', '/the-girls-trip'];

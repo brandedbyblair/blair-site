@@ -1,0 +1,159 @@
+---
+// pre-launch lock page. served by middleware.js (with a 503) on every url while SITE_LOCK_ENABLED=true.
+// standalone on purpose: no header, footer, popups or logo.
+import '../styles/global.css';
+const LAUNCH = '2027-01-01T11:45:00-06:00'; // group chat early access, jan 1 11:45am central
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>brb, rebranding | Branded by Blair</title>
+  <meta name="description" content="i've been keeping a little secret. join the group chat for first dibs on what's coming january 1st." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#ff48ba" />
+  <meta property="og:title" content="brb, rebranding." />
+  <meta property="og:description" content="i've been keeping a little secret..." />
+  <meta property="og:image" content="https://www.brandedbyblair.com/og/general.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/img/char-pink.webp" as="image" />
+</head>
+<body class="lk">
+  <div class="lk-frame">
+    <div class="lk-strip lk-strip-top pat-check-yellow" aria-hidden="true"></div>
+    <header class="lk-top">
+      <span class="lk-name">branded by blair</span>
+      <button class="lk-open" type="button" data-open aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        enter password
+      </button>
+    </header>
+
+    <main class="lk-main">
+      <div class="lk-char"><img src="/img/char-pink.webp" alt="hannah's character, ticking like a clock" width="720" height="647" /></div>
+      <h1>brb, <span class="pop">rebranding.</span></h1>
+      <p class="lk-sub">i've been keeping a little secret...</p>
+
+      <div class="lk-count" data-count={LAUNCH} aria-label="countdown to january 1st">
+        <div><b data-u="d">00</b><span>days</span></div>
+        <div><b data-u="h">00</b><span>hrs</span></div>
+        <div><b data-u="m">00</b><span>min</span></div>
+        <div><b data-u="s">00</b><span>sec</span></div>
+      </div>
+
+      <div class="lk-card">
+        <p class="lk-cta">join the group chat for first dibs on what's coming january 1st.</p>
+        <form class="lk-form" data-signup data-list="Y7Nzey" data-source="2027 pre-launch" data-done="you're in, bestie! check your inbox on january 1st." novalidate>
+          <label class="sr-only" for="lk-fn">first name</label>
+          <input id="lk-fn" name="first_name" type="text" placeholder="first name" autocomplete="given-name" required />
+          <label class="sr-only" for="lk-em">email address</label>
+          <input id="lk-em" name="email" type="email" placeholder="email address" autocomplete="email" required />
+          <button class="btn btn-pink" type="submit">add me to the group chat</button>
+          <p class="kl-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+    <div class="lk-strip lk-strip-bot" aria-hidden="true"></div>
+  </div>
+
+  <dialog class="lk-modal" aria-labelledby="lk-mt">
+    <form class="lk-pw" data-pw>
+      <button class="lk-x" type="button" data-close aria-label="close">✕</button>
+      <h2 id="lk-mt">enter password</h2>
+      <label class="sr-only" for="lk-pw">password</label>
+      <input id="lk-pw" name="password" type="password" placeholder="password" autocomplete="current-password" required />
+      <button class="btn btn-pink" type="submit">let me in</button>
+      <p class="lk-err" role="alert" aria-live="assertive"></p>
+    </form>
+  </dialog>
+
+  <script>
+    import { initSignups } from '../lib/signup.js';
+    initSignups();
+
+    // signup: require a first name too, before signup.js sends it
+    const sf = document.querySelector('.lk-form');
+    sf?.addEventListener('submit', (e) => {
+      const fn = sf.querySelector('[name=first_name]');
+      if (fn && !fn.value.trim()) { e.stopImmediatePropagation(); e.preventDefault(); const m = sf.querySelector('.kl-msg'); m.textContent = 'add your first name so i know who you are.'; fn.focus(); }
+    }, true);
+
+    // countdown
+    const c = document.querySelector('[data-count]');
+    const end = new Date(c.dataset.count).getTime();
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
+      c.querySelector('[data-u=d]').textContent = pad(d); c.querySelector('[data-u=h]').textContent = pad(h);
+      c.querySelector('[data-u=m]').textContent = pad(m); c.querySelector('[data-u=s]').textContent = pad(s);
+    };
+    tick(); setInterval(tick, 1000);
+
+    // password modal
+    const dlg = document.querySelector('.lk-modal'), pf = document.querySelector('[data-pw]'), err = pf.querySelector('.lk-err'), pw = pf.querySelector('[name=password]'), go = pf.querySelector('button[type=submit]');
+    document.querySelector('[data-open]').addEventListener('click', () => { err.textContent = ''; dlg.showModal(); pw.focus(); });
+    pf.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    pf.addEventListener('submit', async (e) => {
+      e.preventDefault(); err.textContent = '';
+      if (!pw.value) { err.textContent = 'type the password first.'; return; }
+      go.disabled = true; go.textContent = 'checking...';
+      try {
+        const r = await fetch('/__unlock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw.value }), credentials: 'same-origin' });
+        if (r.ok) { go.textContent = 'come on in'; location.replace(location.pathname === '/lock' || location.pathname === '/lock/' ? '/' : location.href); return; }
+        err.textContent = r.status === 429 ? 'too many tries. wait a few minutes and try again.' : 'that password isn\u2019t it. try again?';
+      } catch { err.textContent = 'something glitched. try again in a sec.'; }
+      go.disabled = false; go.textContent = 'let me in'; pw.select();
+    });
+  </script>
+</body>
+</html>
+
+<style is:global>
+.lk{background:#fffafc;min-height:100dvh}
+.lk-frame{min-height:100dvh;display:flex;flex-direction:column}
+.lk-strip{height:22px;flex-shrink:0}
+.lk-strip-top{background-size:44px 44px;border-bottom:2px solid var(--ink)}
+.lk-strip-bot{height:46px;margin-top:auto;border-top:6px solid var(--green);background-color:var(--pink);background-image:radial-gradient(#fff 18%,transparent 19%),radial-gradient(#fff 18%,transparent 19%);background-size:48px 48px;background-position:0 0,24px 24px}
+.lk-top{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,48px)}
+.lk-name{font:400 14px var(--f-pixel);letter-spacing:.02em}
+.lk-open{display:inline-flex;align-items:center;gap:8px;font:400 13px var(--f-pixel);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.lk-open:hover,.lk-open:focus-visible{background:var(--pink-soft);transform:rotate(-3deg)}
+.lk-main{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6vw 70px}
+.lk-char{width:clamp(150px,18vw,220px);margin-bottom:8px}
+.lk-char img{display:block;width:100%;height:auto;transform-origin:50% 100%;transform:rotate(-12deg);animation:lk-tick 1.6s step-end infinite}
+@keyframes lk-tick{0%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.lk-char img{animation:none;transform:none}}
+.lk h1{font:700 clamp(46px,7vw,96px)/.95 var(--f-head);letter-spacing:-.055em;margin:18px 0 12px}
+.lk h1 .pop{color:var(--pink)}
+.lk-sub{font-size:clamp(17px,1.6vw,20px);margin:0 0 30px}
+.lk-count{display:flex;gap:clamp(8px,1.5vw,14px);margin-bottom:38px}
+.lk-count div{min-width:clamp(64px,8vw,92px);padding:12px 8px 10px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:3px 4px 0 var(--ink)}
+.lk-count div:nth-child(1){background:var(--mint)}.lk-count div:nth-child(2){background:var(--yellow)}.lk-count div:nth-child(3){background:var(--pink-soft)}.lk-count div:nth-child(4){background:var(--green)}
+.lk-count b{display:block;font:700 clamp(28px,3.4vw,42px)/1 var(--f-head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.lk-count span{font:400 11px var(--f-pixel)}
+.lk-card{width:min(560px,100%);background:#fff;border:2px solid var(--ink);border-radius:24px;padding:26px clamp(18px,3vw,30px) 24px;box-shadow:0 2px 0 var(--ink),0 18px 40px -20px rgba(17,17,17,.4)}
+.lk-cta{margin:0 0 16px;font-weight:600;font-size:17px}
+.lk-form{display:grid;gap:10px}
+.lk-form input,.lk-pw input{font:500 16px var(--f-body);padding:15px 18px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+.lk-form input:focus,.lk-pw input:focus{outline:3px solid var(--pink-soft);outline-offset:1px}
+.lk-form .btn,.lk-pw .btn{justify-content:center;margin-top:6px}
+.lk .kl-msg,.lk-err{margin:4px 0 0;font-size:14px;min-height:1em;color:var(--pink-deep)}
+.lk .kl-done{font:400 15px var(--f-pixel);margin:6px 0}
+.lk-modal{border:2.5px solid var(--ink);border-radius:24px;padding:0;width:min(400px,90vw);box-shadow:6px 7px 0 var(--ink)}
+.lk-modal::backdrop{background:rgba(17,17,17,.45);backdrop-filter:blur(3px)}
+.lk-pw{position:relative;display:grid;gap:10px;padding:30px 26px 24px;text-align:center}
+.lk-pw h2{font:700 30px/1 var(--f-head);letter-spacing:-.04em;margin:4px 0 10px}
+.lk-x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:18px;cursor:pointer;color:var(--ink)}
+@media (max-width:640px){
+  .lk-top{padding:16px 18px}
+  .lk-name{font-size:12px}
+  .lk-open{font-size:12px;padding:7px 12px}
+  .lk-sub{margin-bottom:22px}
+  .lk-count{margin-bottom:28px}
+}
+</style>
