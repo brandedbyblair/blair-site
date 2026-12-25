@@ -6,15 +6,6 @@ const order = ['kluxeallure','thewettaway','belashedbyalii','mariah-the-scientis
 const vibs = [...live].sort((a, b) => (order.indexOf(a.slug) + 99) % 99 - (order.indexOf(b.slug) + 99) % 99);
 const IMG = 'https://cdn.jsdelivr.net/gh/brandedbyblair/blair-images@main';
 const logos = ['monaleo','kash-hair-collective','mariah-the-scientist','allure','kluxeallure','playhouse-hair','sew-vain-beauty','shevault','velisse-hair','vanity-strands','her-haus-of-hair'];
-const facts = [
-  ['Jesus first, everything else second','✝'],
-  ["i'm probably playing fortnite after i close my laptop",'🎮'],
-  ['pasta is my love language','🍝'],
-  ["i'm a long distance cat mom",'🐈'],
-  ['2000s barbie girl at heart (bratz still eats tho)','💅'],
-  ['me + anything pink = meant to be','🎀'],
-  ['pretty little liars is my comfort show','📺'],
-];
 const stages = [
   { n:'01', title:'just getting started', meta:'from $500', bg:'var(--pink)', href:'/packages', cta:'see the packages',
     line:'new brand, big plans, zero visuals.', text:"a package gets you the whole look at once, so your logo, socials, packaging and site all match from day one.",
@@ -122,14 +113,21 @@ const marquee = Array(10).fill('allergic to boring');
       <div class="about-photo">
         <div class="check-tile pat-check-pink" aria-hidden="true"></div>
         <div class="photo-card blue"><img src="/img/blair-home-04.webp" alt="Hannah in a pink silk scarf and black glasses, blowing a kiss" loading="lazy" /></div>
-                              </div>
+        <span class="anno a1">the fangirl era<br/>never ended</span>
+        <svg class="arw w1" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c18 2 34 10 46 26" /><path d="M38 30l12 3-2-12" /></svg>
+        <span class="anno a2">probably on<br/>fortnite rn</span>
+        <svg class="arw w2" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 34C40 30 22 22 10 6" /><path d="M8 18L9 5l12 3" /></svg>
+      </div>
       <div class="about-copy">
-        <h2>the brains behind<br/>the <span class="pop" style="--pc:var(--cyan)">brands</span></h2>
-        <p class="lead">just a born, bred, ga dead bahamian gal who loves her laptop a little too much. for 10+ years i've been making brands look the part, down to some of your faves (and you didn't even know it). i treat every brand like it's my bestie's, because the little details are the whole point.</p>
-        <ul class="facts">
-          {facts.map(([f, e]) => <li class="fact"><span class="fact-ic" aria-hidden="true">{e}</span>{f}</li>)}
-        </ul>
-        <a href="/about" class="btn btn-cyan">meet your bff <span class="wiggle">♡</span></a>
+        <h2>a little more than a <span class="pop" style="--pc:var(--cyan)">designer.</span></h2>
+        <p class="lead">bahamian born. former fangirl editor. almost a criminal profiler. now running the creative studio my 12-year-old self would've been obsessed with.</p>
+        <p class="raised">the internet raised me, and somehow, all those little obsessions turned into a career.</p>
+        <div class="ab-stats">
+          <div><b>1,000+</b><span>projects &amp; counting</span></div>
+          <div><b>since 2020</b><span>in business</span></div>
+          <div><b>10+ years</b><span>designing</span></div>
+        </div>
+        <a href="/about" class="btn btn-cyan">a little more about me <span class="wiggle">♡</span></a>
       </div>
     </div>
   </section>
@@ -344,9 +342,18 @@ const marquee = Array(10).fill('allergic to boring');
 .about-photo{width:min(340px,100%);justify-self:center}
 .about-photo{position:relative}
 .about-copy h2{font-size:clamp(48px,5.6vw,84px)}
-.facts{list-style:none;padding:0;margin:0 0 34px;border-top:2px solid var(--ink)}
-.fact{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--ink);font-size:17px;font-weight:500}
-.fact-ic{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:16px}
+.about-photo .photo-card{box-shadow:0 30px 60px -32px rgba(17,17,17,.55)}
+.about-copy .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin:22px 0 14px;max-width:34ch}
+.raised{font-size:16px;color:#444;margin:0 0 30px;max-width:44ch}
+.ab-stats{display:flex;gap:clamp(22px,3vw,44px);padding:22px 0;margin-bottom:32px;border-block:2px solid var(--ink)}
+.ab-stats b{display:block;font:700 clamp(26px,2.6vw,36px)/1 var(--f-head);letter-spacing:-.035em}
+.ab-stats span{display:block;font-size:14px;margin-top:6px;color:#444}
+.anno{position:absolute;z-index:3;font:400 24px/1.05 var(--f-hand);color:var(--ink);white-space:nowrap}
+.anno.a1{left:-70px;top:-46px;transform:rotate(-6deg)}
+.anno.a2{right:-78px;bottom:-34px;transform:rotate(4deg);text-align:right}
+.arw{position:absolute;z-index:3;width:56px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arw.w1{left:4px;top:-8px}
+.arw.w2{right:0;bottom:12px}
 
 /* verse */
 .verse{background:var(--ink);color:#fff}
@@ -430,8 +437,15 @@ const marquee = Array(10).fill('allergic to boring');
   .about-in{gap:8px}
   .about-copy{text-align:center}
   .about-copy .lead{font-size:16px;margin:20px auto 26px}
-  .about-copy .facts{text-align:left}
-  .fact{font-size:15px}
+  .about-copy .lead{margin:18px auto 12px}
+  .raised{margin:0 auto 24px;font-size:15px}
+  .ab-stats{justify-content:center;gap:18px}
+  .ab-stats b{font-size:22px}
+  .ab-stats span{font-size:12.5px}
+  .about-photo{margin:40px auto 30px}
+  .anno{font-size:17px}
+  .anno.a1{left:-30px;top:-40px}
+  .anno.a2{right:-26px;bottom:-34px}
   .lead{font-size:17px}
   .vibs-head .btn{margin-left:0}
   .vibs{padding:90px 0 100px}
@@ -523,8 +537,8 @@ if (!calm) {
     });
   }
 
-  // fun facts slap on like stickers
-  gsap.from('.fact', { x: -30, rotate: () => gsap.utils.random(-6, 6), opacity: 0, duration: .5, stagger: .09, ease: 'back.out(2.4)', scrollTrigger: { trigger: '.facts', start: 'top 80%' } });
+  // handwritten notes pop in around the photo
+  gsap.from('.anno, .arw', { scale: .6, opacity: 0, duration: .5, stagger: .12, ease: 'back.out(2.4)', scrollTrigger: { trigger: '.about-photo', start: 'top 75%' } });
 
   // boarding pass slides up, then gets stamped
   const tl = gsap.timeline({ scrollTrigger: { trigger: '#pass', start: 'top 75%' } });
