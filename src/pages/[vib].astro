@@ -18,7 +18,7 @@ const linkify = (val) => val.split(', ').map((w) => ({ w, href: (SVC.find(([re])
 const ogImage = `${SITE}/og/general.jpg`;
 const schema = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${v.name} case study`, description: v.line, url: `${SITE}/${v.slug}`, image: ogImage, creator: { '@type': 'Organization', name: 'Branded by Blair', url: SITE } }];
 ---
-<Base title={`${v.name} Case Study | Branded by Blair`} description={clip(`${v.name}: ${v.line} ${v.story[0]}`)} ogImage={ogImage} crumbs={[["portfolio", "/portfolio"], [v.name, `/${v.slug}`]]} schema={schema}>
+<Base title={`${v.name} case study | Branded by Blair`} description={clip(`${v.name}: ${v.line} ${v.story[0]}`)} ogImage={ogImage} crumbs={[["portfolio", "/portfolio"], [v.name, `/${v.slug}`]]} schema={schema}>
   <article class="cs2">
     <div class="wrap">
       <a href="/portfolio" class="cs2-back">← all VIBs</a>
