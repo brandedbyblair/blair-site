@@ -12,7 +12,7 @@ import { next } from '@vercel/functions';
 
 export const config = {
   // never runs for the lock page itself or the files it needs
-  matcher: ['/((?!lock|_astro/|fonts/|img/char-|brand/cursor|favicon|robots\\.txt).*)'],
+  matcher: ['/((?!lock|_astro/|fonts/|og/|img/char-|brand/cursor|favicon|robots\\.txt).*)'],
 };
 
 const COOKIE = 'blair_access';
@@ -27,6 +27,8 @@ const same = (a, b) => { if (a.length !== b.length) return false; let x = 0; for
 const cookie = (req, name) => (req.headers.get('cookie') || '').split(/;\s*/).map((c) => c.split('=')).find(([k]) => k === name)?.slice(1).join('=');
 const ipOf = (req) => (req.headers.get('x-real-ip') || req.headers.get('x-forwarded-for') || 'x').split(',')[0].trim();
 const json = (body, status, extra = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...extra } });
+// link preview bots get a normal 200 so previews show; google and everything else still get the 503
+const PREVIEW_BOT = /facebookexternalhit|facebot|meta-externalagent|twitterbot|slackbot|linkedinbot|whatsapp|discordbot|telegrambot|pinterest|snapchat|redditbot|skypeuripreview|iframely|embedly|applebot/i;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let lockHtml = '';
@@ -68,7 +70,7 @@ export default async function middleware(req) {
   if (token && have && same(have, token)) return next();
 
   return new Response(await lockPage(url), {
-    status: 503,
+    status: PREVIEW_BOT.test(req.headers.get('user-agent') || '') ? 200 : 503,
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store, max-age=0',
