@@ -15,7 +15,7 @@ const hs = sizes[v.hero] || [3, 2];
 // scope words link to the matching service page (internal links, same visible text)
 const SVC = [[/website/, '/websites'], [/logo suite|branding suite|rebrand|full rebrand/, '/logo-design'], [/creative direction/, '/creative-direction'], [/packaging|labels|print|flyers/, '/branding'], [/social content|email flows/, '/the-clique']];
 const linkify = (val) => val.split(', ').map((w) => ({ w, href: (SVC.find(([re]) => re.test(w)) || [])[1] }));
-const ogImage = `${SITE}/og/vib-${v.slug}.jpg`;
+const ogImage = `${SITE}/og/general.jpg`;
 const schema = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${v.name} case study`, description: v.line, url: `${SITE}/${v.slug}`, image: ogImage, creator: { '@type': 'Organization', name: 'Branded by Blair', url: SITE } }];
 ---
 <Base title={`${v.name} case study | Branded by Blair`} description={clip(`${v.name}: ${v.line} ${v.story[0]}`)} ogImage={ogImage} crumbs={[["portfolio", "/portfolio"], [v.name, `/${v.slug}`]]} schema={schema}>

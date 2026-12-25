@@ -43,7 +43,7 @@ export const seo = {
   '/digital-goods': {
     title: 'digital goods for designers + brand owners | Branded by Blair',
     description: 'playbooks, design tutorials, font guides, planners and content guides from the studio, for designers leveling up and brand owners doing it themselves for now.',
-    og: 'digital-goods',
+    og: 'general',
   },
   '/creative-direction': {
     title: 'photoshoot creative direction | Branded by Blair',
@@ -88,39 +88,39 @@ export const seo = {
   '/contact': {
     title: 'contact | Branded by Blair',
     description: 'questions, collabs or press? email the studio at info@brandedbyblair.com and you\'ll hear back within 1 to 2 business days.',
-    og: 'home',
+    og: 'general',
   },
   '/faq': {
     title: 'faqs | Branded by Blair',
     description: 'how booking, payment plans, revisions, turnaround and rush orders work at Branded by Blair. everything to know before you book, in one place.',
-    og: 'home',
+    og: 'general',
   },
   '/policies': {
     title: 'policies | Branded by Blair',
     description: 'booking, payment, revision, rush, refund and file delivery policies for Branded by Blair services, written in plain words.',
-    og: 'home',
+    og: 'general',
   },
   '/privacy': {
     title: 'privacy policy | Branded by Blair',
     description: 'what information Branded by Blair collects when you join a list or book a service, why, and how to update or remove it.',
-    og: 'home',
+    og: 'general',
   },
   '/terms': {
     title: 'terms + conditions | Branded by Blair',
     description: 'the terms for using brandedbyblair.com and buying services or digital goods from the studio.',
-    og: 'home',
+    og: 'general',
   },
   '/bff-quiz': {
     title: 'the bff test: which service fits you? | Branded by Blair',
     description: '6 questions, 1 minute tops. find out whether your brand should start with a logo suite, a website, packaging or the whole package.',
-    og: 'services',
+    og: 'general',
   },
 };
 
 // share image for pages that aren't in the list above
 export const ogFor = (path) => {
   if (path.startsWith('/product-page/')) return null; // set by the product page itself
-  return 'home';
+  return 'general';
 };
 
 // trims a long blurb into a search description without cutting a word in half
