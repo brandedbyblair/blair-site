@@ -12,7 +12,7 @@ import { next } from '@vercel/functions';
 
 export const config = {
   // never runs for the lock page itself or the files it needs
-  matcher: ['/((?!lock|_astro/|fonts/|og/|img/char-|brand/cursor|favicon|robots\\.txt).*)'],
+  matcher: ['/((?!lock|_vercel/|_astro/|fonts/|og/|img/char-|brand/cursor|favicon|robots\\.txt).*)'],
 };
 
 const COOKIE = 'blair_access';

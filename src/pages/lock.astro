@@ -2,6 +2,7 @@
 // pre-launch lock page. served by middleware.js (with a 503) on every url while SITE_LOCK_ENABLED=true.
 // standalone on purpose: no header, footer, popups or logo.
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 const LAUNCH = '2027-01-01T11:45:00-06:00'; // group chat early access, jan 1 11:45am central
 ---
 <!doctype html>
@@ -109,6 +110,7 @@ const LAUNCH = '2027-01-01T11:45:00-06:00'; // group chat early access, jan 1 11
       go.disabled = false; go.textContent = 'let me in'; pw.select();
     });
   </script>
+<Analytics />
 </body>
 </html>
 

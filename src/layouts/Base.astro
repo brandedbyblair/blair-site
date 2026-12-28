@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import FreebiePopup from '../components/FreebiePopup.astro';
 import QuizPopup from '../components/QuizPopup.astro';
 import CartDrawer from '../components/CartDrawer.astro';
+import Analytics from '@vercel/analytics/astro';
 import { seo, SITE, NOINDEX, ogFor, UNDER_SERVICES } from '../data/seo.js';
 const QUIZ_PAGES = ['/services', '/packages', '/websites', '/logo-design', '/branding'];
 const NO_FREEBIE = ['/bff-quiz', '/thank-you', '/bon-voyage', '/waitlist', '/404'];
@@ -102,5 +103,6 @@ if (props.schema) ld.push(...props.schema);
       }, { passive: true });
     }
   </script>
-  </body>
+  <Analytics />
+</body>
 </html>
