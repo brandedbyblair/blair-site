@@ -9,7 +9,7 @@ import CartDrawer from '../components/CartDrawer.astro';
 import Analytics from '@vercel/analytics/astro';
 import { seo, SITE, NOINDEX, ogFor, UNDER_SERVICES } from '../data/seo.js';
 const QUIZ_PAGES = ['/services', '/packages', '/websites', '/logo-design', '/branding'];
-const NO_FREEBIE = ['/bff-quiz', '/thank-you', '/bon-voyage', '/waitlist', '/404'];
+const NO_FREEBIE = ['/bff-quiz', '/thank-you', '/bon-voyage', '/the-clique/applied', '/creative-direction/received', '/waitlist', '/404'];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const showQuiz = QUIZ_PAGES.includes(path);
 const showFreebie = !showQuiz && !NO_FREEBIE.includes(path) && !path.startsWith('/404');

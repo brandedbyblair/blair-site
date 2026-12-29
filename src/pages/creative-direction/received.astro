@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import ThanksPage from '../../components/ThanksPage.astro';
+---
+<Base title="inquiry received | Branded by Blair" description="your creative direction inquiry is in.">
+  <ThanksPage
+    label="inquiry received"
+    h1="and... action!"
+    lede="your creative direction inquiry is in. i'll review your shoot details and follow up by email with availability and next steps."
+    row={[['status', 'received'], ['reply', '1 to 2 business days'], ['heads up', 'book 1 month before your shoot']]}
+    bg="var(--mint)" top="var(--pink)" sticker="/brand/smiley.svg" source="cd-received"
+    cards={[['/portfolio', 'browse the vibs', 'see creative direction in action.', 'var(--pink)'], ['https://instagram.com/brandedbyblair', 'follow along', 'behind the scenes lives on instagram.', 'var(--cyan)']]}
+  />
+</Base>

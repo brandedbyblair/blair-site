@@ -1,0 +1,66 @@
+---
+// shared "form received" page used as a HoneyBook form redirect (clique application, creative direction inquiry)
+const { label, h1, lede, row, bg, top, sticker, cards, source } = Astro.props;
+---
+<section class="tp-hero" style={`--bg:${bg};--top:${top}`}>
+  <div class="wrap tp-hero-in">
+    <img class="tp-sticker" src={sticker} alt="" aria-hidden="true" />
+    <div class="tp-card">
+      <div class="tp-card-top"><img src="/brand/logo-blair.svg" alt="Blair" /><span>{label}</span></div>
+      <div class="tp-card-body">
+        <h1>{h1}</h1>
+        <p>{lede}</p>
+        <div class="tp-row">
+          {row.map(([s, b]) => <div><small>{s}</small><b>{b}</b></div>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="tp">
+  <div class="wrap">
+    <h2 class="tp-h2">while you wait</h2>
+    <div class="tp-cards">
+      {cards.map(([href, title, text, c], i) => (
+        <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener' : undefined} class="tpc" style={`--c:${c}`}><span>0{i + 1}</span><b>{title}</b><p>{text}</p></a>
+      ))}
+      <div class="tpc gc" style="--c:var(--green)"><span>0{cards.length + 1}</span><b>join the group chat</b><p>first dibs, freebies and studio news.</p>
+        <form data-signup data-list="Y7Nzey" data-source={source} data-done="you're in, check your inbox">
+          <input type="email" name="email" placeholder="your email" required aria-label="email" /><button class="btn btn-ink" type="submit">i'm in</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.tp-hero{background-color:var(--bg);background-image:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0);background-size:64px 64px;border-bottom:2.5px solid var(--ink)}
+.tp-hero-in{padding:80px 0 80px;display:grid;place-items:center;text-align:center;position:relative}
+.tp-sticker{position:absolute;width:116px;right:calc(50% - 330px);bottom:34px;rotate:12deg;z-index:2;filter:drop-shadow(3px 4px 0 rgba(17,17,17,.9))}
+.tp-card{width:560px;max-width:92vw;background:#fff;border:2.5px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 16px 0 -2px var(--ink);rotate:-2deg}
+.tp-card-top{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:var(--top);border-bottom:3px dashed var(--ink)}
+.tp-card-top img{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 14px;box-sizing:border-box;height:46px}
+.tp-card-top span{font-weight:800;font-size:15px}
+.tp-card-body{padding:34px 30px 36px}
+.tp-card h1{font-size:clamp(44px,6vw,68px);letter-spacing:-.055em;line-height:.9}
+.tp-card p{font-size:16px;max-width:430px;margin:18px auto 0}
+.tp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;padding-top:20px;border-top:2.5px solid var(--ink);text-align:left}
+.tp-row small{font-size:12px;font-weight:700;display:block}
+.tp-row b{font-size:15px;font-weight:800}
+.tp{padding:10px 0 120px}
+.tp-h2{text-align:center;font-size:clamp(36px,4vw,54px);letter-spacing:-.045em;margin:90px 0 30px}
+.tp-cards{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:20px}
+.tpc{border:2.5px solid var(--ink);border-radius:24px;padding:26px;background:var(--c);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+a.tpc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:6px 8px 0 var(--ink)}
+.tpc span{font:400 14px var(--f-pixel)}
+.tpc b{font:700 26px var(--f-head);letter-spacing:-.03em}
+.gc form{display:flex;gap:8px;margin-top:8px}
+.gc input{flex:1;min-width:0;font:15px var(--f-body);padding:12px 16px;border:2.5px solid var(--ink);border-radius:999px}
+@media (max-width:900px){
+  .tp-hero-in{padding:56px 0 50px}.tp-sticker{width:74px;right:4px;bottom:16px}.tp-card{rotate:-1deg}.tp-card-body{padding:26px 20px 28px}.tp-card h1{font-size:44px}.tp-card p{font-size:15px}.tp-card-top{padding:16px 20px}.tp-card-top img{height:38px}
+  .tp{padding-bottom:80px}.tp-h2{margin:60px 0 22px}.tp-cards{grid-template-columns:1fr}
+}
+</style>
+<script>
+  import { initSignups } from '../lib/signup.js';
+  initSignups();
+</script>

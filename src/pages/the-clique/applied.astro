@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import ThanksPage from '../../components/ThanksPage.astro';
+---
+<Base title="application received | Branded by Blair" description="your clique application is in.">
+  <ThanksPage
+    label="application received"
+    h1="almost besties."
+    lede="your clique application is in. i'll look over your brand and the tier you picked, then follow up by email with next steps."
+    row={[['status', 'in review'], ['reply', '1 to 2 business days'], ['next step', 'approval + your first brief']]}
+    bg="var(--pink-soft)" top="var(--cyan)" sticker="/brand/smiley.svg" source="clique-applied"
+    cards={[['/portfolio', 'browse the vibs', 'see the brands i design for every month.', 'var(--pink)'], ['https://instagram.com/brandedbyblair', 'follow along', 'behind the scenes lives on instagram.', 'var(--cyan)']]}
+  />
+</Base>
