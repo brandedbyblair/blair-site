@@ -1,8 +1,9 @@
 ---
 import { categories, fromPrice, money } from '../data/services.js';
+import { navHref } from '../data/mentorship.js';
 const links = [
   ['portfolio', '/portfolio'],
-  ['mentorship', '/mentorship'],
+  ['mentorship', navHref()],
   ['digital goods', '/digital-goods'],
   ['about', '/about'],
 ];
@@ -29,7 +30,7 @@ const help = [['faqs', '/faq', 'var(--pink)'], ['policies', '/policies', 'var(--
           <a href="/services" class="dd-all">see everything <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      {links.map(([l, h]) => <a href={h} class="nl">{l}</a>)}
+      {links.map(([l, h]) => <a href={h} class="nl" data-mlink={l === 'mentorship' ? '' : undefined}>{l}</a>)}
       <div class="dd dd-sm" data-dd>
         <button class="dd-btn" aria-expanded="false" aria-controls="help-panel">help hub <span class="chev" aria-hidden="true">▾</span></button>
         <div class="dd-panel" id="help-panel">
@@ -100,6 +101,9 @@ nav{display:flex;align-items:center;gap:26px;margin-left:auto}
 }
 </style>
 <script>
+  import { navHref } from '../data/mentorship.js';
+  // flips the mentorship nav link the moment enrollment opens, even between daily rebuilds
+  document.querySelectorAll('[data-mlink]').forEach((a) => { a.href = navHref(); });
 const h = document.querySelector('.hdr'), b = document.querySelector('.menu');
 b?.addEventListener('click', () => { const o = h.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
 

@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import '../styles/offers.css';
 import '../styles/about.css';
 import '../styles/mentor.css';
-// enrollment state: 'waitlist' (before enrollment opens), 'open' (taking payments), 'full'
-const STATE = 'waitlist';
+// enrollment state is decided in the browser (dates + live Wix stock), see src/data/mentorship.js
+import { SPOTS } from '../data/mentorship.js';
 const WAITLIST = 'Sgm6E2';
 const mStats = [['332.3K', 'views in 30 days', 'up from 4.5K', 'var(--green)'], ['+808', 'new followers', '7,345 to 8,153', 'var(--pink)'], ['150K+', 'views on her top reel', 'plus another at 100K+', 'var(--mint)'], ['14', 'posts in 4 weeks', 'consistency was homework', 'var(--yellow)']];
 const reels = [['150K+ views', 'DgAvKOARul0', 'var(--green)'], ['100K+ views', 'DfUpUhcuASY', 'var(--pink)']];
@@ -62,7 +62,7 @@ const faqs = [
   ['how many spots are there?', '10 per round, first come, first served. the waitlist gets first dibs.'],
   ['are payment plans available?', 'yes. pay in full, pay half now and half at week 3, or split it with afterpay or klarna.'],
 ];
-const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist hears first and gets first access to spots before the public.', open: '10 spots, first come, first served. class starts sunday, jan 31.', full: "this round is full. join the waitlist and you'll be first to hear when the next round opens." }[STATE];
+const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist hears first and gets first access to spots before the public.', open: '10 spots, first come, first served. class starts sunday, jan 31.', full: "this round is full. join the waitlist and you'll be first to hear when the next round opens." }.waitlist;
 ---
 <Base title="mentorship | Branded by Blair" description="Booked & Branded: a 6-week group mentorship for designers who are good at design and ready to get good at business.">
 <div class="mb">
@@ -72,10 +72,10 @@ const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist 
       <h1>get booked,<span class="swap">not just <span class="w"><s data-swap>busy</s></span>.</span></h1>
       <p class="lead">a 6-week group mentorship for designers who are good at design and ready to get good at business. positioning, marketing, your portfolio, getting clients and the systems that keep them coming back.</p>
       <div class="ctas">
-        {STATE === 'open' ? <button class="btn btn-pink" data-enroll>enroll now →</button> : <a href="#join" class="btn btn-pink">join the waitlist</a>}
+        <button class="btn btn-pink" data-enroll data-when="buy">enroll now →</button><a href="#join" class="btn btn-pink" data-when="wait">join the waitlist</a>
         <a href="#syllabus" class="btn btn-cyan">see the curriculum</a>
       </div>
-      <div class="seats" aria-label="10 spots per round">{Array.from({ length: 10 }, () => <i></i>)}<span>10 spots. that's it.</span></div>
+      <div class="seats" aria-label="10 spots per round" data-seats>{Array.from({ length: SPOTS }, () => <i></i>)}<span>10 spots. that's it.</span></div>
       <div class="syl">
         <span class="clip">class schedule · winter '27</span>
         <div><small>starts</small><b>sun, jan 31</b></div>
@@ -230,7 +230,7 @@ const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist 
       <div class="head"><h2>the <span class="hl" style="--hc:var(--yellow)">investment</span></h2><p>everything above, for one price. pick how you want to pay.</p></div>
       <div class="tix">{pay.map(([a, b2, p, c]) => <div class="tk" style={`--c:${c}`}><small>{a}</small><b>{b2}</b><p>{p}</p></div>)}</div>
       <p class="perk">waitlist perk: first access to spots before they open to the public</p>
-      <div class="ctas">{STATE === 'open' ? <button class="btn btn-pink" data-enroll>enroll now →</button> : <a href="#join" class="btn btn-pink">join the waitlist</a>}<a href="/book-a-call" class="btn btn-green">book a call first</a></div>
+      <div class="ctas"><button class="btn btn-pink" data-enroll data-when="buy">enroll now →</button><a href="#join" class="btn btn-pink" data-when="wait">join the waitlist</a><a href="/book-a-call" class="btn btn-green">book a call first</a></div>
     </div>
   </section>
 
@@ -244,10 +244,10 @@ const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist 
   <section class="fin" id="join">
     <div class="wrap">
       <span class="note" style="color:var(--green)">first dibs</span>
-      <h2>{STATE === 'open' ? 'grab your spot' : 'get on the list'}</h2>
-      <p class="lead">{finLead}</p>
-      <div class="seats">{Array.from({ length: 10 }, () => <i></i>)}<span>10 spots</span></div>
-      {STATE === 'open' && <div class="ctas" style="justify-content:center;margin-top:30px"><button class="btn btn-pink" data-enroll>enroll now →</button><a href="/book-a-call" class="btn btn-green">book a call first</a></div>}
+      <h2 data-fin-h>get on the list</h2>
+      <p class="lead" data-fin-lead>{finLead}</p>
+      <div class="seats" data-seats>{Array.from({ length: SPOTS }, () => <i></i>)}<span>10 spots</span></div>
+      <div class="ctas" style="justify-content:center;margin-top:30px" data-when="buy"><button class="btn btn-pink" data-enroll>enroll now →</button><a href="/book-a-call" class="btn btn-green">book a call first</a></div>
       <form data-signup data-list={WAITLIST} data-source="mentorship page" data-done="you're on the list! watch your inbox ✿" novalidate>
         <input name="first_name" placeholder="first name" autocomplete="given-name" aria-label="first name" />
         <input name="email" type="email" placeholder="email" autocomplete="email" aria-label="email" required />
@@ -262,6 +262,7 @@ const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist 
 <script>
   import { initSignups } from '../lib/signup.js';
   import { getProduct, buyNow } from '../lib/wix.js';
+  import { SLUG, EARLY, OPEN, EARLY_KEY, SPOTS } from '../data/mentorship.js';
   initSignups();
   // rotating struck word
   const sw = document.querySelector('[data-swap]'), words = ['busy', 'liked', 'cute'];
@@ -299,11 +300,49 @@ const finLead = { waitlist: 'the next round starts sunday, jan 31. the waitlist 
         ? '<b>not yet, and that\'s okay.</b><p>this mentorship is for designers who already create on their own. start with my tutorials and come back next round.</p><a href="/digital-goods" class="btn btn-ink">see the tutorials</a>'
         : '<b>almost there.</b><p>you\'ve got the skills. make sure you can commit the time and you\'re open to feedback, then join the waitlist so you hear first.</p><a href="#join" class="btn btn-ink">join the waitlist</a>';
   })));
-  // enroll (only shown when STATE is 'open')
+  // enrollment state: waitlist → early access (private link) → open → full, using the dates in src/data/mentorship.js + live Wix stock
+  const root = document.querySelector('.mb');
+  const finH = document.querySelector('[data-fin-h]'), finLead = document.querySelector('[data-fin-lead]');
+  const q = new URLSearchParams(location.search);
+  try { if (q.get('early') === EARLY_KEY) localStorage.setItem('blair-early', EARLY_KEY); } catch (e) {}
+  let hasKey = q.get('early') === EARLY_KEY;
+  try { hasKey ||= localStorage.getItem('blair-early') === EARLY_KEY; } catch (e) {}
+  const now = Date.now();
+  let phase = now < EARLY ? 'waitlist' : now < OPEN ? 'early' : 'open';
+  const copy = {
+    waitlist: ['get on the list', 'the next round starts sunday, jan 31. the waitlist hears first and gets first access to spots before the public.'],
+    early: ['get on the list', 'early access is live for the waitlist right now. enrollment opens to everyone friday, jan 15 at 12pm ct.'],
+    vip: ['grab your spot', "your early access is live. 10 spots, first come, first served, before they open to everyone friday."],
+    open: ['grab your spot', '10 spots, first come, first served. class starts sunday, jan 31.'],
+    full: ['round 4 is full', "every spot is taken. join the waitlist and you'll be first to hear when the next round opens."],
+  };
+  function paint(state, left) {
+    const canBuy = state === 'open' || state === 'vip';
+    root.classList.toggle('can-buy', canBuy);
+    [finH.textContent, finLead.textContent] = copy[state];
+    if (left == null) return;
+    document.querySelectorAll('[data-seats]').forEach((s) => {
+      [...s.querySelectorAll('i')].forEach((d, i) => d.classList.toggle('gone', i >= left));
+      s.querySelector('span').textContent = left <= 0 ? 'all 10 spots are taken' : `${left} of ${SPOTS} spots left`;
+    });
+  }
+  const dateState = phase === 'early' ? (hasKey ? 'vip' : 'early') : phase;
+  const test = q.get('state'); // preview: ?state=waitlist|early|vip|open|full
+  if (test && copy[test]) paint(test, test === 'full' ? 0 : null);
+  else {
+    paint(dateState);
+    getProduct(SLUG).then((p) => {
+      if (!p) return;
+      const left = p.stock.tracked && p.stock.qty != null ? Math.max(0, Math.min(SPOTS, p.stock.qty)) : null;
+      const full = !p.stock.inStock || left === 0;
+      paint(full ? 'full' : dateState, full ? 0 : (phase === 'waitlist' ? null : left));
+    }).catch(() => {});
+  }
+  // enroll
   const err = document.querySelector('[data-enroll-err]');
   document.querySelectorAll('[data-enroll]').forEach((b) => b.addEventListener('click', async () => {
     const o = b.innerHTML; b.disabled = true; b.textContent = 'opening checkout…';
-    try { const p = await getProduct('booked-branded-mentorship'); await buyNow(p.id); }
+    try { const p = await getProduct(SLUG); await buyNow(p.id); }
     catch { b.disabled = false; b.innerHTML = o; err.textContent = "checkout didn't open. join the waitlist or email info@brandedbyblair.com."; }
   }));
 </script>

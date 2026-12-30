@@ -243,3 +243,8 @@
   .fin form{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.swap .w s::after{animation:none;transform:scaleX(1)}.bub{opacity:1;transform:none}}
+
+/* enrollment state: buy buttons only when open (or early access link), waitlist buttons otherwise */
+.mb:not(.can-buy) [data-when=buy]{display:none!important}
+.mb.can-buy [data-when=wait]{display:none!important}
+.seats i.gone{background:transparent!important;box-shadow:none;opacity:.35}

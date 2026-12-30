@@ -72,6 +72,9 @@ export async function getProduct(slug) {
     images: (p.media?.items || []).filter((m) => m.mediaType !== 'video' && m.image?.url).map((m) => ({ url: m.image.url, alt: m.title || m.image.altText || '' })),
     options: (p.productOptions || []).map((o) => ({ name: o.name, choices: o.choices.filter((c) => c.visible !== false && c.inStock !== false).map((c) => c.description) })),
     variants: (p.variants || []).map((v) => ({ id: v.id, choices: v.choices || {}, price: v.variant?.priceData?.discountedPrice ?? v.variant?.priceData?.price, visible: v.variant?.visible !== false })),
+
+    visible: p.visible !== false,
+    stock: { tracked: !!p.stock?.trackInventory, qty: p.stock?.quantity ?? null, inStock: p.stock?.inStock !== false && p.stock?.inventoryStatus !== 'OUT_OF_STOCK' },
   };
 }
 

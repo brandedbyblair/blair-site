@@ -1,7 +1,8 @@
 ---
 // paste the public Apple Music playlist embed URL here once it's made
 const playlistEmbed = 'https://embed.music.apple.com/us/playlist/in-my-mode/pl.u-XkD0Zxps2VJq9Bz';
-const studio = [['design services','/services'],['creative direction','/creative-direction'],['the clique','/the-clique'],['mentorship','/mentorship'],['digital goods','/digital-goods']];
+import { navHref } from '../data/mentorship.js';
+const studio = [['design services','/services'],['creative direction','/creative-direction'],['the clique','/the-clique'],['mentorship',navHref()],['digital goods','/digital-goods']];
 const help = [['faqs','/faq'],['policies','/policies'],['contact','/contact'],['client portal','https://brandedbyblair.hbportal.co/app/login']];
 ---
 <footer class="ft">
@@ -29,7 +30,7 @@ const help = [['faqs','/faq'],['policies','/policies'],['contact','/contact'],['
     </div>
     <div>
       <p class="px lbl cyan">studio</p>
-      {studio.map(([l,h]) => <a class="fl" href={h}>{l}</a>)}
+      {studio.map(([l,h]) => <a class="fl" href={h} data-mlink={l === 'mentorship' ? '' : undefined}>{l}</a>)}
     </div>
     <div>
       <p class="px lbl pink">help hub</p>
