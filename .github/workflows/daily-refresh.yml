@@ -16,4 +16,6 @@ jobs:
           git config user.name "blair-site bot"
           git config user.email "actions@users.noreply.github.com"
           git add .last-refresh
-          git commit -m "daily refresh [photos from wix]" && git push
+          git commit -m "daily refresh [photos from wix]"
+          # pick up anything pushed while this run was queued, then push (retry once)
+          git pull --rebase origin main && git push || (sleep 20 && git pull --rebase origin main && git push)
