@@ -1,4 +1,7 @@
-<dialog class="cd" aria-label="your cart" data-cart>
+---
+import { slugById } from '../data/catalog.js';
+---
+<dialog class="cd" aria-label="your cart" data-cart data-slugs={JSON.stringify(slugById)}>
   <div class="cd-in">
     <div class="cd-head"><h2>your cart</h2><button class="cd-x" type="button" aria-label="close cart" data-cart-close>✕</button></div>
     <div class="cd-list" data-cart-list><p class="cd-msg">loading…</p></div>
@@ -35,6 +38,9 @@
 .cd .qty span{min-width:24px;text-align:center;font-weight:600;font-size:14px}
 .cd .ci .rm{background:none;border:0;font-size:13px;text-decoration:underline;cursor:pointer;margin-left:12px;color:var(--ink);padding:0}
 .cd .ci.busy{opacity:.5;pointer-events:none}
+.cd .ci-name{color:inherit;text-decoration:none}.cd .ci-name:hover b{text-decoration:underline}
+.cd .ci-img{display:block;transition:transform .15s}.cd .ci-img:hover{transform:translateY(-2px)}
+.cd .ci-edit{display:inline-block;font-size:13px;color:var(--ink);text-decoration:underline;margin-top:4px}
 .cd-foot{padding:20px 24px calc(20px + env(safe-area-inset-bottom));border-top:1.5px solid var(--ink);display:grid;gap:10px}
 .cd-foot[hidden]{display:none}
 .cd-sub{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
@@ -47,24 +53,32 @@
 .cd-err[hidden]{display:none}
 </style>
 <script>
-  import { getCart, setQty, removeItem, checkoutCart, money } from '../lib/wix.js';
+  import { getCart, setQty, removeItem, checkoutCart, money, getProducts } from '../lib/wix.js';
   const d = document.querySelector('[data-cart]');
   const list = d.querySelector('[data-cart-list]'), foot = d.querySelector('[data-cart-foot]');
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let cart = { items: [], subtotal: 0, count: 0 };
+  let slugs = {}; try { slugs = JSON.parse(d.dataset.slugs || '{}'); } catch (e) {}
+  const href = (i) => { const s = slugs[i.productId] || i.slug; return s ? `/product-page/${encodeURIComponent(s)}?edit=${encodeURIComponent(i.id)}` : ''; };
 
   const render = () => {
     document.querySelectorAll('[data-cart-count]').forEach((n) => { n.textContent = cart.count; n.hidden = !cart.count; });
     if (!cart.items.length) { list.innerHTML = '<p class="cd-msg">your cart is empty. <a href="/services">shop the menu →</a></p>'; foot.hidden = true; return; }
-    list.innerHTML = cart.items.map((i) => `<div class="ci" data-id="${i.id}">
-      ${i.image ? `<img src="${esc(i.image)}" alt="" loading="lazy">` : '<span class="ph"></span>'}
-      <div><b>${esc(i.name.toLowerCase())}</b>${i.options.map((o) => `<small>${esc(o)}</small>`).join('')}
+    list.innerHTML = cart.items.map((i) => { const u = href(i); const img = i.image ? `<img src="${esc(i.image)}" alt="" loading="lazy">` : '<span class="ph"></span>'; return `<div class="ci" data-id="${i.id}">
+      ${u ? `<a href="${esc(u)}" class="ci-img" aria-label="edit ${esc(i.name.toLowerCase())}">${img}</a>` : img}
+      <div>${u ? `<a href="${esc(u)}" class="ci-name"><b>${esc(i.name.toLowerCase())}</b></a>` : `<b>${esc(i.name.toLowerCase())}</b>`}${i.options.map((o) => `<small>${esc(o)}</small>`).join('')}${u ? `<a href="${esc(u)}" class="ci-edit">edit</a>` : ''}
         <div><span class="qty"><button type="button" data-q="-1" aria-label="less">−</button><span>${i.qty}</span><button type="button" data-q="1" aria-label="more">+</button></span><button type="button" class="rm" data-rm>remove</button></div></div>
-      <span class="pr">${money(i.price * i.qty)}</span></div>`).join('');
+      <span class="pr">${money(i.price * i.qty)}</span></div>`; }).join('');
     d.querySelector('[data-cart-sub]').textContent = money(cart.subtotal);
     foot.hidden = false;
   };
-  window.addEventListener('cart:change', (e) => { cart = e.detail; render(); });
+  let looked = false;
+  const fillSlugs = async () => {
+    if (looked || !cart.items.some((i) => !href(i))) return;
+    looked = true;
+    try { (await getProducts()).forEach((p) => { if (p.slug) slugs[p.id] = p.slug; }); render(); } catch (e) {}
+  };
+  window.addEventListener('cart:change', (e) => { cart = e.detail; render(); fillSlugs(); });
 
   const open = () => { if (!d.open) d.showModal(); getCart().catch(() => {}); };
   document.addEventListener('click', (e) => { if (e.target.closest('[data-cart-open]')) open(); });

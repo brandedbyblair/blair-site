@@ -111,7 +111,7 @@ import NotFound from './NotFound.astro';
 </Base>
 
 <script>
-  import { getProduct, buyNow, addToCart, money, hydratePrices } from '../lib/wix.js';
+  import { getProduct, buyNow, addToCart, removeItem, money, hydratePrices } from '../lib/wix.js';
   hydratePrices(document.querySelector('.related') || undefined);
 
   const form = document.querySelector('[data-opts]');
@@ -122,6 +122,9 @@ import NotFound from './NotFound.astro';
   const added = document.querySelector('[data-added]');
   const qn = document.querySelector('[data-qn]');
   let product;
+  // opened from the cart's edit link: adding again swaps out the old cart line
+  let editId = new URLSearchParams(location.search).get('edit');
+  if (editId) adds.forEach((b) => { b.textContent = 'update cart'; });
 
   // ---- gallery ----
   const gal = document.querySelector('[data-gal]');
@@ -263,6 +266,11 @@ import NotFound from './NotFound.astro';
     busy([...adds], 'adding…');
     try {
       await addToCart(product?.id || form.dataset.id, match()?.id, qty());
+      if (editId) {
+        await removeItem(editId).catch(() => {});
+        editId = null; history.replaceState(null, '', location.pathname);
+        adds.forEach((b) => { b.dataset.label = 'add to cart'; });
+      }
       added.hidden = false;
       document.querySelectorAll('.cartbtn').forEach((c) => { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); });
       window.dispatchEvent(new Event('cart:open'));

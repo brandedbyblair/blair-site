@@ -33,3 +33,7 @@ export const extraProducts = wixProducts
   }));
 
 export const allProducts = [...services, ...extraProducts];
+
+// wix product id -> page slug, so cart items can link back to their product page
+const routable = new Set(allProducts.map((p) => p.slug));
+export const slugById = Object.fromEntries(wixProducts.filter((p) => routable.has(p.slug)).map((p) => [p.id, p.slug]));

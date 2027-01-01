@@ -160,6 +160,7 @@ const shape = (cart) => {
     options: (li.descriptionLines || []).map((d) => `${(d.name?.translated || d.name?.original || '').replace(/\?$/, '').toLowerCase()}: ${(d.plainText?.translated || d.plainText?.original || d.colorInfo?.translated || d.colorInfo?.original || '').toLowerCase()}`).filter((t) => !t.endsWith(': ')),
     image: wixImg(li.image?.url || li.image),
     slug: li.url?.relativePath?.split('/').pop() || li.productSlug || '',
+    productId: li.catalogReference?.catalogItemId || '',
   }));
   const subtotal = cart?.subtotal?.amount != null ? Number(cart.subtotal.amount) : items.reduce((n, i) => n + i.price * i.qty, 0);
   return { items, subtotal, count: items.reduce((n, i) => n + i.qty, 0) };
